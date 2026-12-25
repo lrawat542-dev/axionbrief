@@ -1,3 +1,4 @@
+import { CATEGORIES, type CategoryId } from '@/data/dailyBriefing';
 import {
   AxionLogo,
   BookmarkIcon,
@@ -12,10 +13,12 @@ import { cn } from '@/lib/utils';
 
 interface SiteHeaderProps {
   searchQuery: string;
+  selectedCategory: CategoryId | 'all';
   showSavedOnly: boolean;
   savedCount: number;
   darkMode: boolean;
   onSearchChange: (value: string) => void;
+  onSelectCategory: (category: CategoryId | 'all') => void;
   onToggleSaved: () => void;
   onToggleTheme: () => void;
   onResetHome: () => void;
@@ -23,10 +26,12 @@ interface SiteHeaderProps {
 
 export function SiteHeader({
   searchQuery,
+  selectedCategory,
   showSavedOnly,
   savedCount,
   darkMode,
   onSearchChange,
+  onSelectCategory,
   onToggleSaved,
   onToggleTheme,
   onResetHome,
@@ -36,21 +41,58 @@ export function SiteHeader({
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8">
         {/* Masthead Brand */}
         <div className="flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={onResetHome}
-            className="flex cursor-pointer items-center gap-2.5 text-left focus-visible:rounded-lg focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none sm:gap-3"
-          >
-            <AxionLogo className="h-9 w-9 shrink-0 shadow-xs sm:h-10 sm:w-10" />
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={onResetHome}
+              aria-label="AxionBrief home"
+              className="shrink-0 cursor-pointer rounded-xl focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none"
+            >
+              <AxionLogo className="h-9 w-9 shadow-xs sm:h-10 sm:w-10" />
+            </button>
             <div>
-              <div className="font-editorial text-xl font-bold leading-none tracking-[-0.02em] text-stone-950 sm:text-2xl dark:text-white">
+              <button
+                type="button"
+                onClick={onResetHome}
+                className="font-editorial block cursor-pointer text-left text-xl font-bold leading-none tracking-[-0.02em] text-stone-950 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none sm:text-2xl dark:text-white"
+              >
                 AxionBrief
-              </div>
-              <div className="font-mono-label mt-1 text-[10px] tracking-[0.08em] text-stone-600 uppercase dark:text-slate-400">
-                AI · Cyber · Health · Space · World
-              </div>
+              </button>
+              <nav
+                aria-label="News beats"
+                className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5"
+              >
+                {CATEGORIES.map((cat, idx) => {
+                  const isActive = selectedCategory === cat.id;
+                  return (
+                    <span key={cat.id} className="inline-flex items-center gap-1.5">
+                      {idx > 0 && (
+                        <span
+                          aria-hidden="true"
+                          className="text-[10px] text-stone-400 dark:text-zinc-600"
+                        >
+                          ·
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => onSelectCategory(isActive ? 'all' : cat.id)}
+                        className={cn(
+                          'font-mono-label cursor-pointer rounded-sm text-[10px] tracking-[0.08em] uppercase transition-colors hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none dark:hover:text-indigo-400',
+                          isActive
+                            ? 'font-semibold text-indigo-700 dark:text-indigo-400'
+                            : 'text-stone-600 dark:text-slate-400',
+                        )}
+                      >
+                        {cat.shortLabel}
+                      </button>
+                    </span>
+                  );
+                })}
+              </nav>
             </div>
-          </button>
+          </div>
 
           <Button
             variant="outline"

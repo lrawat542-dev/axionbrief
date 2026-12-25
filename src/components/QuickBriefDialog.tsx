@@ -49,6 +49,11 @@ export function QuickBriefDialog({
   onCloseAutoFocus,
 }: QuickBriefDialogProps) {
   const safeArticleUrl = article ? sanitizeExternalUrl(article.sourceUrl) : null;
+  const readerParagraphs = article
+    ? article.fullContent && article.fullContent.length > 0
+      ? article.fullContent
+      : [article.summary]
+    : [];
 
   return (
     <Dialog
@@ -57,7 +62,10 @@ export function QuickBriefDialog({
         if (!open) onClose();
       }}
     >
-      <DialogContent className="p-5 sm:p-8" onCloseAutoFocus={onCloseAutoFocus}>
+      <DialogContent
+        className="flex max-h-[90vh] flex-col overflow-hidden p-5 sm:p-7"
+        onCloseAutoFocus={onCloseAutoFocus}
+      >
         {article && category && (
           <>
             <DialogHeader>
@@ -99,32 +107,39 @@ export function QuickBriefDialog({
               </DialogDescription>
             </DialogHeader>
 
-            <p className="mb-6 max-w-[65ch] text-[15px] leading-[1.68] text-stone-700 sm:text-base dark:text-slate-300">
-              {article.summary}
-            </p>
+            <div className="max-h-[55vh] flex-1 space-y-3.5 overflow-y-auto pr-2">
+              {readerParagraphs.map((paragraph, idx) => (
+                <p
+                  key={idx}
+                  className="max-w-[65ch] text-[15px] leading-[1.7] text-stone-700 sm:text-base dark:text-slate-300"
+                >
+                  {paragraph}
+                </p>
+              ))}
 
-            {article.keyTakeaways.length > 0 && (
-              <div className="mb-6 rounded-xl border border-stone-200/80 bg-stone-50/80 p-4 dark:border-slate-800 dark:bg-slate-800/60">
-                <div className="font-mono-label mb-2.5 text-[10px] font-semibold tracking-[0.1em] text-stone-600 uppercase dark:text-slate-400">
-                  Key Takeaways
+              {article.keyTakeaways.length > 0 && (
+                <div className="mt-4 rounded-xl border border-stone-200/80 bg-stone-50/80 p-4 dark:border-slate-800 dark:bg-slate-800/60">
+                  <div className="font-mono-label mb-2.5 text-[10px] font-semibold tracking-[0.1em] text-stone-600 uppercase dark:text-slate-400">
+                    Key Takeaways
+                  </div>
+                  <ul className="space-y-2 text-sm leading-relaxed text-stone-700 dark:text-slate-200">
+                    {article.keyTakeaways.map((point, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <span
+                          className={cn(
+                            'mt-2 h-1.5 w-1.5 shrink-0 rounded-full',
+                            category.dotClass,
+                          )}
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-2 text-sm leading-relaxed text-stone-700 dark:text-slate-200">
-                  {article.keyTakeaways.map((point, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      <span
-                        className={cn(
-                          'mt-2 h-1.5 w-1.5 shrink-0 rounded-full',
-                          category.dotClass,
-                        )}
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+              )}
+            </div>
 
-            <DialogFooter className="flex-col items-stretch gap-3">
+            <DialogFooter className="mt-4 flex-col items-stretch gap-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <Button
@@ -196,8 +211,11 @@ export function QuickBriefDialog({
               </div>
 
               <p className="text-[11px] text-stone-600 dark:text-slate-400">
-                Brief excerpt credited to {article.sourceName}. All rights belong to
-                the original publisher.
+                Excerpt sourced from{' '}
+                <span className="font-semibold text-stone-800 dark:text-slate-200">
+                  {article.sourceName}
+                </span>
+                . Use Read Original Article above for the full publication and figures.
               </p>
             </DialogFooter>
           </>

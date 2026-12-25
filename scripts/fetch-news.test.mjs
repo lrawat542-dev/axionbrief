@@ -6,7 +6,10 @@ import test from 'node:test';
 import {
   buildTakeaways,
   computePinnedUntil,
+  computeReadTime,
   decodeHtml,
+  extractArticlePageParagraphs,
+  extractParagraphs,
   hashStoryId,
   isBlocked,
   isWeakSummary,
@@ -15,6 +18,7 @@ import {
   normalizeUrl,
   parseFeedItems,
   scoreStoryWeight,
+  splitLongParagraphs,
 } from './fetch-news.mjs';
 
 test('normalizeUrl strips tracking params, fragments, and trailing slashes while rejecting unsafe schemes', () => {
@@ -337,4 +341,55 @@ test('loadBlocklist throws loudly on malformed JSON instead of falling back sile
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('extractParagraphs and extractArticlePageParagraphs strip HTML/boilerplate cleanly and compute readTime', () => {
+  const html = `
+    <html><body>
+      <nav><a href="/">Home menu item that should never be extracted here</a></nav>
+      <article>
+        <p>by Jane Doe, John Smith</p>
+        <p>First substantive paragraph describing the major scientific finding in plain language for readers.</p>
+        <p>Short caption.</p>
+        <p>Please accept cookies and review our privacy policy before continuing to browse this website.</p>
+        <p>Second detailed paragraph explains the broader impact, methodology, and open-access availability.</p>
+      </article>
+      <footer>All rights reserved 2026</footer>
+    </body></html>`;
+
+  const paras = extractArticlePageParagraphs(html);
+  assert.equal(paras.length, 2);
+  assert.ok(paras[0].startsWith('First substantive paragraph'));
+  assert.ok(paras[1].startsWith('Second detailed paragraph'));
+  assert.ok(!paras.some((p) => p.includes('<') || p.toLowerCase().includes('cookies')));
+
+  const rssParagraphs = extractParagraphs(
+    '<p>arXiv:2612.12345v1 Announce Type: new Abstract: Models improve reasoning when trained cleanly.</p><p>Evaluation across three public benchmarks confirms measurable accuracy gains without extra latency.</p>',
+  );
+  assert.equal(rssParagraphs.length, 2);
+  assert.ok(rssParagraphs[0].startsWith('Models improve reasoning'));
+  assert.match(computeReadTime(rssParagraphs), /^\d+ min read$/);
+
+  const teaserPlusFullHtml = `
+    <html><body>
+      <article><p>Tiny teaser card snippet that should not beat the full body article.</p></article>
+      <article>
+        <p>Main story first paragraph provides full background details and primary reporting context for readers.</p>
+        <p>Main story second paragraph adds key facts, expert commentary, and implications going forward.</p>
+      </article>
+    </body></html>`;
+  const best = extractArticlePageParagraphs(teaserPlusFullHtml);
+  assert.equal(best.length, 2);
+  assert.ok(best[0].startsWith('Main story first paragraph'));
+
+  const longSingle = [
+    'Sentence one establishes the scientific context with clear baseline measurements across multiple international benchmark datasets. ' +
+      'Sentence two describes the core algorithmic contribution, architectural tradeoffs, and why it matters for long-context efficiency. ' +
+      'Sentence three reports comprehensive benchmark results demonstrating consistent accuracy gains over existing open baselines. ' +
+      'Sentence four outlines ablation findings confirming training stability and strong generalization across diverse evaluation tasks. ' +
+      'Sentence five concludes with open-source code availability, dataset licensing, and promising directions for future research.',
+  ];
+  assert.ok(longSingle[0].length > 550);
+  const split = splitLongParagraphs(longSingle);
+  assert.ok(split.length >= 2 && split.length <= 3);
 });

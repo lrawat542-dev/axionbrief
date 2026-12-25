@@ -24,6 +24,11 @@ const PIN_DURATION_MS = 24 * HOUR_MS;
 const DEFAULT_MAX_AGE_MS = 72 * HOUR_MS;
 const MAX_PINNED_PER_CATEGORY = 2;
 const HIGH_WEIGHT_THRESHOLD = 2;
+const MAX_FULL_CONTENT_PARAGRAPHS = 10;
+const MAX_FULL_CONTENT_CHARS = 3500;
+const ENRICH_MIN_CHARS = 450;
+const ENRICH_TIMEOUT_MS = 8000;
+const MIN_PARAGRAPH_CHARS = 35;
 
 const TRACKING_PARAMS = new Set([
   'fbclid',
@@ -290,15 +295,257 @@ export function decodeHtml(str = '') {
     .trim();
 }
 
-function getNodeText(node) {
+export function computeReadTime(paragraphs, fallbackSummary = '') {
+  const text =
+    Array.isArray(paragraphs) && paragraphs.length > 0
+      ? paragraphs.join(' ')
+      : fallbackSummary;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const minutes = Math.max(1, Math.round(words / 200));
+  return `${minutes} min read`;
+}
+
+const BOILERPLATE_LINE_RE =
+  /(?:cookie(?:s| policy| settings| preferences)|accept all|manage consent|all rights reserved|privacy policy|terms of (?:use|service)|skip to (?:main )?content|sign up for|subscribe to|share this (?:article|story|page)|follow us on|javascript is (?:required|disabled)|enable javascript|your browser does not support|donate now|related (?:articles|stories|posts)|click here to|download pdf|view pdf|doi:\s*10\.|copyright\s*©|printed from|contact us|©\s*20\d{2})/i;
+
+function isBoilerplateParagraph(text) {
+  if (!text || text.length < MIN_PARAGRAPH_CHARS) return true;
+  if (BOILERPLATE_LINE_RE.test(text)) return true;
+  if (/^(?:by|author[s]?|credit|photo|image|figure|table|source)\s*:/i.test(text) && text.length < 120) {
+    return true;
+  }
+  if (/^the post .+ appeared first on/i.test(text)) return true;
+  if (/^published\s+\d/i.test(text) && text.length < 90) return true;
+  return false;
+}
+
+function capAtSentenceBoundary(text, maxLen) {
+  if (text.length <= maxLen) return text;
+  const sliced = text.slice(0, maxLen);
+  const sentenceEnd = Math.max(
+    sliced.lastIndexOf('. '),
+    sliced.lastIndexOf('! '),
+    sliced.lastIndexOf('? '),
+  );
+  if (sentenceEnd > maxLen * 0.5) {
+    return sliced.slice(0, sentenceEnd + 1).trim();
+  }
+  return truncateAtWord(text, maxLen);
+}
+
+export function extractParagraphs(rawHtml = '', { maxParagraphs = MAX_FULL_CONTENT_PARAGRAPHS, maxChars = MAX_FULL_CONTENT_CHARS } = {}) {
+  if (typeof rawHtml !== 'string' || !rawHtml.trim()) return [];
+
+  let work = rawHtml.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  try {
+    work = decodeEntities(work);
+  } catch {
+    // Keep original string if malformed entities appear.
+  }
+  // Remove non-content containers before splitting into paragraphs.
+  work = work
+    .replace(/<(script|style|noscript|svg|nav|header|footer|aside|form|button|figure|figcaption)\b[\s\S]*?<\/\1>/gi, '\n\n')
+    .replace(/^\s*<p[^>]*>\s*by\b[\s\S]*?<\/p>\s*/i, '')
+    .replace(/<\/?(?:p|div|li|h[1-6]|blockquote|section|article|tr)\b[^>]*>/gi, '\n\n')
+    .replace(/<br\s*\/?>/gi, '\n\n')
+    .replace(/<[^>]+>/g, ' ');
+
+  // Second pass handles double-encoded HTML fragments.
+  try {
+    work = decodeEntities(work);
+  } catch {
+    // Ignore secondary decode errors.
+  }
+  work = work
+    .replace(/<(script|style|noscript|svg|nav|header|footer|aside|form|button)\b[\s\S]*?<\/\1>/gi, '\n\n')
+    .replace(/<[^>]+>/g, ' ');
+
+  const rawChunks = work
+    .split(/\n{2,}|\r\n\r\n/)
+    .map((chunk) =>
+      cleanDescription(
+        chunk
+          .replace(/\u00a0/g, ' ')
+          .replace(/\s+([,.;:!?])/g, '$1')
+          .replace(/\s+/g, ' ')
+          .trim(),
+      ),
+    )
+    .filter(Boolean);
+
+  const paragraphs = [];
+  const seen = new Set();
+  let totalChars = 0;
+
+  for (const chunk of rawChunks) {
+    if (paragraphs.length >= maxParagraphs) break;
+    if (isBoilerplateParagraph(chunk)) continue;
+    // Skip short author-list or section-label lines like "Introduction".
+    if (/^(?:introduction|background|methods|results|discussion|conclusions?|findings|author summary|funding|competing interests)$/i.test(chunk)) {
+      continue;
+    }
+    const key = chunk.toLowerCase();
+    if (seen.has(key)) continue;
+
+    if (paragraphs.length > 0 && totalChars + chunk.length > maxChars) {
+      break;
+    }
+
+    const finalPara =
+      paragraphs.length === 0 && chunk.length > maxChars
+        ? capAtSentenceBoundary(chunk, maxChars)
+        : chunk;
+
+    seen.add(key);
+    paragraphs.push(finalPara);
+    totalChars += finalPara.length;
+  }
+
+  return paragraphs;
+}
+
+export function splitLongParagraphs(paragraphs, targetLen = 420, triggerLen = 550) {
+  if (!Array.isArray(paragraphs) || paragraphs.length === 0) return [];
+  if (paragraphs.length !== 1 || paragraphs[0].length <= triggerLen) {
+    return paragraphs;
+  }
+
+  const text = paragraphs[0];
+  const protectedText = text
+    .replace(/\b(U\.S|U\.K|E\.U|e\.g|i\.e|vs|etc)\./gi, '$1<DOT>')
+    .replace(
+      /\b(Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|Jan|Feb|Mar|Apr|Aug|Sept|Oct|Nov|Dec)\./g,
+      '$1<DOT>',
+    );
+  const sentences = protectedText
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.replace(/<DOT>/g, '.').trim())
+    .filter(Boolean);
+
+  if (sentences.length < 2) return paragraphs;
+
+  const grouped = [];
+  let current = '';
+  for (const sentence of sentences) {
+    const candidate = current ? `${current} ${sentence}` : sentence;
+    if (current && candidate.length > targetLen && grouped.length < 2) {
+      grouped.push(current);
+      current = sentence;
+    } else {
+      current = candidate;
+    }
+  }
+  if (current) grouped.push(current);
+
+  return grouped.length > 1 ? grouped : paragraphs;
+}
+
+export function extractArticlePageParagraphs(html = '') {
+  if (typeof html !== 'string' || !html.trim()) return [];
+
+  const cleanedDoc = html
+    .replace(/<script\b[\s\S]*?<\/script>/gi, '')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, '')
+    .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, '')
+    .replace(/<svg\b[\s\S]*?<\/svg>/gi, '')
+    .replace(/<nav\b[\s\S]*?<\/nav>/gi, '')
+    .replace(/<footer\b[\s\S]*?<\/footer>/gi, '')
+    .replace(/<aside\b[\s\S]*?<\/aside>/gi, '')
+    .replace(/<form\b[\s\S]*?<\/form>/gi, '');
+
+  const articleMatches = [...cleanedDoc.matchAll(/<article\b[\s\S]*?<\/article>/gi)].map(
+    (m) => m[0],
+  );
+  const mainMatch = cleanedDoc.match(/<main\b[\s\S]*?<\/main>/i)?.[0];
+  const scopedCandidates = [
+    ...articleMatches,
+    ...(mainMatch ? [mainMatch] : []),
+  ];
+
+  let bestParagraphs = [];
+  let bestLen = 0;
+
+  for (const region of scopedCandidates) {
+    const pMatches = [...region.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)];
+    if (pMatches.length === 0) continue;
+    const pHtml = pMatches.map((m) => `<p>${m[1]}</p>`).join('\n\n');
+    const paras = splitLongParagraphs(extractParagraphs(pHtml));
+    const totalLen = paras.join(' ').length;
+    if (totalLen > bestLen) {
+      bestLen = totalLen;
+      bestParagraphs = paras;
+    }
+  }
+
+  // Only fall back to full cleanedDoc when no <article> or <main> yielded paragraphs.
+  if (bestLen === 0) {
+    const pMatches = [...cleanedDoc.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)];
+    if (pMatches.length > 0) {
+      const pHtml = pMatches.map((m) => `<p>${m[1]}</p>`).join('\n\n');
+      bestParagraphs = splitLongParagraphs(extractParagraphs(pHtml));
+    }
+  }
+
+  return bestParagraphs;
+}
+
+async function enrichItemFullContent(item, blocklist) {
+  const currentParas = splitLongParagraphs(item.fullContent ?? []);
+  const currentLen = currentParas.join(' ').length;
+  if (currentLen >= ENRICH_MIN_CHARS) {
+    return currentParas !== item.fullContent
+      ? { ...item, fullContent: currentParas, readTime: computeReadTime(currentParas, item.summary) }
+      : item;
+  }
+
+  const safeUrl = normalizeUrl(item.sourceUrl);
+  if (!safeUrl || isBlocked(safeUrl, blocklist)) {
+    return currentParas.length > 0 ? { ...item, fullContent: currentParas } : item;
+  }
+
+  try {
+    const res = await fetch(safeUrl, {
+      headers: {
+        'User-Agent': 'AxionBriefBot/1.0',
+        Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.9',
+      },
+      signal: AbortSignal.timeout(ENRICH_TIMEOUT_MS),
+    });
+    if (!res.ok) return currentParas.length > 0 ? { ...item, fullContent: currentParas } : item;
+    const contentType = res.headers.get('content-type') || '';
+    if (!/text\/html/i.test(contentType)) {
+      return currentParas.length > 0 ? { ...item, fullContent: currentParas } : item;
+    }
+
+    const html = await res.text();
+    const extracted = extractArticlePageParagraphs(html);
+    const extractedLen = extracted.join(' ').length;
+
+    if (extracted.length > 0 && extractedLen > currentLen) {
+      return {
+        ...item,
+        fullContent: extracted,
+        readTime: computeReadTime(extracted, item.summary),
+      };
+    }
+  } catch {
+    // Graceful fallback: keep RSS paragraphs when page fetch fails or times out.
+  }
+
+  return currentParas.length > 0 ? { ...item, fullContent: currentParas } : item;
+}
+
+function getRawNodeString(node) {
   if (node == null) return '';
-  if (typeof node === 'string' || typeof node === 'number') {
-    return decodeHtml(String(node));
-  }
-  if (typeof node === 'object' && '#text' in node) {
-    return decodeHtml(String(node['#text'] ?? ''));
-  }
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (typeof node === 'object' && '#text' in node) return String(node['#text'] ?? '');
   return '';
+}
+
+function getNodeText(node) {
+  const raw = getRawNodeString(node);
+  return raw ? decodeHtml(raw) : '';
 }
 
 function getAtomLink(linkNode) {
@@ -469,9 +716,10 @@ export function parseFeedItems(
     const canonicalUrl = normalizeUrl(rawLink);
     if (!canonicalUrl || isBlocked(canonicalUrl, blocklist)) continue;
 
-    const rawDesc = isAtom
-      ? getNodeText(entry?.summary) || getNodeText(entry?.content)
-      : getNodeText(entry?.description);
+    const rawDescHtml = isAtom
+      ? getRawNodeString(entry?.content) || getRawNodeString(entry?.summary)
+      : getRawNodeString(entry?.['content:encoded']) || getRawNodeString(entry?.description);
+    const rawDesc = rawDescHtml ? decodeHtml(rawDescHtml) : '';
     const rawDate = isAtom
       ? getNodeText(entry?.published) || getNodeText(entry?.updated)
       : getNodeText(entry?.pubDate);
@@ -494,17 +742,26 @@ export function parseFeedItems(
       ? `Latest report from ${sourceConfig.sourceName}. Open the original link for full coverage.`
       : truncateAtWord(cleanedDesc, 220);
 
+    const extractedParagraphs = splitLongParagraphs(extractParagraphs(rawDescHtml));
+    const fullContent =
+      extractedParagraphs.length > 0
+        ? extractedParagraphs
+        : fallbackUsed
+          ? []
+          : [cleanDescription(rawDesc)];
+
     const item = {
       id: hashStoryId(sourceConfig.category, canonicalUrl),
       category: sourceConfig.category,
       title,
       summary,
+      ...(fullContent.length > 0 ? { fullContent } : {}),
       keyTakeaways: buildTakeaways(),
       sourceName: sourceConfig.sourceName,
       sourceUrl: canonicalUrl,
       publishedAt: formatDateLabel(publishedAtIso),
       ...(publishedAtIso ? { publishedAtIso } : {}),
-      readTime: '2 min brief',
+      readTime: computeReadTime(fullContent, summary),
       impactLabel: sourceConfig.impactLabel,
     };
 
@@ -864,7 +1121,7 @@ async function main() {
     FEEDS.map((feed, idx) => [feed.category, results[idx] ?? []]),
   );
 
-  const { items: mergedItems, totalFreshCount, leadItem } = mergeEdition({
+  const { items: mergedItems, totalFreshCount } = mergeEdition({
     feeds: FEEDS,
     existingItems,
     fetchedByCategory,
@@ -878,6 +1135,12 @@ async function main() {
     );
     process.exit(1);
   }
+
+  // Enrich short RSS excerpts (< 450 chars) by extracting plain-text paragraphs from the source page.
+  const enrichedItems = await Promise.all(
+    mergedItems.map((item) => enrichItemFullContent(item, blocklist)),
+  );
+  const finalLead = enrichedItems.find((i) => i.featured) ?? enrichedItems[0];
 
   const dateLabel = now.toLocaleDateString('en-US', {
     weekday: 'long',
@@ -899,18 +1162,18 @@ async function main() {
     dateLabel,
     editionNumber,
     updatedAt: `Updated ${timeIst} IST`,
-    items: mergedItems,
+    items: enrichedItems,
   };
 
   const updatedFile = `${headerSection}${marker} ${JSON.stringify(newEdition, null, 2)};\n`;
   fs.writeFileSync(OUTPUT_FILE, updatedFile, 'utf8');
 
-  const highCount = mergedItems.filter((item) => item.weightage === 'high').length;
+  const highCount = enrichedItems.filter((item) => item.weightage === 'high').length;
   console.log(
-    `\n✓ Updated src/data/dailyBriefing.ts with ${mergedItems.length} stories (${highCount} high-weightage pinned 24h from publishedAt).`,
+    `\n✓ Updated src/data/dailyBriefing.ts with ${enrichedItems.length} stories (${highCount} high-weightage pinned 24h from publishedAt).`,
   );
-  if (leadItem) {
-    console.log(`★ Lead Story [${leadItem.category}]: ${leadItem.title}`);
+  if (finalLead) {
+    console.log(`★ Lead Story [${finalLead.category}]: ${finalLead.title}`);
   }
 }
 

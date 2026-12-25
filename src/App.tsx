@@ -251,13 +251,17 @@ export function App() {
         article.keyTakeaways.length > 0
           ? ` Key takeaways: ${article.keyTakeaways.join(' ')}`
           : '';
+      const bodyText =
+        article.fullContent && article.fullContent.length > 0
+          ? article.fullContent.join(' ')
+          : article.summary;
       speech.playQueue(
         [
           {
             id: article.id,
             label: category.label,
             title: article.title,
-            text: `${article.title}. ${article.summary}${takeawaysScript}`,
+            text: `${article.title}. ${bodyText}${takeawaysScript}`,
             dotClass: category.dotClass,
           },
         ],
@@ -367,10 +371,15 @@ export function App() {
 
         <SiteHeader
           searchQuery={searchQuery}
+          selectedCategory={selectedCategory}
           showSavedOnly={showSavedOnly}
           savedCount={savedItems.length}
           darkMode={darkMode}
           onSearchChange={setSearchQuery}
+          onSelectCategory={(cat) => {
+            setShowSavedOnly(false);
+            setSelectedCategory(cat);
+          }}
           onToggleSaved={() => setShowSavedOnly((v) => !v)}
           onToggleTheme={() => setDarkMode((d) => !d)}
           onResetHome={handleResetFilters}
