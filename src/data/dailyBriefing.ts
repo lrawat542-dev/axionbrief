@@ -95,7 +95,7 @@ export const CATEGORIES: CategoryMeta[] = [
 export const DAILY_EDITION: DailyEdition = {
   "dateLabel": "Friday, December 25, 2026",
   "editionNumber": "Edition #359",
-  "updatedAt": "Updated 8:50 PM IST",
+  "updatedAt": "Updated 9:39 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -286,31 +286,6 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
-      "id": "space-964fec8065",
-      "category": "space",
-      "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
-      "summary": "Explore Hubble Science Hubble Space Telescope NASA’s Hubble Telescope… Hubble Home Overview About Hubble The History of Hubble Hubble Timeline Why Have a Telescope in Space? Hubble by the Numbers At the Museum FAQs...",
-      "fullContent": [
-        "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
-        "Young planets outside our solar system, called exoplanets, can be subjected to severe stresses under the influence of their host star, particularly if they are in close orbits. The active star’s powerful winds and strong radiation can strip the planet’s atmosphere, blowing it away into space. Astronomers using NASA’s Hubble Space Telescope have found a planet whose atmosphere is not only being removed, but also is being funneled toward the star by the star’s magnetic field. This represents a never-before-seen example of magnetic siphoning, a type of phenomenon known as magnetic star-planet interaction.",
-        "The finding, published Thursday in Nature Astronomy, illustrates the extreme environments that planets can be exposed to in their early lives. It also demonstrates the role that stellar magnetic fields can play in shaping the early evolution of some planetary systems.",
-        "The planet, DS Tucanae A b, is a warm, Neptune-sized world that orbits its star every eight days at a distance of less than 8 million miles (13 million kilometers). Its host star, DS Tuc A, is a young, Sun-like star located only about 140 light-years from Earth. When NASA’s TESS (Transiting Exoplanet Survey Satellite) discovered DS Tuc A b in 2019 through the transit method, astronomers recognized that it would be a perfect target to look for signs of atmospheric escape due to its close orbit around an active star.",
-        "A team led by lead author Leonardo dos Santos, associate astronomer at the Space Telescope Science Institute, first observed DS Tuc A b with Hubble in 2020. Hubble’s ability to observe ultraviolet light and obtain high-resolution spectra were critical to the study. Ultraviolet light allowed the team to study the planet’s upper atmosphere and determine the motion of any escaping hydrogen gas.",
-        "“When I analyzed that data, I realized that there was something interesting happening, but we didn’t know exactly what it was. So, we applied for more Hubble time to observe more transits. And with more observations came more questions. We spent a few years trying to make heads or tails of what we were observing,” said dos Santos.",
-        "The puzzle was that the observations showed hydrogen gas streaming toward the star at high speeds, between 60 and 250 miles per second (100 to 400 kilometers per second). The team expected to see gas flowing outward under the influence of the star’s winds, not inward.",
-        "They also detected signs of hydrogen gas both preceding and following the planet. After comparing the data to models created by co-author Andres Presa of Leiden University, Netherlands, the team concluded that the best way to explain the observations was if the planet’s escaping atmosphere was being trapped by the star’s magnetic field lines and funneled toward the star. Much like Earth’s magnetic field, stars like DS Tuc A have both a north and south magnetic pole. But because the star is made of plasma, and is young and active, its magnetic field gets more complicated. Some of its magnetic field lines loop from one pole to the other, some make smaller loops on its surface, and other lines curve outward into space.",
-        "“You need a strong atmospheric outflow from the planet to make its way inward until it intersects and is captured by the star’s magnetic field,” said dos Santos. The gas then streams along those field lines and is swallowed into the star."
-      ],
-      "keyTakeaways": [],
-      "sourceName": "NASA",
-      "sourceUrl": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere",
-      "publishedAt": "Dec 24, 2026",
-      "publishedAtIso": "2026-12-24T10:00:00.000Z",
-      "readTime": "3 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
       "id": "space-803ab0e095",
       "category": "space",
       "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
@@ -357,6 +332,32 @@ export const DAILY_EDITION: DailyEdition = {
       "publishedAt": "Dec 23, 2026",
       "publishedAtIso": "2026-12-23T13:56:16.000Z",
       "readTime": "2 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-c7592ccca7",
+      "category": "space",
+      "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+      "summary": "3 min read Preparations for Next Moonwalk Simulations Underway (and Underwater) NASA’s Curiosity Mars rover captured this selfie to celebrate the mission becoming the longest operating spacecraft on another world — a...",
+      "fullContent": [
+        "Preparations for Next Moonwalk Simulations Underway (and Underwater)",
+        "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the milestone. Since landing in Gale Crater in 2012, the rover has operated for 5,112 Martian days, or sols (a Martian day is 24 hours, 39 minutes), which is one more day than NASA’s Opportunity rover operated on Mars.",
+        "Snapped on Dec. 11 and Dec. 17, the 5,101st and 5,106th sols of Curiosity’s mission, the selfie shows the dust-covered rover in a valley nicknamed “Valle Grande,” with a butte nicknamed “Cordillera” looming behind. Curiosity recently drilled a rock sample in this location, where scientists noticed rice-grain-size flakes made from crystallized sediment.",
+        "Two years after landing, Curiosity began ascending the foothills of Mount Sharp, which rises up 3 miles (5 kilometers) from the floor of Gale Crater. Visible in the selfie’s distant background, the crater’s northern rim peeks through a dusty haze on the horizon. On Aug. 26, 2026, Curiosity set another record when its ascent reached 3,281 feet (1 kilometer).",
+        "Rover selfies are no simple affair. Curiosity’s are taken with the Mars Hand Lens Imager, or MAHLI, a camera on the end of the rover’s 7-foot-long (2.5-meter-long) robotic arm. Think of it as a selfie stick, albeit one that requires dozens of positions to capture different angles of the rover, as shown in this video taken by one of the black-and-white cameras on Curiosity’s mast, or “head.”",
+        "The new selfie consists of an initial 57 images — each requiring an arm movement — captured on Dec. 11 by MAHLI and stitched together on Earth. The rover’s Mast Camera, or Mastcam, took a second series of images on Dec. 17 to fill in scenery at the top of the selfie. The color in the images was adjusted to match lighting conditions as the human eye would see them on Earth.",
+        "The arm relies on braking mechanisms to help control its movements, and in recent years, engineers at NASA’s Jet Propulsion Laboratory in Southern California have minimized wear on those brakes by reserving arm movements primarily for science activities. It’s been five years since the rover has taken a selfie.",
+        "Joseph Carsten, the rover driver at NASA JPL who choreographed the arm motions for Curiosity’s very first selfie back in 2012, adapted that process to reduce wear on a rover arm for this latest selfie, reducing demand on the brakes to an amount similar to a day of normal science operations.",
+        "“The rover self-portrait is such an iconic and inspiring set of images. It’s a highlight of my career that I’ve been able to follow it from inception through its various iterations on Curiosity, adapt it for Perseverance, and now be part of this latest version,” Carsten said. “It’s a testament to all the people who built and operated Curiosity that it is still collecting valuable science data, now longer than any other Mars surface mission.”",
+        "Managed by Caltech in Pasadena, California, JPL built the rover and leads the mission on behalf of NASA’s Science Mission Directorate in Washington as part of the agency’s Mars Exploration Program portfolio. Malin Space Science Systems in San Diego built and operates both MAHLI and Mastcam."
+      ],
+      "keyTakeaways": [],
+      "sourceName": "NASA JPL",
+      "sourceUrl": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T16:02:41.000Z",
+      "readTime": "3 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
