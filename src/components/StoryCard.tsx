@@ -120,12 +120,13 @@ export function StoryCard({
 
             <h3
               data-story-card-heading
-              className="font-editorial mb-2.5 text-[1.18rem] font-bold leading-[1.28] tracking-[-0.015em] text-stone-950 group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-300"
+              className="font-editorial mb-2 text-[1.06rem] font-bold leading-[1.3] tracking-[-0.015em] text-stone-950 group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-300"
             >
               <button
                 type="button"
+                title={item.title}
                 onClick={() => onOpen(item)}
-                className="cursor-pointer text-left focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none"
+                className="line-clamp-3 cursor-pointer text-left focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none"
               >
                 {item.title}
               </button>

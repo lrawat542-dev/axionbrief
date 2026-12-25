@@ -111,7 +111,10 @@ export function LeadStoryHero({
               )}
             </div>
 
-            <h1 className="font-editorial mb-4 text-[1.85rem] font-bold leading-[1.12] tracking-[-0.025em] text-stone-950 sm:text-[2.45rem] lg:text-[2.75rem] dark:text-white">
+            <h1
+              title={leadStory.title}
+              className="font-editorial mb-3.5 line-clamp-3 text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-stone-950 sm:text-[1.75rem] lg:text-[2rem] dark:text-white"
+            >
               {leadStory.title}
             </h1>
 
