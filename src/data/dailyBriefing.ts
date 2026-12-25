@@ -94,7 +94,7 @@ export const CATEGORIES: CategoryMeta[] = [
 export const DAILY_EDITION: DailyEdition = {
   "dateLabel": "Friday, December 25, 2026",
   "editionNumber": "Edition #359",
-  "updatedAt": "Updated 7:33 PM IST",
+  "updatedAt": "Updated 8:41 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -294,15 +294,15 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
-      "id": "world-04fa20146b",
+      "id": "world-77304bc37a",
       "category": "world",
-      "title": "World News in Brief: Deadly attacks in Ukraine, civilians killed in Afghanistan airstrike, Haiti appeal, record West Bank settler attacks",
-      "summary": "At least 20 civilians were reportedly killed and more than 70 injured across Ukraine over the past day, as large-scale attacks hit the cities of Kyiv and Zaporizhzhia and hostilities continued in front-line areas...",
+      "title": "Yemen: Women forced into roadside births amid funding cuts",
+      "summary": "As fighting displaces hundreds of thousands and humanitarian access becomes increasingly restricted in Yemen, pregnant women are delivering babies without medical care while funding shortages threaten vital services...",
       "keyTakeaways": [],
       "sourceName": "UN Peace & Security",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169066",
-      "publishedAt": "Dec 23, 2026",
-      "publishedAtIso": "2026-12-23T12:00:00.000Z",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169056",
+      "publishedAt": "Dec 25, 2026",
+      "publishedAtIso": "2026-12-25T12:00:00.000Z",
       "readTime": "2 min brief",
       "impactLabel": "Global",
       "weightage": "standard"
