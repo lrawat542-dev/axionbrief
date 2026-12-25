@@ -68,46 +68,47 @@ export function QuickBriefDialog({
       >
         {article && category && (
           <>
-            <DialogHeader>
-              <div className="mb-2 flex flex-wrap items-center gap-2">
+            <div className="shrink-0 flex flex-wrap items-center gap-2 pb-3 pr-10">
+              <Badge
+                variant="category"
+                className={cn('px-2.5 py-0.5 text-[11px]', category.badgeClass)}
+              >
+                <CategoryIcon category={article.category} className="h-3 w-3" />
+                {category.label}
+              </Badge>
+              <Badge
+                variant="secondary"
+                className="font-mono-label py-0.5 text-[10px] font-semibold tracking-[0.06em] uppercase"
+              >
+                {article.impactLabel}
+              </Badge>
+              {article.weightage === 'high' && (
                 <Badge
-                  variant="category"
-                  className={cn('px-2.5 py-0.5 text-[11px]', category.badgeClass)}
+                  variant="outline"
+                  className="border-amber-200/90 bg-amber-50/90 py-0.5 text-[10px] font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300"
                 >
-                  <CategoryIcon category={article.category} className="h-3 w-3" />
-                  {category.label}
+                  <Pin className="h-2.5 w-2.5" />
+                  24h Pin
                 </Badge>
-                <Badge
-                  variant="secondary"
-                  className="font-mono-label py-0.5 text-[10px] font-semibold tracking-[0.06em] uppercase"
-                >
-                  {article.impactLabel}
-                </Badge>
-                {article.weightage === 'high' && (
-                  <Badge
-                    variant="outline"
-                    className="border-amber-200/90 bg-amber-50/90 py-0.5 text-[10px] font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300"
-                  >
-                    <Pin className="h-2.5 w-2.5" />
-                    24h Pin
-                  </Badge>
-                )}
-              </div>
-              <DialogTitle className="text-2xl font-bold leading-[1.15] tracking-[-0.02em] sm:text-3xl lg:text-[2.1rem]">
-                {article.title}
-              </DialogTitle>
-              <DialogDescription className="pt-1 pb-3 text-xs text-stone-600 dark:text-slate-400">
-                <span className="font-semibold text-stone-800 dark:text-slate-200">
-                  {article.sourceName}
-                </span>
-                {article.publishedAt ? (
-                  <span className="tabular-nums">{` · ${article.publishedAt}`}</span>
-                ) : null}
-                <span className="tabular-nums">{` · ${article.readTime}`}</span>
-              </DialogDescription>
-            </DialogHeader>
+              )}
+            </div>
 
-            <div className="max-h-[55vh] flex-1 space-y-3.5 overflow-y-auto pr-2">
+            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pr-2">
+              <DialogHeader className="pr-0">
+                <DialogTitle className="text-xl font-bold leading-[1.22] tracking-[-0.02em] sm:text-2xl">
+                  {article.title}
+                </DialogTitle>
+                <DialogDescription className="pt-1 text-xs text-stone-600 dark:text-slate-400">
+                  <span className="font-semibold text-stone-800 dark:text-slate-200">
+                    {article.sourceName}
+                  </span>
+                  {article.publishedAt ? (
+                    <span className="tabular-nums">{` · ${article.publishedAt}`}</span>
+                  ) : null}
+                  <span className="tabular-nums">{` · ${article.readTime}`}</span>
+                </DialogDescription>
+              </DialogHeader>
+
               {readerParagraphs.map((paragraph, idx) => (
                 <p
                   key={idx}
@@ -139,7 +140,7 @@ export function QuickBriefDialog({
               )}
             </div>
 
-            <DialogFooter className="mt-4 flex-col items-stretch gap-3">
+            <DialogFooter className="shrink-0 mt-4 flex-col items-stretch gap-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <Button
