@@ -95,7 +95,7 @@ export const CATEGORIES: CategoryMeta[] = [
 export const DAILY_EDITION: DailyEdition = {
   "dateLabel": "Friday, December 25, 2026",
   "editionNumber": "Edition #359",
-  "updatedAt": "Updated 10:39 PM IST",
+  "updatedAt": "Updated 11:30 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -286,55 +286,6 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
-      "id": "space-964fec8065",
-      "category": "space",
-      "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
-      "summary": "Explore Hubble Science Hubble Space Telescope NASA’s Hubble Telescope… Hubble Home Overview About Hubble The History of Hubble Hubble Timeline Why Have a Telescope in Space? Hubble by the Numbers At the Museum FAQs...",
-      "fullContent": [
-        "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
-        "Young planets outside our solar system, called exoplanets, can be subjected to severe stresses under the influence of their host star, particularly if they are in close orbits. The active star’s powerful winds and strong radiation can strip the planet’s atmosphere, blowing it away into space. Astronomers using NASA’s Hubble Space Telescope have found a planet whose atmosphere is not only being removed, but also is being funneled toward the star by the star’s magnetic field. This represents a never-before-seen example of magnetic siphoning, a type of phenomenon known as magnetic star-planet interaction.",
-        "The finding, published Thursday in Nature Astronomy, illustrates the extreme environments that planets can be exposed to in their early lives. It also demonstrates the role that stellar magnetic fields can play in shaping the early evolution of some planetary systems.",
-        "The planet, DS Tucanae A b, is a warm, Neptune-sized world that orbits its star every eight days at a distance of less than 8 million miles (13 million kilometers). Its host star, DS Tuc A, is a young, Sun-like star located only about 140 light-years from Earth. When NASA’s TESS (Transiting Exoplanet Survey Satellite) discovered DS Tuc A b in 2019 through the transit method, astronomers recognized that it would be a perfect target to look for signs of atmospheric escape due to its close orbit around an active star.",
-        "A team led by lead author Leonardo dos Santos, associate astronomer at the Space Telescope Science Institute, first observed DS Tuc A b with Hubble in 2020. Hubble’s ability to observe ultraviolet light and obtain high-resolution spectra were critical to the study. Ultraviolet light allowed the team to study the planet’s upper atmosphere and determine the motion of any escaping hydrogen gas.",
-        "“When I analyzed that data, I realized that there was something interesting happening, but we didn’t know exactly what it was. So, we applied for more Hubble time to observe more transits. And with more observations came more questions. We spent a few years trying to make heads or tails of what we were observing,” said dos Santos.",
-        "The puzzle was that the observations showed hydrogen gas streaming toward the star at high speeds, between 60 and 250 miles per second (100 to 400 kilometers per second). The team expected to see gas flowing outward under the influence of the star’s winds, not inward.",
-        "They also detected signs of hydrogen gas both preceding and following the planet. After comparing the data to models created by co-author Andres Presa of Leiden University, Netherlands, the team concluded that the best way to explain the observations was if the planet’s escaping atmosphere was being trapped by the star’s magnetic field lines and funneled toward the star. Much like Earth’s magnetic field, stars like DS Tuc A have both a north and south magnetic pole. But because the star is made of plasma, and is young and active, its magnetic field gets more complicated. Some of its magnetic field lines loop from one pole to the other, some make smaller loops on its surface, and other lines curve outward into space.",
-        "“You need a strong atmospheric outflow from the planet to make its way inward until it intersects and is captured by the star’s magnetic field,” said dos Santos. The gas then streams along those field lines and is swallowed into the star."
-      ],
-      "keyTakeaways": [],
-      "sourceName": "NASA",
-      "sourceUrl": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere",
-      "publishedAt": "Dec 24, 2026",
-      "publishedAtIso": "2026-12-24T10:00:00.000Z",
-      "readTime": "3 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-803ab0e095",
-      "category": "space",
-      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
-      "summary": "5 min read Preparations for Next Moonwalk Simulations Underway (and Underwater) The three propulsive drones that make up NASA’s MoonFall mission scout the lunar surface in this artist’s concept. One drone is depicted...",
-      "fullContent": [
-        "Preparations for Next Moonwalk Simulations Underway (and Underwater)",
-        "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s Jet Propulsion Laboratory in Southern California. The mission, MoonFall, is part of Phase 1 of Moon Base, humanity’s first lunar outpost.",
-        "Since NASA announced MoonFall in March 2026, a team of about 140 JPL engineers and specialists has worked to refine the mission concept and drone design, construct prototypes, test systems in real and simulated environments, and plan the build-out of hardware. They’re currently field-testing flight software using a commercial drone. About a year from now, the first MoonFall drone will be complete and ready for environmental testing to ensure it can withstand the rigors of launch and landing.",
-        "“It’s been a whirlwind. We went from something that was barely a concept back in February to preliminary design to building hardware in such a short amount of time,” said Ray Baker, project manager for the MoonFall mission at JPL. “Now we’re entering a critical period, and we’re pumped to begin cutting metal.”",
-        "By the end of 2028, a trio of three-legged drones — each about 6.6 feet (2 meters) in diameter and 3.8 feet (1.2 meters) tall — will fly to the Moon (a fourth drone will stay on Earth as a spare). The mission will launch from Cape Canaveral Space Force Station in Florida aboard a Blue Origin New Glenn rocket. A customized version of Firefly Aerospace’s Elytra Dark spacecraft will separate from the rocket and transport the drones from Earth orbit to the Moon, then deploy them about 22 miles (35 kilometers) above the lunar surface. Each 550-pound (250-kilogram) drone will employ six small rocket engines to autonomously land in separate, strategically important locations.",
-        "Then, during the daylight hours of a single lunar day (about 14 Earth days), the drones will make up to four parabolic hops, with each drone aiming to cover about 3.1 miles (5 kilometers) in total. (Their total range will depend on the amount of fuel they expend on their initial descent to the surface.) The goal is to demonstrate the viability of MoonFall drones for future exploration and science endeavors while also transmitting never-before-seen images and other science data back to Earth.",
-        "“They’ll fly over and survey the terrain we can’t access with astronauts or rovers — doing reconnaissance for the Moon Base,” said Autumn Lui, deputy project manager for the mission at JPL. “We’re calling them drones because they’ll perform a similar function to terrestrial drones, but really these are small spacecraft in their own right.”",
-        "While route planning will be completed before the mission launches, the drones will rely on software and algorithms like those Ingenuity relied on to take off and land autonomously, using their navigation and hazard-avoidance cameras as well as other sensors to make adjustments in flight and pinpoint safe landing spots."
-      ],
-      "keyTakeaways": [],
-      "sourceName": "NASA JPL",
-      "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl",
-      "publishedAt": "Dec 23, 2026",
-      "publishedAtIso": "2026-12-23T17:00:09.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
       "id": "space-1be875c563",
       "category": "space",
       "title": "Hera’s asteroids spotlit in sunlight",
@@ -357,6 +308,58 @@ export const DAILY_EDITION: DailyEdition = {
       "publishedAt": "Dec 23, 2026",
       "publishedAtIso": "2026-12-23T13:56:16.000Z",
       "readTime": "2 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-5d19534502",
+      "category": "space",
+      "title": "Extended Hera mission will go to unknown asteroid",
+      "summary": "The European Space Agency’s Hera mission for planetary defence will go on to visit a third asteroid once its current exploration of the Didymos and Dimorphos binary system comes to an end next year. After an 11-month...",
+      "fullContent": [
+        "The European Space Agency’s Hera mission for planetary defence will go on to visit a third asteroid once its current exploration of the Didymos and Dimorphos binary system comes to an end next year.",
+        "After an 11-month trip into the inner Asteroid Belt, on 8 May 2028 the spacecraft will perform a flyby of the 12-km-diameter asteroid Benguella, about which almost nothing is known.",
+        "Hera will then return to Didymos and Dimorphos at the end of that year to find out if the asteroids – and their surrounding cloud of boulders – have changed in the meantime.",
+        "“I am very happy to announce that ESA’s Space Safety Programme Board have agreed to a Hera mission extension well beyond our originally planned mission end next June,” comments Hera mission manager Ian Carnelli.",
+        "“Hera has been performing phenomenally well and that performance means we still have a substantial surplus of propellant, so the option to go further was open – and our scientific team had plenty of suggestions!",
+        "“What is exciting is that we are going on to an asteroid that is more than an order of magnitude bigger than our current binary system, and one that really is terra incognita for asteroid scientists!",
+        "Hera is currently undertaking a six-month exploration of 730-m-diamater Didymos and its 151-m-diamater Dimorphos moonlet, the latter the first Solar System object to have had its orbit measurably changed by human action after NASA’s DART spacecraft impacted it in 2022.",
+        "The demands of orbital mechanics mean that, after an 11-month cruise phase, Hera’s visit to Benguella will instead be a flyby lasting just a single day.",
+        "“Even such a quick flyby should teach us a ton,” explains Hera principal investigator Patrick Michel, Director of Research at CNRS / Observatoire de la Côte d'Azur. “Benguella sits in a size range we’ve barely explored, with an unknown spectral type, no observed light curves to give clues to its shape and spin as well as a mysterious origin.”",
+        "Michael Kueppers, ESA’s Hera project scientist, adds: “Every asteroid we visit brings surprises, and this one will have many for sure – then finally we will return to Didymos and Dimorphos to see how they might have evolved within a short human timeline, not an astronomical one!”"
+      ],
+      "keyTakeaways": [],
+      "sourceName": "ESA",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
+      "publishedAt": "Dec 22, 2026",
+      "publishedAtIso": "2026-12-22T09:59:14.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-989d3aa959",
+      "category": "space",
+      "title": "Artemis solar wing controller tested in Europe",
+      "summary": "The technology responsible for moving the European Service Module’s solar arrays that power NASA’s Orion spacecraft was recently tested at ESTEC, ESA’s technical centre in the Netherlands.",
+      "fullContent": [
+        "The technology responsible for moving the European Service Module’s solar arrays that power NASA’s Orion spacecraft was recently tested at ESTEC, ESA’s technical centre in the Netherlands.",
+        "A view of Orion during Artemis I. The SADM can be seen at the bottom of the solar wing, perpendicular to it and attached to the body of the European Service Module.",
+        "During Artemis missions, Orion and its crew rely on the European Service Module for propulsion, water, oxygen, thermal control and electricity. Four seven-metre-long solar wings, supplied by Airbus in the Netherlands, generate the spacecraft’s electrical power.",
+        "Keeping these wings pointed towards the Sun is the job of the European-built Solar Array Drive Assembly (SADA), which rotates and tilts each wing to maximise power generation.",
+        "The qualification model of the Solar Array Drive Mechanism up close. The cylinder in the forefront is the inner axis, with the grey cylinder and red top representing the outer axis.",
+        "“The European Service Module’s solar arrays are Orion’s sole source of electricity in space, so the SADA that pivots them towards the Sun is critical for keeping the spacecraft powered throughout the mission,” shares Yohann Roux, European Service Module avionics lead engineer at ESA.",
+        "The SADA also repositions the wings to protect them during engine firings and enables spacecraft inspections using cameras mounted at their tips.",
+        "The qualification models of two SADMs and one SADE being tested in Maxwell - these would control two of the European Service Module's four solar wings.",
+        "Supplied by Beyond Gravity in Switzerland, the SADA comprises four Solar Array Drive Mechanisms (SADM) controlled in pairs by two Solar Array Drive Electronics (SADE) units.",
+        "Each mechanism moves a solar wing around two axes: an inner axis tilts the wing forwards and backwards, while an outer axis allows continuous 360-degree rotation."
+      ],
+      "keyTakeaways": [],
+      "sourceName": "ESA",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/moon/artemis/artemis-solar-wing-controller-tested-in-europe",
+      "publishedAt": "Dec 22, 2026",
+      "publishedAtIso": "2026-12-22T08:58:32.000Z",
+      "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
@@ -387,32 +390,6 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
-      "id": "world-4c6846bb59",
-      "category": "world",
-      "title": "Tirudui ped: A bamboo voice that carries a community in India",
-      "summary": "‘An instrument becomes meaningful when it is carried in the habits of a community’ Originally published on Global Voices Tirurdui ped, a traditional Sora musical instrument, Gunupur, Rayagada, Odisha, India...",
-      "fullContent": [
-        "‘An instrument becomes meaningful when it is carried in the habits of a community’",
-        "Originally published on Global Voices",
-        "Tirurdui ped, a traditional Sora musical instrument, Gunupur, Rayagada, Odisha, India. Screenshot from a video hosted on Wikimedia Commons ( CC BY-SA 4.0 ).",
-        "The Tirudui ped is a traditional bamboo musical instrument, played by the Sora, an Indigenous people who primarily live in Rayagada and Gajapati districts in southern Odisha, in eastern India. It can be mistaken for a simple bamboo stick. Listeners often confuse it with the Tarate, another instrument made of bamboo and brass, and the Sura Campet, made of horn and brass. All three are wind instruments, usually made of hollow wood with small holes, and few outsiders know them well. The Tirudui ped differs from both.",
-        "The Tirudui Ped is a wind instrument made from hollowed bamboo. It has five or more holes on one side and one on the other, and players direct air through them to produce different notes. The sound is silky and mellow, and has a lovely quality which seems to reflect that of the area in which the bamboo was sourced.",
-        "Furthermore, the sal leaf is also a key component in the making of this instrument. Sal trees grow in forests across eastern and central India, and people have long put them to practical use. Sal leaves are used to help join the bamboo sections. Plant resin can additionally be used when they can get it. As Panuel Gamango, a Sora cultural activist, explains:",
-        "When an instrument is made from the forest, its music carries the memory of the forest.",
-        "When I first heard the Tirudui ped, I thought of a “voice.” It was soft and surprisingly vivid. Unlike a drum or a trumpet, it did not seek to dominate those around it. Rather, it drifted through the air as if the forest, the open spaces and the village were talking with one another.",
-        "As a Wikimedian and cultural heritage researcher, I often find myself drawn to simple objects which are imbued with significant human importance. Tirudui ped is just such an item. Both its materials and the sounds it produces are sourced from, and then given back to, the local community.",
-        "Tirudui ped is a traditional bamboo musical instrument used by the Sora community of southern Odisha State, India. The device is small and easy to carry, and is used by farmers out in the fields. Photo via Wikimedia Commons by Abhishek Kumar Dash ( CC BY-SA 4.0 )."
-      ],
-      "keyTakeaways": [],
-      "sourceName": "Global Voices",
-      "sourceUrl": "https://globalvoices.org/2026/12/25/tirudui-ped-a-bamboo-voice-that-carries-a-community",
-      "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T00:00:00.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Global",
-      "weightage": "standard"
-    },
-    {
       "id": "world-04fa20146b",
       "category": "world",
       "title": "World News in Brief: Deadly attacks in Ukraine, civilians killed in Afghanistan airstrike, Haiti appeal, record West Bank settler attacks",
@@ -434,6 +411,32 @@ export const DAILY_EDITION: DailyEdition = {
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169066",
       "publishedAt": "Dec 23, 2026",
       "publishedAtIso": "2026-12-23T12:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Global",
+      "weightage": "standard"
+    },
+    {
+      "id": "world-bf97a929b2",
+      "category": "world",
+      "title": "UN rights chief ‘appalled’ by US plan to deport Somali refugees",
+      "summary": "UN human rights chief Volker Türk said on Thursday he was “appalled” by a United States decision to remove Somali refugees who have not obtained permanent resident status, urging the US Administration to drop the plan.",
+      "fullContent": [
+        "UN human rights chief Volker Türk said on Thursday he was “appalled” by a United States decision to remove Somali refugees who have not obtained permanent resident status, urging the US Administration to drop the plan.",
+        "The Department of Homeland Security mandated that all Somali nationals with refugee status who have not obtained permanent residency must leave the country by 15 February 2027 or face deportation.",
+        "The plans rest on the “asserted grounds that this whole group of people poses harm to the United States,” Mr. Türk said in a statement issued in Geneva.",
+        "A federal judge temporarily suspended the measure on Wednesday, granting the roughly 4,400 people affected a reprieve until 8 January to allow both sides to present their arguments and to prevent irreparable harm.",
+        "The UN says that Somalia faces a severe humanitarian crisis with some 5.4 million people facing food insecurity.",
+        "Heavy fighting also recently erupted in the southwestern city of Baidoa.",
+        "In 2024, about 98,000 people born in Somalia were living in the United States, according to US Census Bureau estimates.",
+        "Under international human rights and refugee law, states are bound not to return people to places where they would be at risk of persecution, torture or other serious irreparable harm – a fundamental principle known as non-refoulement, the High Commissioner said.",
+        "“This principle of non-refoulement is a cornerstone of international law and must be assessed on an individual basis, case by case,” he said.",
+        "“It cannot be swept aside on a simple claim that an entire group of people poses a generalized threat.”"
+      ],
+      "keyTakeaways": [],
+      "sourceName": "UN News",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169073",
+      "publishedAt": "Dec 24, 2026",
+      "publishedAtIso": "2026-12-24T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
       "weightage": "standard"
