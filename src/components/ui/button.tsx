@@ -8,11 +8,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-indigo-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_2px_6px_rgba(79,70,229,0.28)] hover:bg-indigo-700',
+          'bg-gradient-to-b from-indigo-500 via-indigo-600 to-indigo-700 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_2px_6px_rgba(79,70,229,0.32),0_10px_20px_-8px_rgba(79,70,229,0.45)] hover:brightness-105',
         dark:
-          'bg-slate-900 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_2px_6px_rgba(15,23,42,0.22)] hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_2px_8px_rgba(0,0,0,0.3)] dark:hover:bg-slate-200',
+          'bg-gradient-to-b from-slate-800 to-slate-950 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_2px_6px_rgba(15,23,42,0.28),0_8px_18px_-8px_rgba(15,23,42,0.45)] hover:from-slate-700 hover:to-slate-900 dark:from-white dark:to-slate-100 dark:text-slate-950 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_10px_rgba(0,0,0,0.45)] dark:hover:from-white dark:hover:to-slate-200',
         outline:
-          'border border-stone-200 bg-white text-stone-700 hover:bg-stone-100 hover:text-stone-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white',
+          'border border-[var(--ax-border)] bg-white/80 backdrop-blur-md text-zinc-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(15,23,42,0.05)] hover:bg-white hover:border-[var(--ax-border-strong)] dark:bg-zinc-900/75 dark:text-zinc-200 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] dark:hover:bg-zinc-800/90',
         subtle:
           'border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:bg-indigo-500/25',
         ghost:

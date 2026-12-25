@@ -37,7 +37,7 @@ export function SiteHeader({
   onResetHome,
 }: SiteHeaderProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--ax-border)] bg-white/85 backdrop-blur-md dark:bg-[#09090b]/85">
+    <header className="ax-glass-panel sticky top-0 z-30 border-b border-[var(--ax-border)] bg-white/75 shadow-[0_1px_0_var(--ax-border),0_8px_24px_-16px_rgba(15,23,42,0.14)] dark:bg-[#07070a]/75">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8">
         {/* Masthead Brand */}
         <div className="flex items-center justify-between gap-3">
@@ -115,7 +115,7 @@ export function SiteHeader({
               onChange={(e) => onSearchChange(e.target.value)}
               aria-label="Search headlines"
               placeholder="Search headlines, CVEs, missions..."
-              className="border-[var(--ax-border)] bg-[var(--ax-surface-muted)] pr-8 pl-10 focus-visible:bg-[var(--ax-surface)]"
+              className="rounded-xl border-[var(--ax-border)] bg-[var(--ax-surface-muted)] pr-8 pl-10 shadow-[inset_0_1px_2px_rgba(15,23,42,0.06)] focus-visible:bg-[var(--ax-surface)]"
             />
             {searchQuery && (
               <button

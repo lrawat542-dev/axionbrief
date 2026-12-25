@@ -76,7 +76,7 @@ export function DashboardStrip({
               initial={false}
               animate={{ scaleX: progressRatio }}
               transition={{ type: 'spring', stiffness: 180, damping: 24 }}
-              className="h-full w-full origin-left rounded-full bg-indigo-600 dark:bg-indigo-500"
+              className="h-full w-full origin-left rounded-full bg-gradient-to-r from-indigo-600 via-violet-500 to-sky-500 shadow-[0_0_12px_rgba(99,102,241,0.45)]"
             />
           </div>
         </div>
@@ -100,7 +100,7 @@ export function DashboardStrip({
                 onClick={() => onSelectCategory(isSelected ? 'all' : cat.id)}
                 className={cn(
                   'group flex min-w-[92px] shrink-0 cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition-colors sm:min-w-0',
-                  'shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_4px_10px_-4px_rgba(15,23,42,0.12)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_6px_14px_-6px_rgba(0,0,0,0.48)]',
+                  'shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_3px_rgba(15,23,42,0.05)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
                   isSelected
                     ? 'border-indigo-500 bg-indigo-50/90 ring-1 ring-indigo-500/35 dark:border-indigo-400 dark:bg-indigo-500/15'
                     : 'border-[var(--ax-border)] bg-[var(--ax-surface-muted)]/80 hover:border-[var(--ax-border-strong)] hover:bg-[var(--ax-surface)]',

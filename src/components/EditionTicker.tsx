@@ -31,19 +31,19 @@ export function EditionTicker({
   return (
     <>
       {/* Top Edition Dateline Bar */}
-      <div className="border-b border-white/10 bg-[#09090b] text-zinc-200">
+      <div className="border-b border-indigo-300/20 bg-gradient-to-r from-[#0f172a] via-[#1e2952] to-[#0f172a] text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] dark:border-white/10 dark:from-[#0b1120] dark:via-[#172554] dark:to-[#0b1120]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-[11px] sm:px-6 sm:text-xs lg:px-8">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span className="font-mono-label font-medium tracking-[0.06em] text-zinc-100 uppercase">
+            <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]" />
+            <span className="font-mono-label font-medium tracking-[0.06em] text-white uppercase">
               {dateLabel}
             </span>
-            <span className="hidden text-zinc-600 sm:inline">/</span>
-            <span className="font-mono-label hidden tracking-wide text-zinc-400 sm:inline">
+            <span className="hidden text-indigo-300/50 sm:inline">/</span>
+            <span className="font-mono-label hidden tracking-wide text-slate-200/90 sm:inline">
               {editionNumber}
             </span>
           </div>
-          <div className="font-mono-label text-[11px] text-zinc-400">
+          <div className="font-mono-label text-[11px] text-slate-200/90">
             {updatedAt} · {totalBriefs} Briefs
           </div>
         </div>
@@ -52,7 +52,7 @@ export function EditionTicker({
       {/* Breaking Headlines Ticker */}
       <div className="overflow-hidden border-b border-[var(--ax-border)] bg-[var(--ax-surface-muted)] text-zinc-800 dark:text-zinc-200">
         <div className="mx-auto flex max-w-7xl items-center">
-          <div className="font-mono-label z-10 shrink-0 border-r border-[var(--ax-border)] bg-zinc-950 px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] text-white uppercase sm:px-4 dark:bg-indigo-600">
+          <div className="font-mono-label z-10 shrink-0 border-r border-[var(--ax-border)] bg-gradient-to-b from-[#1e3a8a] to-[#172554] px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] text-white uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] sm:px-4 dark:from-indigo-600 dark:to-indigo-700">
             Latest
           </div>
           <div className="ticker-viewport no-scrollbar relative flex-1 overflow-hidden py-1.5">

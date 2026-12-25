@@ -405,8 +405,10 @@ export function BeatGraphic({
         {category === 'world' && <WorldArtwork uid={uid} />}
       </motion.div>
 
-      {/* Subtle glass rim & bottom readability fade */}
+      {/* Laminated glass reflection & crisp inner rims */}
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(125deg,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.04)_34%,transparent_52%)]" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-white/5" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/25" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-white/15" />
 
       {isCard && badgeText && (
