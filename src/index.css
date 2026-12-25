@@ -26,6 +26,26 @@
   --ax-shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 44px -14px rgba(99, 102, 241, 0.24);
 }
 
+:root[data-glass="clear"] {
+  --ax-surface: rgba(255, 255, 255, 0.62);
+  --ax-surface-muted: rgba(244, 244, 248, 0.56);
+}
+
+.dark[data-glass="clear"] {
+  --ax-surface: rgba(18, 18, 24, 0.58);
+  --ax-surface-muted: rgba(28, 28, 36, 0.58);
+}
+
+:root[data-glass="solid"] {
+  --ax-surface: #ffffff;
+  --ax-surface-muted: #f4f4f8;
+}
+
+.dark[data-glass="solid"] {
+  --ax-surface: #121218;
+  --ax-surface-muted: #1c1c24;
+}
+
 @layer base {
   html {
     font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -117,6 +137,17 @@
 .ax-glass-panel {
   backdrop-filter: blur(20px) saturate(165%);
   -webkit-backdrop-filter: blur(20px) saturate(165%);
+}
+
+[data-glass="clear"] .ax-glass-panel {
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+}
+
+[data-glass="solid"] .ax-glass-panel {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background-color: var(--ax-surface-solid);
 }
 
 .ax-scrollbar {

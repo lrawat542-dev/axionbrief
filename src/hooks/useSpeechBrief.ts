@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { readStorageValue, writeStorageValue } from '@/lib/utils';
 
 export type PlaybackRate = 1 | 1.25 | 1.5;
+
+export interface NarratorVoice {
+  voiceURI: string;
+  name: string;
+  lang: string;
+  localService: boolean;
+}
 
 export interface SpeechQueueItem {
   id: string;
@@ -11,6 +19,9 @@ export interface SpeechQueueItem {
 }
 
 const RATES: PlaybackRate[] = [1, 1.25, 1.5];
+const VOICE_STORAGE_KEY = 'axionbrief-voice';
+const NATURAL_VOICE_RE =
+  /\b(natural|neural|enhanced|premium|online|google|samantha|daniel|aria|jenny|sonia|neerja|prabhat)\b/i;
 
 function checkSpeechSupport(): boolean {
   return (
@@ -75,12 +86,50 @@ function cancelSpeechCleanly() {
   }
 }
 
+function getPreferredEnglishVoices(): NarratorVoice[] {
+  if (!checkSpeechSupport()) return [];
+  const raw = window.speechSynthesis.getVoices();
+  if (!Array.isArray(raw) || raw.length === 0) return [];
+
+  const seen = new Set<string>();
+  const english = raw.filter((voice) => {
+    if (!voice || !voice.voiceURI || seen.has(voice.voiceURI)) return false;
+    if (!/^en([-_]|$)/i.test(voice.lang || '')) return false;
+    seen.add(voice.voiceURI);
+    return true;
+  });
+
+  const scoreVoice = (voice: SpeechSynthesisVoice): number => {
+    const lang = (voice.lang || '').toLowerCase();
+    let score = 0;
+    if (lang.startsWith('en-us')) score += 4;
+    else if (lang.startsWith('en-gb') || lang.startsWith('en-in')) score += 3;
+    if (NATURAL_VOICE_RE.test(voice.name || '')) score += 3;
+    if (voice.localService) score += 1;
+    return score;
+  };
+
+  return english
+    .sort((a, b) => scoreVoice(b) - scoreVoice(a) || a.name.localeCompare(b.name))
+    .slice(0, 8)
+    .map((voice) => ({
+      voiceURI: voice.voiceURI,
+      name: voice.name,
+      lang: voice.lang,
+      localService: voice.localService,
+    }));
+}
+
 export function useSpeechBrief() {
   const [isSupported] = useState<boolean>(checkSpeechSupport);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(-1);
   const [rate, setRate] = useState<PlaybackRate>(1);
+  const [voices, setVoices] = useState<NarratorVoice[]>(() => getPreferredEnglishVoices());
+  const [selectedVoiceURI, setSelectedVoiceURI] = useState<string>(
+    () => readStorageValue(VOICE_STORAGE_KEY) ?? '',
+  );
   const [queue, setQueue] = useState<SpeechQueueItem[]>([]);
   const [mode, setMode] = useState<'digest' | 'article' | null>(null);
 
@@ -89,7 +138,8 @@ export function useSpeechBrief() {
   const chunksRef = useRef<string[]>([]);
   const chunkIndexRef = useRef(0);
   const rateRef = useRef<PlaybackRate>(1);
-  const rateDirtyWhilePausedRef = useRef(false);
+  const selectedVoiceURIRef = useRef<string>(selectedVoiceURI);
+  const settingsDirtyWhilePausedRef = useRef(false);
   const currentIndexRef = useRef(-1);
   const isPlayingRef = useRef(false);
   const isPausedRef = useRef(false);
@@ -104,7 +154,7 @@ export function useSpeechBrief() {
     chunksRef.current = [];
     chunkIndexRef.current = 0;
     currentIndexRef.current = -1;
-    rateDirtyWhilePausedRef.current = false;
+    settingsDirtyWhilePausedRef.current = false;
     isPlayingRef.current = false;
     isPausedRef.current = false;
   }, []);
@@ -145,14 +195,24 @@ export function useSpeechBrief() {
 
       const utterance = new window.SpeechSynthesisUtterance(chunks[chunkIdx]);
       utterance.rate = overrideRate ?? rateRef.current;
-      utterance.lang = 'en-US';
+
+      const targetURI = selectedVoiceURIRef.current;
+      const chosenVoice = targetURI
+        ? window.speechSynthesis.getVoices().find((v) => v.voiceURI === targetURI)
+        : undefined;
+      if (chosenVoice) {
+        utterance.voice = chosenVoice;
+        utterance.lang = chosenVoice.lang || 'en-US';
+      } else {
+        utterance.lang = 'en-US';
+      }
 
       currentIndexRef.current = itemIndex;
       chunkIndexRef.current = chunkIdx;
       setCurrentIndex(itemIndex);
       isPlayingRef.current = true;
       isPausedRef.current = false;
-      rateDirtyWhilePausedRef.current = false;
+      settingsDirtyWhilePausedRef.current = false;
       setIsPlaying(true);
       setIsPaused(false);
 
@@ -194,7 +254,7 @@ export function useSpeechBrief() {
       queueRef.current = items;
       chunksRef.current = [];
       chunkIndexRef.current = 0;
-      rateDirtyWhilePausedRef.current = false;
+      settingsDirtyWhilePausedRef.current = false;
       setQueue(items);
       setMode(nextMode);
       speakChunk(0, 0, sessionId);
@@ -208,7 +268,7 @@ export function useSpeechBrief() {
 
     const synth = window.speechSynthesis;
     if (isPausedRef.current || synth.paused) {
-      if (rateDirtyWhilePausedRef.current) {
+      if (settingsDirtyWhilePausedRef.current) {
         sessionRef.current += 1;
         const sessionId = sessionRef.current;
         cancelSpeechCleanly();
@@ -243,21 +303,52 @@ export function useSpeechBrief() {
       speakChunk(idx, chunkIndexRef.current, sessionId, nextRate);
     } else if (isPausedRef.current) {
       // Apply the new rate cleanly when playback resumes.
-      rateDirtyWhilePausedRef.current = true;
+      settingsDirtyWhilePausedRef.current = true;
     }
   }, [speakChunk]);
 
+  const selectVoice = useCallback(
+    (voiceURI: string) => {
+      selectedVoiceURIRef.current = voiceURI;
+      setSelectedVoiceURI(voiceURI);
+      writeStorageValue(VOICE_STORAGE_KEY, voiceURI);
+
+      if (!checkSpeechSupport()) return;
+      const idx = currentIndexRef.current;
+      if (isPlayingRef.current && idx >= 0 && idx < queueRef.current.length) {
+        sessionRef.current += 1;
+        const sessionId = sessionRef.current;
+        cancelSpeechCleanly();
+        speakChunk(idx, chunkIndexRef.current, sessionId, rateRef.current);
+      } else if (isPausedRef.current) {
+        settingsDirtyWhilePausedRef.current = true;
+      }
+    },
+    [speakChunk],
+  );
+
   useEffect(() => {
     if (!checkSpeechSupport()) return;
+
+    const handleVoicesChanged = () => {
+      setVoices(getPreferredEnglishVoices());
+    };
 
     const handleUnload = () => {
       cancelSpeechCleanly();
     };
 
+    const synth = window.speechSynthesis;
+    if (typeof synth.addEventListener === 'function') {
+      synth.addEventListener('voiceschanged', handleVoicesChanged);
+    }
     window.addEventListener('beforeunload', handleUnload);
     window.addEventListener('pagehide', handleUnload);
 
     return () => {
+      if (typeof synth.removeEventListener === 'function') {
+        synth.removeEventListener('voiceschanged', handleVoicesChanged);
+      }
       window.removeEventListener('beforeunload', handleUnload);
       window.removeEventListener('pagehide', handleUnload);
       sessionRef.current += 1;
@@ -279,10 +370,13 @@ export function useSpeechBrief() {
     currentItem,
     activeId: currentItem?.id ?? null,
     rate,
+    voices,
+    selectedVoiceURI,
     mode,
     playQueue,
     togglePlayPause,
     stop,
     cycleRate,
+    selectVoice,
   };
 }

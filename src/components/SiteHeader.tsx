@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { CATEGORIES, type CategoryId } from '@/data/dailyBriefing';
 import {
   AxionLogo,
@@ -9,7 +10,19 @@ import {
 } from '@/components/Icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { cn } from '@/lib/utils';
+import { cn, type GlassMode, type ReaderTextSize } from '@/lib/utils';
+
+const GLASS_OPTIONS: { value: GlassMode; label: string }[] = [
+  { value: 'clear', label: 'Clear' },
+  { value: 'frosted', label: 'Frosted' },
+  { value: 'solid', label: 'Solid' },
+];
+
+const TEXT_SIZE_OPTIONS: { value: ReaderTextSize; label: string }[] = [
+  { value: 'normal', label: 'Normal' },
+  { value: 'large', label: 'Large' },
+  { value: 'xl', label: 'XL' },
+];
 
 interface SiteHeaderProps {
   searchQuery: string;
@@ -17,10 +30,14 @@ interface SiteHeaderProps {
   showSavedOnly: boolean;
   savedCount: number;
   darkMode: boolean;
+  glassMode: GlassMode;
+  readerTextSize: ReaderTextSize;
   onSearchChange: (value: string) => void;
   onSelectCategory: (category: CategoryId | 'all') => void;
   onToggleSaved: () => void;
   onToggleTheme: () => void;
+  onGlassModeChange: (mode: GlassMode) => void;
+  onReaderTextSizeChange: (size: ReaderTextSize) => void;
   onResetHome: () => void;
 }
 
@@ -30,14 +47,58 @@ export function SiteHeader({
   showSavedOnly,
   savedCount,
   darkMode,
+  glassMode,
+  readerTextSize,
   onSearchChange,
   onSelectCategory,
   onToggleSaved,
   onToggleTheme,
+  onGlassModeChange,
+  onReaderTextSizeChange,
   onResetHome,
 }: SiteHeaderProps) {
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
+  const mobileAaRef = useRef<HTMLButtonElement | null>(null);
+  const desktopAaRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!appearanceOpen) return;
+
+    const handlePointerDown = (event: MouseEvent | TouchEvent) => {
+      const target = event.target as Node | null;
+      if (target && headerRef.current && !headerRef.current.contains(target)) {
+        setAppearanceOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setAppearanceOpen(false);
+        const desktopBtn = desktopAaRef.current;
+        if (desktopBtn && desktopBtn.offsetParent !== null) {
+          desktopBtn.focus();
+        } else {
+          mobileAaRef.current?.focus();
+        }
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('touchstart', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('touchstart', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [appearanceOpen]);
+
   return (
-    <header className="ax-glass-panel sticky top-0 z-30 border-b border-[var(--ax-border)] bg-white/75 shadow-[0_1px_0_var(--ax-border),0_8px_24px_-16px_rgba(15,23,42,0.14)] dark:bg-[#07070a]/75">
+    <header
+      ref={headerRef}
+      className="ax-glass-panel sticky top-0 z-30 border-b border-[var(--ax-border)] bg-white/75 shadow-[0_1px_0_var(--ax-border),0_8px_24px_-16px_rgba(15,23,42,0.14)] dark:bg-[#07070a]/75"
+    >
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8">
         {/* Masthead Brand */}
         <div className="flex items-center justify-between gap-3">
@@ -94,16 +155,29 @@ export function SiteHeader({
             </div>
           </div>
 
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={onToggleTheme}
-            aria-label="Toggle theme"
-            aria-pressed={darkMode}
-            className="sm:hidden"
-          >
-            {darkMode ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
-          </Button>
+          <div className="flex items-center gap-1.5 sm:hidden">
+            <Button
+              ref={mobileAaRef}
+              variant={appearanceOpen ? 'subtle' : 'outline'}
+              size="icon"
+              onClick={() => setAppearanceOpen((v) => !v)}
+              aria-label="Appearance settings"
+              aria-expanded={appearanceOpen}
+              aria-haspopup="dialog"
+              className="font-editorial text-[13px] font-bold tracking-tight"
+            >
+              Aa
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={onToggleTheme}
+              aria-label="Toggle theme"
+              aria-pressed={darkMode}
+            >
+              {darkMode ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
+            </Button>
+          </div>
         </div>
 
         {/* Search & Controls */}
@@ -153,6 +227,19 @@ export function SiteHeader({
           </Button>
 
           <Button
+            ref={desktopAaRef}
+            variant={appearanceOpen ? 'subtle' : 'outline'}
+            size="icon"
+            onClick={() => setAppearanceOpen((v) => !v)}
+            aria-label="Appearance settings"
+            aria-expanded={appearanceOpen}
+            aria-haspopup="dialog"
+            className="hidden font-editorial text-[13px] font-bold tracking-tight sm:inline-flex"
+          >
+            Aa
+          </Button>
+
+          <Button
             variant="outline"
             size="icon"
             onClick={onToggleTheme}
@@ -164,6 +251,72 @@ export function SiteHeader({
           </Button>
         </div>
       </div>
+
+      {appearanceOpen && (
+        <div className="pointer-events-none absolute top-full inset-x-0 z-40 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-end pt-2">
+            <div
+              role="dialog"
+              aria-label="Appearance settings"
+              className="ax-glass-panel pointer-events-auto w-64 space-y-3.5 rounded-2xl border border-[var(--ax-border)] bg-white/92 p-3.5 text-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_20px_44px_-14px_rgba(15,23,42,0.28)] dark:bg-[#121218]/92 dark:text-zinc-100 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_24px_48px_-14px_rgba(0,0,0,0.75)]"
+            >
+              <div>
+                <div className="font-mono-label mb-1.5 text-[10px] font-semibold tracking-[0.12em] text-stone-600 uppercase dark:text-slate-400">
+                  Glass
+                </div>
+                <div className="grid grid-cols-3 gap-1 rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-1">
+                  {GLASS_OPTIONS.map((opt) => {
+                    const isActive = glassMode === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => onGlassModeChange(opt.value)}
+                        className={cn(
+                          'cursor-pointer rounded-lg px-2 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none',
+                          isActive
+                            ? 'bg-indigo-600 text-white shadow-xs'
+                            : 'text-stone-700 hover:bg-white/70 dark:text-slate-300 dark:hover:bg-white/10',
+                        )}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <div className="font-mono-label mb-1.5 text-[10px] font-semibold tracking-[0.12em] text-stone-600 uppercase dark:text-slate-400">
+                  Reader Text
+                </div>
+                <div className="grid grid-cols-3 gap-1 rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-1">
+                  {TEXT_SIZE_OPTIONS.map((opt) => {
+                    const isActive = readerTextSize === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => onReaderTextSizeChange(opt.value)}
+                        className={cn(
+                          'cursor-pointer rounded-lg px-2 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none',
+                          isActive
+                            ? 'bg-indigo-600 text-white shadow-xs'
+                            : 'text-stone-700 hover:bg-white/70 dark:text-slate-300 dark:hover:bg-white/10',
+                        )}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

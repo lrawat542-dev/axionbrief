@@ -2,11 +2,45 @@ import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import type { CategoryId, NewsItem } from '@/data/dailyBriefing';
 
+export type GlassMode = 'clear' | 'frosted' | 'solid';
+export type ReaderTextSize = 'normal' | 'large' | 'xl';
+
 const VALID_CATEGORIES = new Set<CategoryId>(['ai', 'cyber', 'health', 'space', 'world']);
 const LEGACY_POSITIONAL_ID_RE = /^(ai|cyber|health|space|world)-\d+$/i;
+const ABBREV_DOT_RE =
+  /\b(U\.S|U\.K|E\.U|Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|Jan|Feb|Mar|Apr|Aug|Sept|Oct|Nov|Dec)\./g;
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
+}
+
+/**
+ * Splits a multi-sentence paragraph into its opening lead sentence and the
+ * remainder, preserving common abbreviations. Single-sentence text returns
+ * an empty lead so short summaries aren't entirely bolded.
+ */
+export function splitLeadSentence(text: string): { lead: string; rest: string } {
+  const trimmed = text.trim();
+  if (!trimmed) return { lead: '', rest: '' };
+
+  const masked = trimmed.replace(ABBREV_DOT_RE, (match) => {
+    // Replace dots with single null chars so indices stay 1:1 with `trimmed`.
+    return match.replace(/\./g, '\u0000');
+  });
+
+  const match = /^([\s\S]*?[.!?])(?=\s+[\s\S])/.exec(masked);
+  if (!match) {
+    return { lead: '', rest: trimmed };
+  }
+
+  const endIdx = match[1].length;
+  const lead = trimmed.slice(0, endIdx).trim();
+  const rest = trimmed.slice(endIdx).trim();
+  if (!lead || !rest) {
+    return { lead: '', rest: trimmed };
+  }
+
+  return { lead, rest };
 }
 
 export function sanitizeExternalUrl(rawUrl: string): string | null {

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import type { PlaybackRate, SpeechQueueItem } from '@/hooks/useSpeechBrief';
+import type { NarratorVoice, PlaybackRate, SpeechQueueItem } from '@/hooks/useSpeechBrief';
 import { PauseIcon, PlayIcon, StopIcon } from '@/components/Icons';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -12,9 +12,20 @@ interface AudioMiniPlayerProps {
   isPlaying: boolean;
   isPaused: boolean;
   rate: PlaybackRate;
+  voices: NarratorVoice[];
+  selectedVoiceURI: string;
+  onSelectVoice: (uri: string) => void;
   onCycleRate: () => void;
   onTogglePlayPause: () => void;
   onStop: () => void;
+}
+
+function formatVoiceLabel(name: string): string {
+  const cleaned = name
+    .replace(/^Microsoft\s+/i, '')
+    .replace(/\s*-\s*English.*$/i, '')
+    .trim();
+  return cleaned || name;
 }
 
 const EQ_BARS = [
@@ -33,6 +44,9 @@ export function AudioMiniPlayer({
   isPlaying,
   isPaused,
   rate,
+  voices,
+  selectedVoiceURI,
+  onSelectVoice,
   onCycleRate,
   onTogglePlayPause,
   onStop,
@@ -108,6 +122,22 @@ export function AudioMiniPlayer({
             </div>
 
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              {voices.length > 1 && (
+                <select
+                  aria-label="Narrator voice"
+                  value={selectedVoiceURI}
+                  onChange={(e) => onSelectVoice(e.target.value)}
+                  className="hidden max-w-[130px] cursor-pointer truncate rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-xs font-medium text-slate-200 transition hover:border-slate-600 focus-visible:ring-2 focus-visible:ring-indigo-400/70 focus-visible:outline-none sm:block"
+                >
+                  <option value="">Default voice</option>
+                  {voices.map((voice) => (
+                    <option key={voice.voiceURI} value={voice.voiceURI}>
+                      {formatVoiceLabel(voice.name)}
+                    </option>
+                  ))}
+                </select>
+              )}
+
               <Button
                 variant="player"
                 size="sm"

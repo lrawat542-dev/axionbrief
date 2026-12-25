@@ -1,8 +1,10 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowUp } from 'lucide-react';
 import {
   AnimatePresence,
   MotionConfig,
   motion,
+  useReducedMotion,
   useScroll,
   useSpring,
 } from 'motion/react';
@@ -13,6 +15,7 @@ import {
   type NewsItem,
 } from '@/data/dailyBriefing';
 import { AmbientBackdrop } from '@/components/AmbientBackdrop';
+import { AudioBriefCta } from '@/components/AudioBriefCta';
 import { AudioMiniPlayer } from '@/components/AudioMiniPlayer';
 import { BeatGraphic } from '@/components/BeatGraphic';
 import { DashboardStrip } from '@/components/DashboardStrip';
@@ -21,6 +24,7 @@ import { CategoryIcon } from '@/components/Icons';
 import type { InfoModalTab } from '@/components/InfoModal';
 import { LeadStoryHero } from '@/components/LeadStoryHero';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { PrivacyTrustStrip } from '@/components/PrivacyTrustStrip';
 import { QuickBriefDialog } from '@/components/QuickBriefDialog';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -38,6 +42,8 @@ import {
   removeStorageValue,
   sanitizeExternalUrl,
   writeStorageValue,
+  type GlassMode,
+  type ReaderTextSize,
 } from '@/lib/utils';
 
 const LazyInfoModal = lazy(() =>
@@ -47,6 +53,22 @@ const LazyInfoModal = lazy(() =>
 const categoryMap = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
 const READ_STORAGE_KEY = `axionbrief-read-${DAILY_EDITION.dateLabel}`;
 const SAVED_ITEMS_STORAGE_KEY = 'axionbrief-saved-items';
+const GLASS_STORAGE_KEY = 'axionbrief-glass';
+const TEXT_SIZE_STORAGE_KEY = 'axionbrief-text-size';
+
+function readGlassMode(): GlassMode {
+  const stored = readStorageValue(GLASS_STORAGE_KEY);
+  return stored === 'clear' || stored === 'frosted' || stored === 'solid'
+    ? stored
+    : 'frosted';
+}
+
+function readReaderTextSize(): ReaderTextSize {
+  const stored = readStorageValue(TEXT_SIZE_STORAGE_KEY);
+  return stored === 'normal' || stored === 'large' || stored === 'xl'
+    ? stored
+    : 'normal';
+}
 
 export function App() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all');
@@ -59,10 +81,12 @@ export function App() {
   const [infoModalOpen, setInfoModalOpen] = useState(false);
   const [infoModalMounted, setInfoModalMounted] = useState(false);
   const [infoModalTab, setInfoModalTab] = useState<InfoModalTab>('about');
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
   const resultsCountRef = useRef<HTMLDivElement | null>(null);
   const speech = useSpeechBrief();
+  const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll();
   const smoothScrollProgress = useSpring(scrollYProgress, {
@@ -74,6 +98,8 @@ export function App() {
   const [darkMode, setDarkMode] = useState<boolean>(
     () => readStorageValue('axionbrief-theme') === 'dark',
   );
+  const [glassMode, setGlassMode] = useState<GlassMode>(readGlassMode);
+  const [readerTextSize, setReaderTextSize] = useState<ReaderTextSize>(readReaderTextSize);
 
   const [savedItems, setSavedItems] = useState<NewsItem[]>(() =>
     readSavedItems(SAVED_ITEMS_STORAGE_KEY),
@@ -103,6 +129,23 @@ export function App() {
       writeStorageValue('axionbrief-theme', 'light');
     }
   }, [darkMode]);
+
+  useEffect(() => {
+    document.documentElement.dataset.glass = glassMode;
+    writeStorageValue(GLASS_STORAGE_KEY, glassMode);
+  }, [glassMode]);
+
+  useEffect(() => {
+    writeStorageValue(TEXT_SIZE_STORAGE_KEY, readerTextSize);
+  }, [readerTextSize]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 480);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     writeStorageValue(SAVED_ITEMS_STORAGE_KEY, JSON.stringify(savedItems));
@@ -375,6 +418,8 @@ export function App() {
           showSavedOnly={showSavedOnly}
           savedCount={savedItems.length}
           darkMode={darkMode}
+          glassMode={glassMode}
+          readerTextSize={readerTextSize}
           onSearchChange={setSearchQuery}
           onSelectCategory={(cat) => {
             setShowSavedOnly(false);
@@ -382,6 +427,8 @@ export function App() {
           }}
           onToggleSaved={() => setShowSavedOnly((v) => !v)}
           onToggleTheme={() => setDarkMode((d) => !d)}
+          onGlassModeChange={setGlassMode}
+          onReaderTextSizeChange={setReaderTextSize}
           onResetHome={handleResetFilters}
         />
 
@@ -401,17 +448,37 @@ export function App() {
 
           <AnimatePresence initial={false}>
             {isDefaultView && leadStory && (
-              <LeadStoryHero
-                leadStory={leadStory}
-                leadCategory={categoryMap[leadStory.category]}
-                domainSnapshots={domainSnapshots}
-                readIds={readIds}
-                speechSupported={speech.isSupported}
-                isDigestActive={isDigestActive}
-                isSpeechPlaying={speech.isPlaying}
-                onOpenArticle={openArticle}
-                onListenDigest={handleListenDigest}
-              />
+              <motion.div
+                key="hero-band"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.24, ease: 'easeOut' }}
+                className="relative mb-10 overflow-hidden rounded-3xl border border-[var(--ax-border)] bg-gradient-to-br from-indigo-50/60 via-white/55 to-sky-50/45 p-4 shadow-[var(--ax-shadow-card)] backdrop-blur-md sm:p-6 dark:from-indigo-950/25 dark:via-[#111118]/75 dark:to-slate-950/45"
+              >
+                <motion.div
+                  aria-hidden="true"
+                  initial={false}
+                  animate={
+                    prefersReducedMotion ? undefined : { opacity: [0.55, 0.9, 0.55] }
+                  }
+                  transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+                  className="pointer-events-none absolute -top-16 -right-12 h-72 w-96 rounded-full bg-[radial-gradient(ellipse_at_top_right,rgba(99,102,241,0.22),rgba(168,85,247,0.14)_40%,rgba(34,211,238,0.14)_70%,transparent_85%)] blur-2xl"
+                />
+                <div className="relative z-10 [&>section]:mb-0 sm:[&>section]:mb-0">
+                  <LeadStoryHero
+                    leadStory={leadStory}
+                    leadCategory={categoryMap[leadStory.category]}
+                    domainSnapshots={domainSnapshots}
+                    readIds={readIds}
+                    speechSupported={speech.isSupported}
+                    isDigestActive={isDigestActive}
+                    isSpeechPlaying={speech.isPlaying}
+                    onOpenArticle={openArticle}
+                    onListenDigest={handleListenDigest}
+                  />
+                </div>
+              </motion.div>
             )}
           </AnimatePresence>
 
@@ -544,6 +611,68 @@ export function App() {
                 </Button>
               </Card>
             </motion.div>
+          ) : isDefaultView ? (
+            <div className="space-y-12">
+              {CATEGORIES.map((cat) => {
+                const catItems = filteredItems.filter((item) => item.category === cat.id);
+                if (catItems.length === 0) return null;
+
+                return (
+                  <section key={cat.id} aria-labelledby={`beat-heading-${cat.id}`}>
+                    <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-[var(--ax-border)] pb-3">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className={cn('h-2.5 w-2.5 shrink-0 rounded-full', cat.dotClass)}
+                          />
+                          <h2
+                            id={`beat-heading-${cat.id}`}
+                            className="font-editorial text-xl font-bold tracking-tight text-stone-950 sm:text-2xl dark:text-white"
+                          >
+                            {cat.label}
+                          </h2>
+                        </div>
+                        <p className="mt-1 pl-5 text-xs text-stone-600 sm:text-sm dark:text-slate-400">
+                          {cat.tagline}
+                        </p>
+                      </div>
+
+                      <div className="flex shrink-0 items-center gap-3 pl-5 sm:pl-0">
+                        <span className="font-mono-label text-[11px] text-stone-600 dark:text-slate-400">
+                          {catItems.length} {catItems.length === 1 ? 'brief' : 'briefs'}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedCategory(cat.id);
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          className="cursor-pointer rounded-md text-xs font-semibold text-indigo-700 transition hover:underline focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none dark:text-indigo-400"
+                        >
+                          Focus beat →
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                      {catItems.map((item, idx) => (
+                        <StoryCard
+                          key={item.id}
+                          item={item}
+                          category={categoryMap[item.category]}
+                          index={idx}
+                          isSaved={savedIdSet.has(item.id)}
+                          isRead={readIds.includes(item.id)}
+                          onOpen={openArticle}
+                          onToggleSave={toggleSave}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
+            </div>
           ) : (
             <motion.section layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               <AnimatePresence mode="popLayout">
@@ -562,6 +691,17 @@ export function App() {
               </AnimatePresence>
             </motion.section>
           )}
+
+          <AudioBriefCta
+            speechSupported={speech.isSupported}
+            isDigestActive={isDigestActive}
+            isSpeechPlaying={speech.isPlaying}
+            copied={copiedDigest}
+            onListenDigest={handleListenDigest}
+            onCopyDigest={handleCopyDigest}
+          />
+
+          <PrivacyTrustStrip />
         </main>
 
         <SiteFooter
@@ -593,6 +733,7 @@ export function App() {
           speechSupported={speech.isSupported}
           isThisArticleActive={isThisArticleActive}
           isSpeechPlaying={speech.isPlaying}
+          readerTextSize={readerTextSize}
           onClose={() => setActiveArticle(null)}
           onToggleSave={toggleSave}
           onListenArticle={handleListenArticle}
@@ -608,10 +749,42 @@ export function App() {
           isPlaying={speech.isPlaying}
           isPaused={speech.isPaused}
           rate={speech.rate}
+          voices={speech.voices}
+          selectedVoiceURI={speech.selectedVoiceURI}
+          onSelectVoice={speech.selectVoice}
           onCycleRate={speech.cycleRate}
           onTogglePlayPause={speech.togglePlayPause}
           onStop={speech.stop}
         />
+
+        <AnimatePresence>
+          {showBackToTop && (
+            <motion.button
+              key="back-to-top"
+              type="button"
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              onClick={() =>
+                window.scrollTo({
+                  top: 0,
+                  behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                })
+              }
+              aria-label="Back to top"
+              className={cn(
+                'ax-glass-panel fixed right-4 z-30 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--ax-border)] bg-white/85 px-3.5 py-2 text-xs font-semibold text-stone-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_-10px_rgba(15,23,42,0.28)] transition hover:border-[var(--ax-border-strong)] hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none dark:bg-[#121218]/85 dark:text-slate-100 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_30px_-10px_rgba(0,0,0,0.65)] dark:hover:text-indigo-300',
+                speech.isActive
+                  ? 'bottom-[152px] md:bottom-[92px]'
+                  : 'bottom-[76px] md:bottom-5',
+              )}
+            >
+              <ArrowUp className="h-3.5 w-3.5" />
+              <span>Top</span>
+            </motion.button>
+          )}
+        </AnimatePresence>
 
         <MobileBottomNav
           isAllActive={selectedCategory === 'all' && !showSavedOnly && !unreadOnly}

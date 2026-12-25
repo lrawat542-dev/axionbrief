@@ -15,7 +15,7 @@ import { TiltCard } from '@/components/TiltCard';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { cn, sanitizeExternalUrl } from '@/lib/utils';
+import { cn, sanitizeExternalUrl, splitLeadSentence } from '@/lib/utils';
 
 interface LeadStoryHeroProps {
   leadStory: NewsItem;
@@ -45,6 +45,11 @@ export function LeadStoryHero({
     const normSummary = normalize(leadStory.summary);
     return leadStory.keyTakeaways.filter((point) => normalize(point) !== normSummary);
   }, [leadStory]);
+
+  const leadSummaryParts = useMemo(
+    () => splitLeadSentence(leadStory.summary),
+    [leadStory.summary],
+  );
 
   const safeLeadUrl = sanitizeExternalUrl(leadStory.sourceUrl);
   const isLeadRead = readIds.includes(leadStory.id);
@@ -119,7 +124,16 @@ export function LeadStoryHero({
             </h1>
 
             <p className="mb-6 max-w-[62ch] text-[15px] leading-[1.65] text-stone-700 sm:text-base dark:text-slate-300">
-              {leadStory.summary}
+              {leadSummaryParts.lead ? (
+                <>
+                  <strong className="font-semibold text-stone-950 dark:text-white">
+                    {leadSummaryParts.lead}
+                  </strong>{' '}
+                  {leadSummaryParts.rest}
+                </>
+              ) : (
+                leadStory.summary
+              )}
             </p>
 
             {leadTakeaways.length > 0 && (

@@ -2,7 +2,6 @@ import { Mail, Scale, User } from 'lucide-react';
 import type { CategoryId, CategoryMeta } from '@/data/dailyBriefing';
 import type { InfoModalTab } from '@/components/InfoModal';
 import { AxionLogo } from '@/components/Icons';
-import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 interface SiteFooterProps {
@@ -21,79 +20,109 @@ export function SiteFooter({
   return (
     <footer
       className={cn(
-        'mt-16 border-t border-[var(--ax-border)] bg-[var(--ax-surface)]',
+        'mt-16 border-t border-indigo-300/15 bg-gradient-to-b from-[#0b1120] to-[#070a14] text-slate-200',
         extraBottomPadding ? 'pb-40 md:pb-24' : 'pb-24 md:pb-10',
       )}
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 pt-9 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-3">
-            <AxionLogo className="h-8 w-8 shrink-0" />
-            <div className="text-xs leading-relaxed text-stone-600 dark:text-slate-400">
-              <span className="font-editorial text-sm font-bold text-stone-950 dark:text-white">
+      <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
+          {/* Column 1: Brand & Status */}
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-3">
+              <AxionLogo className="h-9 w-9 shrink-0 shadow-sm" />
+              <span className="font-editorial text-xl font-bold tracking-tight text-white">
                 AxionBrief
-              </span>{' '}
-              — Daily briefing on AI, Cyber Security, Health &amp; Fitness, Space, and World News.
+              </span>
+            </div>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-300">
+              Independent daily intelligence briefing across AI, Cyber Security, Health
+              &amp; Fitness, Space, and World News.
+            </p>
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-indigo-300/20 bg-white/5 px-3 py-1.5 text-[11px] font-medium text-slate-200">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)] animate-pulse motion-reduce:animate-none"
+              />
+              <span className="font-mono-label tracking-tight">
+                15 Open Sources · 30m Auto-Sync · 100% Static
+              </span>
             </div>
           </div>
-          <div className="flex flex-wrap gap-1.5">
-            {categories.map((cat) => (
-              <Button
-                key={cat.id}
-                variant="outline"
-                size="sm"
-                onClick={() => onSelectCategory(cat.id)}
-                className="h-7 rounded-lg px-2.5 text-xs font-medium"
-              >
-                {cat.shortLabel}
-              </Button>
-            ))}
+
+          {/* Column 2: News Beats */}
+          <div className="md:col-span-4">
+            <h2 className="font-mono-label text-[11px] font-semibold tracking-[0.14em] text-indigo-300 uppercase">
+              News Beats
+            </h2>
+            <ul className="mt-3.5 space-y-2">
+              {categories.map((cat) => (
+                <li key={cat.id}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSelectCategory(cat.id);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="group inline-flex cursor-pointer items-center gap-2.5 rounded-md py-0.5 text-sm font-medium text-slate-300 transition hover:text-white focus-visible:ring-2 focus-visible:ring-indigo-400/70 focus-visible:outline-none"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'h-1.5 w-1.5 shrink-0 rounded-full transition-transform group-hover:scale-125',
+                        cat.dotClass,
+                      )}
+                    />
+                    <span>{cat.label}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Publication */}
+          <div className="md:col-span-3">
+            <h2 className="font-mono-label text-[11px] font-semibold tracking-[0.14em] text-indigo-300 uppercase">
+              Publication
+            </h2>
+            <ul className="mt-3.5 space-y-2">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onOpenInfo('about')}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-md py-0.5 text-sm font-medium text-slate-300 transition hover:text-white focus-visible:ring-2 focus-visible:ring-indigo-400/70 focus-visible:outline-none"
+                >
+                  <User className="h-3.5 w-3.5 text-indigo-300" />
+                  <span>About Me</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onOpenInfo('copyright')}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-md py-0.5 text-sm font-medium text-slate-300 transition hover:text-white focus-visible:ring-2 focus-visible:ring-indigo-400/70 focus-visible:outline-none"
+                >
+                  <Scale className="h-3.5 w-3.5 text-indigo-300" />
+                  <span>Copyright &amp; Open Feeds</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onOpenInfo('contact')}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-md py-0.5 text-sm font-medium text-slate-300 transition hover:text-white focus-visible:ring-2 focus-visible:ring-indigo-400/70 focus-visible:outline-none"
+                >
+                  <Mail className="h-3.5 w-3.5 text-indigo-300" />
+                  <span>Contact Us</span>
+                </button>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-3 border-t border-[var(--ax-border)] pt-5 sm:flex-row sm:items-center">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] px-2.5 py-1 text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
-              <span
-                aria-hidden="true"
-                className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse motion-reduce:animate-none"
-              />
-              <span className="font-mono-label tracking-tight">
-                15 Direct Sources · 30m Auto-Sync · 100% Static
-              </span>
-            </div>
-            <div className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
-              © 2026 AxionBrief · Lokesh Rawat
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => onOpenInfo('about')}
-              className="h-8 rounded-lg px-2.5 text-xs font-semibold"
-            >
-              <User className="h-3.5 w-3.5" />
-              About Me
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => onOpenInfo('copyright')}
-              className="h-8 rounded-lg px-2.5 text-xs font-semibold"
-            >
-              <Scale className="h-3.5 w-3.5" />
-              Copyright
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => onOpenInfo('contact')}
-              className="h-8 rounded-lg px-2.5 text-xs font-semibold"
-            >
-              <Mail className="h-3.5 w-3.5" />
-              Contact Us
-            </Button>
+        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-5 text-xs text-slate-300 sm:flex-row sm:items-center">
+          <div className="font-medium text-slate-200">© 2026 AxionBrief · Lokesh Rawat</div>
+          <div className="text-slate-300/90">
+            No logins · No tracking · Open-distribution sources
           </div>
         </div>
       </div>
