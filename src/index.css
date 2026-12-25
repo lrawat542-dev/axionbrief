@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ax-canvas: #fafaf9;
+  --ax-surface: #ffffff;
+  --ax-surface-muted: #f4f4f5;
+  --ax-border: rgba(24, 24, 27, 0.1);
+  --ax-border-strong: rgba(24, 24, 27, 0.18);
+  --ax-accent: #4f46e5;
+}
+
+.dark {
+  --ax-canvas: #09090b;
+  --ax-surface: #111114;
+  --ax-surface-muted: #18181b;
+  --ax-border: rgba(255, 255, 255, 0.09);
+  --ax-border-strong: rgba(255, 255, 255, 0.16);
+  --ax-accent: #6366f1;
+}
+
+@layer base {
+  html {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background-color: var(--ax-canvas);
+  }
+
+  body {
+    background-color: var(--ax-canvas);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    background-color: rgba(79, 70, 229, 0.18);
+    color: #09090b;
+  }
+
+  .dark ::selection {
+    background-color: rgba(99, 102, 241, 0.34);
+    color: #fafafa;
+  }
+
+  .font-editorial {
+    font-family: Georgia, Cambria, 'Times New Roman', serif;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  .font-mono-label {
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 46s linear infinite;
+}
+
+.animate-ticker:hover,
+.animate-ticker:focus-within {
+  animation-play-state: paused;
+}
+
+.animate-ticker-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+
+  .ticker-viewport {
+    overflow-x: auto;
+  }
+
+  .ticker-duplicate {
+    display: none;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
