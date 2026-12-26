@@ -88,7 +88,10 @@ export function TiltCard({
   };
 
   return (
-    <div style={enabled ? { perspective: 1100 } : undefined} className={cn('h-full', className)}>
+    <div
+      style={enabled ? { perspective: 1100 } : undefined}
+      className={cn('h-full min-w-0 max-w-full', className)}
+    >
       <motion.div
         ref={ref}
         onMouseMove={handleMouseMove}
@@ -103,7 +106,7 @@ export function TiltCard({
               }
             : undefined
         }
-        className="relative h-full will-change-transform"
+        className="relative h-full min-w-0 max-w-full will-change-transform"
       >
         {/* Subtle beat-color outer glow aura on hover */}
         {enabled && (

@@ -421,13 +421,13 @@ export function BeatGraphic({
       ? 'h-24 sm:h-32'
       : variant === 'spotlight'
         ? 'h-20 sm:h-24'
-        : 'h-20';
+        : 'h-20 sm:h-24';
 
   return (
     <div
       aria-hidden="true"
       className={cn(
-        'relative w-full overflow-hidden',
+        'relative block w-full overflow-hidden leading-none',
         SURFACE_CLASS[category][slot],
         heightClass,
         className,

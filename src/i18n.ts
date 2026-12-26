@@ -212,6 +212,45 @@ export function localizeTrend(
   return 'नया';
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Pure relative freshness label computed against an explicit reference timestamp
+ * (never calling Date.now() inside React render).
+ */
+export function formatRelativeAge(
+  publishedAtIso: string | undefined,
+  referenceMs: number | undefined,
+  lang: Language,
+): string {
+  if (!publishedAtIso || typeof referenceMs !== 'number') return '';
+  const publishedMs = Date.parse(publishedAtIso);
+  if (!Number.isFinite(publishedMs)) return '';
+
+  const pubDate = new Date(publishedMs);
+  const refDate = new Date(referenceMs);
+  const pubUtcDay = Date.UTC(
+    pubDate.getUTCFullYear(),
+    pubDate.getUTCMonth(),
+    pubDate.getUTCDate(),
+  );
+  const refUtcDay = Date.UTC(
+    refDate.getUTCFullYear(),
+    refDate.getUTCMonth(),
+    refDate.getUTCDate(),
+  );
+  const diffDays = Math.max(0, Math.round((refUtcDay - pubUtcDay) / DAY_MS));
+
+  if (lang === 'hi') {
+    if (diffDays === 0) return 'आज';
+    if (diffDays === 1) return 'कल';
+    return `${diffDays} दिन पहले`;
+  }
+  if (diffDays === 0) return 'Today';
+  if (diffDays === 1) return 'Yesterday';
+  return `${diffDays} days ago`;
+}
+
 export function getLocalizedCategory(cat: CategoryMeta, lang: Language) {
   if (lang === 'hi') {
     const hi = CATEGORY_HI[cat.id];

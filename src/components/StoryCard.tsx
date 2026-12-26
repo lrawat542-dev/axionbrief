@@ -5,6 +5,7 @@ import {
   UI_COPY,
   formatLocalizedReadTime,
   formatLocalizedShortDate,
+  formatRelativeAge,
   getLocalizedCategory,
   getLocalizedStory,
   type Language,
@@ -53,6 +54,7 @@ export function StoryCard({
     typeof referenceMs === 'number' &&
     Number.isFinite(publishedMs) &&
     referenceMs - publishedMs > FORTY_EIGHT_HOURS_MS;
+  const relativeAge = formatRelativeAge(item.publishedAtIso, referenceMs, lang);
   return (
     <motion.div
       layout="position"
@@ -65,7 +67,7 @@ export function StoryCard({
         y: { duration: 0.24, delay: Math.min(index * 0.025, 0.18), ease: 'easeOut' },
         layout: { type: 'spring', stiffness: 320, damping: 32 },
       }}
-      className="h-full"
+      className="h-full min-w-0 max-w-full"
     >
       <TiltCard maxTilt={6} accentColor={item.category}>
         <Card
@@ -95,8 +97,8 @@ export function StoryCard({
             lang={lang}
           />
 
-          <div className="flex flex-1 flex-col justify-between p-5 pt-4">
-          <div>
+          <div className="flex min-w-0 flex-1 flex-col justify-between p-5 pt-4">
+          <div className="min-w-0">
             <div className="mb-3.5 flex items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
                 <Badge
@@ -156,27 +158,27 @@ export function StoryCard({
 
             <h3
               data-story-card-heading
-              className="font-editorial mb-2 text-[1.06rem] font-bold leading-[1.3] tracking-[-0.015em] text-stone-950 group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-300"
+              className="font-editorial mb-2 min-w-0 [overflow-wrap:anywhere] text-[1.06rem] font-bold leading-[1.3] tracking-[-0.015em] text-stone-950 group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-300"
             >
               <button
                 type="button"
                 title={localizedStory.title}
                 onClick={() => onOpen(item)}
-                className="line-clamp-3 cursor-pointer text-left focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none"
+                className="line-clamp-3 cursor-pointer text-left [overflow-wrap:anywhere] focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none"
               >
                 {localizedStory.title}
               </button>
             </h3>
-            <p className="line-clamp-3 text-sm leading-[1.6] text-stone-700 dark:text-slate-300">
+            <p className="line-clamp-3 [overflow-wrap:anywhere] text-sm leading-[1.6] text-stone-700 dark:text-slate-300">
               {localizedStory.summary}
             </p>
           </div>
 
-          <div className="mt-5 flex flex-col gap-2 border-t border-[var(--ax-border)] pt-3.5 text-xs">
+          <div className="mt-5 flex min-w-0 flex-col gap-2 border-t border-[var(--ax-border)] pt-3.5 text-xs">
             <div className="flex min-w-0 items-center justify-between gap-2 text-zinc-600 dark:text-zinc-400">
               <span
                 title={`${t.courtesy} ${item.sourceName}${item.author ? ` · ${t.byAuthor} ${item.author}` : ''}`}
-                className="min-w-0 truncate"
+                className="min-w-0 flex-1 truncate"
               >
                 {t.courtesy}{' '}
                 <span className="font-semibold text-zinc-800 dark:text-zinc-200">
@@ -184,14 +186,18 @@ export function StoryCard({
                 </span>
                 {item.author ? ` · ${item.author}` : ''}
               </span>
-              {item.publishedAt ? (
+              {(item.publishedAt || relativeAge) ? (
                 <span
                   className={cn(
-                    'font-mono-label shrink-0 text-[11px]',
-                    isOlderThan48h && 'font-semibold text-stone-800 dark:text-slate-200',
+                    'font-mono-label shrink-0 whitespace-nowrap text-[11px]',
+                    isOlderThan48h
+                      ? 'rounded-md border border-amber-200/80 bg-amber-50 px-1.5 py-0.5 font-semibold text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200'
+                      : 'text-zinc-600 dark:text-zinc-400',
                   )}
                 >
-                  {formatLocalizedShortDate(item.publishedAt, lang)}
+                  {item.publishedAt ? formatLocalizedShortDate(item.publishedAt, lang) : ''}
+                  {item.publishedAt && relativeAge ? ' · ' : ''}
+                  {relativeAge}
                 </span>
               ) : null}
             </div>

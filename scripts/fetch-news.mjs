@@ -718,10 +718,26 @@ export function cleanDescription(text) {
   return out;
 }
 
+const NAV_MENU_BOILERPLATE_RE =
+  /(?:hubble home\s+overview|about hubble\s+the history|skip to (?:main )?content|explore\s+[a-z][a-z\s]{0,24}\s+science\b|mission operations\s+science highlights)/i;
+
+function isNavMenuText(text) {
+  if (!text) return true;
+  const trimmed = text.trim();
+  if (NAV_MENU_BOILERPLATE_RE.test(trimmed)) return true;
+  const words = trimmed.split(/\s+/);
+  if (words.length >= 6 && !/[.!?।]/.test(trimmed)) {
+    const titleCaseCount = words.filter((w) => /^[A-Z]/.test(w)).length;
+    if (titleCaseCount / words.length >= 0.7) return true;
+  }
+  return false;
+}
+
 export function isWeakSummary(text) {
   if (!text) return true;
   const trimmed = text.trim();
   if (trimmed.length < 20) return true;
+  if (isNavMenuText(trimmed)) return true;
   if (
     /^(?:get caught up|read more|click here|watch now|listen now|full story)\.?$/i.test(
       trimmed,
@@ -875,10 +891,19 @@ export function parseFeedItems(
     const canonicalUrl = normalizeUrl(rawLink);
     if (!canonicalUrl || isBlocked(canonicalUrl, blocklist)) continue;
 
-    const rawDescHtml = isAtom
-      ? getRawNodeString(entry?.content) || getRawNodeString(entry?.summary)
-      : getRawNodeString(entry?.['content:encoded']) || getRawNodeString(entry?.description);
-    const rawDesc = rawDescHtml ? decodeHtml(rawDescHtml) : '';
+    const rawSummaryHtml = isAtom
+      ? getRawNodeString(entry?.summary)
+      : getRawNodeString(entry?.description);
+    const rawContentHtml = isAtom
+      ? getRawNodeString(entry?.content)
+      : getRawNodeString(entry?.['content:encoded']);
+    const rawDescHtml = rawContentHtml || rawSummaryHtml;
+    const summaryCandidate = rawSummaryHtml ? cleanDescription(decodeHtml(rawSummaryHtml)) : '';
+    const contentCandidate = rawContentHtml ? cleanDescription(decodeHtml(rawContentHtml)) : '';
+    const rawDesc =
+      summaryCandidate && !isWeakSummary(summaryCandidate)
+        ? summaryCandidate
+        : contentCandidate || summaryCandidate;
     const rawDate = isAtom
       ? getNodeText(entry?.published) || getNodeText(entry?.updated)
       : getNodeText(entry?.pubDate);
@@ -900,12 +925,12 @@ export function parseFeedItems(
     const cleanedDesc = cleanDescription(rawDesc);
     const fallbackUsed = isWeakSummary(cleanedDesc);
     const summary = fallbackUsed
-      ? `Latest report from ${sourceConfig.sourceName}. Open the original link for full coverage.`
+      ? `Open the brief to read this story from ${sourceConfig.sourceName}.`
       : truncateAtWord(cleanedDesc, 220);
 
     const normTitle = normalizeTitleKey(title);
     const extractedParagraphs = splitLongParagraphs(extractParagraphs(rawDescHtml)).filter(
-      (p) => normalizeTitleKey(p) !== normTitle,
+      (p) => normalizeTitleKey(p) !== normTitle && !isNavMenuText(p),
     );
     const fullContent =
       extractedParagraphs.length > 0

@@ -139,7 +139,7 @@ test('parseFeedItems drops stale items, weak summaries, and duplicates never lea
 
   assert.equal(items.length, 1);
   assert.equal(items[0].sourceUrl, 'https://example.com/fresh');
-  assert.equal(items[0].summary, 'Latest report from Test News. Open the original link for full coverage.');
+  assert.equal(items[0].summary, 'Open the brief to read this story from Test News.');
   assert.deepEqual(items[0].keyTakeaways, []);
   assert.equal(isWeakSummary('Get caught up.'), true);
   assert.deepEqual(buildTakeaways('Single sentence summary only.', false), []);
@@ -790,4 +790,29 @@ test('cleanDescription strips leading reading-time and feed promo boilerplate', 
     cleanDescription('Read more about the launch window. Actual mission update begins here.'),
     'Actual mission update begins here.',
   );
+});
+
+test('parseFeedItems skips NASA navigation-menu boilerplate and prefers clean description', () => {
+  const now = new Date('2026-12-26T12:00:00.000Z');
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>
+    <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+      <channel><title>NASA</title>
+        <item>
+          <title>Hubble Captures Spiral Galaxy</title>
+          <link>https://science.nasa.gov/missions/hubble/spiral-test</link>
+          <description>Hubble Space Telescope NASA's Hubble Telescope… Hubble Home Overview About Hubble The History of Hubble</description>
+          <content:encoded><![CDATA[<p>Hubble Home Overview About Hubble The History of Hubble Mission Operations Science Highlights</p>]]></content:encoded>
+          <pubDate>Sat, 26 Dec 2026 10:00:00 GMT</pubDate>
+        </item>
+      </channel>
+    </rss>`;
+  const items = parseFeedItems(
+    rss,
+    { category: 'space', sourceName: 'NASA', impactLabel: 'Space', licenseName: 'US Public Domain' },
+    5,
+    { now, maxAgeMs: 72 * 60 * 60 * 1000 },
+  );
+  assert.equal(items.length, 1);
+  assert.ok(!items[0].summary.includes('Hubble Home Overview'));
+  assert.equal(items[0].summary, 'Open the brief to read this story from NASA.');
 });

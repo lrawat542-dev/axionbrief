@@ -6,6 +6,7 @@ import {
   UI_COPY,
   formatLocalizedReadTime,
   formatLocalizedShortDate,
+  formatRelativeAge,
   getLocalizedCategory,
   getLocalizedStory,
   type Language,
@@ -31,6 +32,7 @@ interface LeadStoryHeroProps {
   domainSnapshots: DomainSnapshot[];
   readIds: string[];
   readProgress: number;
+  referenceMs?: number;
   threeEnabled: boolean;
   onToggleThree: () => void;
   activeAudioCategory?: CategoryId | null;
@@ -48,6 +50,7 @@ export function LeadStoryHero({
   domainSnapshots,
   readIds,
   readProgress,
+  referenceMs,
   threeEnabled,
   onToggleThree,
   activeAudioCategory = null,
@@ -106,6 +109,14 @@ export function LeadStoryHero({
     : null;
   const isLeadTranslated = lang === 'hi' && Boolean(leadStory.hi?.title);
   const isLeadRead = readIds.includes(leadStory.id);
+  const leadRelativeAge = formatRelativeAge(leadStory.publishedAtIso, referenceMs, lang);
+  const leadPublishedMs = leadStory.publishedAtIso
+    ? Date.parse(leadStory.publishedAtIso)
+    : NaN;
+  const isLeadOlderThan48h =
+    typeof referenceMs === 'number' &&
+    Number.isFinite(leadPublishedMs) &&
+    referenceMs - leadPublishedMs > 48 * 60 * 60 * 1000;
 
   return (
     <motion.section
@@ -180,21 +191,32 @@ export function LeadStoryHero({
                   {t.translatedFromEnglish}
                 </Badge>
               )}
-              {leadStory.publishedAt && (
-                <span className="font-mono-label text-[11px] text-stone-600 dark:text-slate-400">
-                  {formatLocalizedShortDate(leadStory.publishedAt, lang)}
+              {(leadStory.publishedAt || leadRelativeAge) && (
+                <span
+                  className={cn(
+                    'font-mono-label shrink-0 whitespace-nowrap text-[11px]',
+                    isLeadOlderThan48h
+                      ? 'rounded-md border border-amber-200/80 bg-amber-50 px-1.5 py-0.5 font-semibold text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200'
+                      : 'text-stone-600 dark:text-slate-400',
+                  )}
+                >
+                  {leadStory.publishedAt
+                    ? formatLocalizedShortDate(leadStory.publishedAt, lang)
+                    : ''}
+                  {leadStory.publishedAt && leadRelativeAge ? ' · ' : ''}
+                  {leadRelativeAge}
                 </span>
               )}
             </div>
 
             <h1
               title={localizedLead.title}
-              className="font-editorial mb-3.5 line-clamp-3 text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-stone-950 sm:text-[1.75rem] lg:text-[2rem] dark:text-white"
+              className="font-editorial mb-3.5 line-clamp-3 [overflow-wrap:anywhere] text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-stone-950 sm:text-[1.75rem] lg:text-[2rem] dark:text-white"
             >
               {localizedLead.title}
             </h1>
 
-            <p className="mb-6 max-w-[62ch] text-[15px] leading-[1.65] text-stone-700 sm:text-base dark:text-slate-300">
+            <p className="mb-6 max-w-[62ch] [overflow-wrap:anywhere] text-[15px] leading-[1.65] text-stone-700 sm:text-base dark:text-slate-300">
               {leadSummaryParts.lead ? (
                 <>
                   <strong className="font-semibold text-stone-950 dark:text-white">

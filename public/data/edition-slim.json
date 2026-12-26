@@ -1,8 +1,8 @@
 {
-  "editionId": "f17f683ecf34",
+  "editionId": "e56d7a5e03e5",
   "dateLabel": "Saturday, December 26, 2026",
   "editionNumber": "Edition #360",
-  "updatedAt": "Updated 7:58 PM IST",
+  "updatedAt": "Updated 8:01 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -150,7 +150,7 @@
       "id": "space-964fec8065",
       "category": "space",
       "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
-      "summary": "Hubble Space Telescope NASA’s Hubble Telescope… Hubble Home Overview About Hubble The History of Hubble Hubble Timeline Why Have a Telescope in Space? Hubble by the Numbers At the Museum FAQs Impact & Benefits...",
+      "summary": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
       "licenseName": "US Public Domain",
       "keyTakeaways": [],
       "sourceName": "NASA",
@@ -165,7 +165,7 @@
       "id": "space-803ab0e095",
       "category": "space",
       "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
-      "summary": "Preparations for Next Moonwalk Simulations Underway (and Underwater) The three propulsive drones that make up NASA’s MoonFall mission scout the lunar surface in this artist’s concept. One drone is depicted in the...",
+      "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s...",
       "author": "Jet Propulsion Laboratory",
       "licenseName": "US Public Domain",
       "keyTakeaways": [],
@@ -209,7 +209,7 @@
       "id": "world-1164a171ba",
       "category": "world",
       "title": "Q&A: Meet Onyekachi Ogbu, Igbo language activist",
-      "summary": "<big class='tagline'> African Languages Digital Activism: Onyekachi Ogbu on Making Igbo More Visible in the Digital World </big> Originally published on Global Voices Photo of Onyekachi Ogbu. Used with permission...",
+      "summary": "Through online language classes, digital content, translation and AI-related projects, Onyekachi is promoting Igbo literacy while highlighting the technological barriers that make it difficult for African languages...",
       "author": "Franca Umasoye Igwe",
       "licenseName": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
@@ -237,7 +237,24 @@
       "weightage": "standard"
     },
     {
-      "id": "india-68e5d77817",
+      "id": "india-4c6846bb59",
+      "category": "india",
+      "title": "Tirudui ped: A bamboo voice that carries a community in India",
+      "summary": "The Tirudui ped is a small bamboo wind instrument of the Sora people in southern Odisha. It calls farmers to the fields besides playing music, as documented by Wikimedia Commons.",
+      "author": "Guest Contributor",
+      "licenseName": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "keyTakeaways": [],
+      "sourceName": "Global Voices India",
+      "sourceUrl": "https://globalvoices.org/2026/12/25/tirudui-ped-a-bamboo-voice-that-carries-a-community",
+      "publishedAt": "Dec 25, 2026",
+      "publishedAtIso": "2026-12-25T00:00:00.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-4f9575f46e",
       "category": "india",
       "title": "Vice-President urges educational institutions to prepare students for emerging opportunities in AI, technology",
       "summary": "Vice-President C.P. Radhakrishnan on Saturday urged educational institutions to embrace artificial intelligence, technological advancements and innovation while instilling integrity, compassion, discipline and social...",
@@ -264,20 +281,6 @@
       "publishedAt": "Dec 25, 2026",
       "publishedAtIso": "2026-12-25T00:00:00.000Z",
       "readTime": "2 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-dae27870ea",
-      "category": "india",
-      "title": "Sheikh Hasina expresses ‘heartfelt gratitude’ to India for standing by Bangladesh during difficult times",
-      "summary": "Reaffirming her resolve to return to Dhaka in the coming days, former Bangladesh Prime Minister Sheikh Hasina on Saturday expressed gratitude to the government and people of India for standing by her country’s side...",
-      "keyTakeaways": [],
-      "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/sheikh-hasina-expresses-heartfelt-gratitude-to-india-for-standing-by-bangladesh-during-difficult-times",
-      "publishedAt": "Dec 26, 2026",
-      "publishedAtIso": "2026-12-26T13:01:29.000Z",
-      "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
     }

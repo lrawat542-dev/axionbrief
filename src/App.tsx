@@ -336,7 +336,7 @@ export function App() {
 
   useEffect(() => {
     const onScroll = () => {
-      setShowBackToTop(window.scrollY > 480);
+      setShowBackToTop(window.scrollY > 900);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -429,19 +429,28 @@ export function App() {
     return Number.isFinite(parsedLabel) ? parsedLabel : undefined;
   }, [edition.items, edition.dateLabel]);
 
-  // Shareable GitHub-Pages-safe hash routing (#/category/<id> and #/story/<id>).
+  // Shareable GitHub-Pages-safe hash routing (#/category/<id>, #/story/<id>, #/privacy).
   useEffect(() => {
     const validCategories = new Set<string>(CATEGORIES.map((c) => c.id));
     const applyHash = () => {
       const hash = window.location.hash || '';
+      if (hash === '#/privacy') {
+        setActiveArticle(null);
+        setInfoModalMounted(true);
+        setInfoModalTab('privacy');
+        setInfoModalOpen(true);
+        return;
+      }
       const catMatch = hash.match(/^#\/category\/([a-z0-9-]+)$/i);
       if (catMatch && validCategories.has(catMatch[1].toLowerCase())) {
+        setInfoModalOpen(false);
         setShowSavedOnly(false);
         setSelectedCategory(catMatch[1].toLowerCase() as CategoryId);
         return;
       }
       const storyMatch = hash.match(/^#\/story\/(.+)$/);
       if (storyMatch) {
+        setInfoModalOpen(false);
         const storyId = decodeURIComponent(storyMatch[1]);
         const found =
           edition.items.find((item) => item.id === storyId) ??
@@ -454,6 +463,7 @@ export function App() {
       }
       if (hash === '' || hash === '#' || hash === '#/') {
         setActiveArticle(null);
+        setInfoModalOpen(false);
       }
     };
 
@@ -467,11 +477,13 @@ export function App() {
 
   useEffect(() => {
     if (!hashInitializedRef.current) return;
-    const desiredHash = activeArticle
-      ? `#/story/${encodeURIComponent(activeArticle.id)}`
-      : selectedCategory !== 'all'
-        ? `#/category/${selectedCategory}`
-        : '#/';
+    const desiredHash = infoModalOpen && infoModalTab === 'privacy'
+      ? '#/privacy'
+      : activeArticle
+        ? `#/story/${encodeURIComponent(activeArticle.id)}`
+        : selectedCategory !== 'all'
+          ? `#/category/${selectedCategory}`
+          : '#/';
     const currentHash = window.location.hash || '#/';
     if (currentHash !== desiredHash) {
       const targetUrl =
@@ -480,18 +492,22 @@ export function App() {
           : `${window.location.pathname}${window.location.search}${desiredHash}`;
       window.history.replaceState(null, '', targetUrl);
     }
-  }, [selectedCategory, activeArticle]);
+  }, [selectedCategory, activeArticle, infoModalOpen, infoModalTab]);
 
+  // Avoid repeating the Lead Story inside the 6-Domain Snapshot card beside it.
   const domainSnapshots = useMemo(
     () =>
       CATEGORIES.map((cat) => ({
         category: cat,
-        story: edition.items.find((item) => item.category === cat.id),
+        story:
+          edition.items.find(
+            (item) => item.category === cat.id && item.id !== leadStory?.id,
+          ) ?? edition.items.find((item) => item.category === cat.id),
       })).filter(
         (entry): entry is { category: (typeof CATEGORIES)[number]; story: NewsItem } =>
           Boolean(entry.story),
       ),
-    [edition.items],
+    [edition.items, leadStory?.id],
   );
 
   const filteredItems = useMemo(() => {
@@ -806,6 +822,7 @@ export function App() {
                     domainSnapshots={domainSnapshots}
                     readIds={readIds}
                     readProgress={readProgress}
+                    referenceMs={editionReferenceMs}
                     threeEnabled={threeEnabled && isDefaultView}
                     onToggleThree={toggleThreeEnabled}
                     activeAudioCategory={activeAudioCategory}
@@ -1194,14 +1211,14 @@ export function App() {
               }
               aria-label={t.backToTop}
               className={cn(
-                'ax-glass-panel fixed right-4 z-30 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--ax-border)] bg-white/85 px-3.5 py-2 text-xs font-semibold text-stone-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_-10px_rgba(15,23,42,0.28)] transition hover:border-[var(--ax-border-strong)] hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none dark:bg-[#121218]/85 dark:text-slate-100 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_30px_-10px_rgba(0,0,0,0.65)] dark:hover:text-indigo-300',
+                'fixed right-3 z-30 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--ax-border)] bg-white text-xs font-semibold text-stone-800 shadow-[0_10px_28px_-10px_rgba(15,23,42,0.3)] transition hover:border-[var(--ax-border-strong)] hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none md:right-6 md:h-auto md:w-auto md:gap-1.5 md:px-3.5 md:py-2 dark:bg-[#111522] dark:text-slate-100 dark:shadow-[0_12px_30px_-10px_rgba(0,0,0,0.75)] dark:hover:text-indigo-300',
                 speech.isActive
-                  ? 'bottom-[152px] md:bottom-[92px]'
-                  : 'bottom-[76px] md:bottom-5',
+                  ? 'bottom-[156px] md:bottom-[92px]'
+                  : 'bottom-20 md:bottom-6',
               )}
             >
-              <ArrowUp className="h-3.5 w-3.5" />
-              <span>{t.backToTop}</span>
+              <ArrowUp className="h-4 w-4 md:h-3.5 md:w-3.5" />
+              <span className="hidden md:inline">{t.backToTop}</span>
             </motion.button>
           )}
         </AnimatePresence>

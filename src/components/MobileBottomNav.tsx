@@ -43,7 +43,7 @@ export function MobileBottomNav({
   return (
     <nav
       aria-label="Mobile navigation"
-      className="ax-glass-panel fixed inset-x-0 bottom-0 z-30 border-t border-[var(--ax-border)] bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_-8px_24px_-12px_rgba(15,23,42,0.16)] md:hidden dark:bg-[#0b1120]/95 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_-10px_28px_-12px_rgba(0,0,0,0.65)]"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--ax-border)] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.18)] md:hidden dark:bg-[#0b1120] dark:shadow-[0_-10px_28px_-12px_rgba(0,0,0,0.8)]"
     >
       <div className="grid grid-cols-4 gap-1 px-2 py-1.5">
         <button

@@ -17,7 +17,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
-export type InfoModalTab = 'about' | 'contact' | 'copyright';
+export type InfoModalTab = 'about' | 'privacy' | 'contact' | 'copyright';
 
 interface InfoModalProps {
   open: boolean;
@@ -87,6 +87,7 @@ export function InfoModal({
 
   const tabs: Array<{ id: InfoModalTab; label: string; icon: typeof User }> = [
     { id: 'about', label: t.aboutMe, icon: User },
+    { id: 'privacy', label: t.privacy, icon: ShieldCheck },
     { id: 'contact', label: t.contactUs, icon: Mail },
     { id: 'copyright', label: t.copyright, icon: Scale },
   ];
@@ -94,16 +95,20 @@ export function InfoModal({
   const headerTitle =
     activeTab === 'about'
       ? t.infoAboutTitle
-      : activeTab === 'contact'
-        ? t.infoContactTitle
-        : t.infoCopyrightTitle;
+      : activeTab === 'privacy'
+        ? t.privacyHeading
+        : activeTab === 'contact'
+          ? t.infoContactTitle
+          : t.infoCopyrightTitle;
 
   const headerDescription =
     activeTab === 'about'
       ? `${siteInfo.creatorName} · ${siteInfo.creatorRole}`
-      : activeTab === 'contact'
-        ? siteInfo.responseNote
-        : t.infoCopyrightDesc;
+      : activeTab === 'privacy'
+        ? t.privacyEyebrow
+        : activeTab === 'contact'
+          ? siteInfo.responseNote
+          : t.infoCopyrightDesc;
 
   const removalMailto = `mailto:${siteInfo.contactEmail}?subject=${encodeURIComponent(
     'Content Removal Request - AxionBrief',
@@ -221,6 +226,23 @@ export function InfoModal({
                 ))}
               </div>
             </div>
+          </div>
+        ) : activeTab === 'privacy' ? (
+          <div className="mt-5 space-y-3.5">
+            {t.privacyPillars.map(({ title, description }, idx) => (
+              <div
+                key={idx}
+                className="rounded-xl border border-stone-200 bg-stone-50/90 p-4 dark:border-slate-800 dark:bg-slate-800/50"
+              >
+                <div className="flex items-center gap-2 text-sm font-bold text-stone-900 dark:text-white">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                  <span>{title}</span>
+                </div>
+                <p className="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-slate-300">
+                  {description}
+                </p>
+              </div>
+            ))}
           </div>
         ) : activeTab === 'contact' ? (
           <div className="mt-5 space-y-5">
