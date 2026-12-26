@@ -105,7 +105,7 @@ export const CATEGORIES: CategoryMeta[] = [
 export const DAILY_EDITION: DailyEdition = {
   "dateLabel": "Saturday, December 26, 2026",
   "editionNumber": "Edition #360",
-  "updatedAt": "Updated 3:59 PM IST",
+  "updatedAt": "Updated 4:34 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -449,32 +449,6 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
-      "id": "india-58e42b3c71",
-      "category": "india",
-      "title": "President Murmu confers Pradhan Mantri Rashtriya Bal Puraskar 2026 on 22 children, praising their bravery, talent",
-      "summary": "President Droupadi Murmu on Saturday conferred the Pradhan Mantri Rashtriya Bal Puraskar 2026 on 22 children from 16 states and union territories at Vigyan Bhawan in New Delhi, praising their courage, talent, and...",
-      "fullContent": [
-        "President Droupadi Murmu on Saturday conferred the Pradhan Mantri Rashtriya Bal Puraskar 2026 on 22 children from 16 states and union territories at Vigyan Bhawan in New Delhi, praising their courage, talent, and achievements across multiple fields, stating that our ancient texts are filled with stories about the sensitivity and talent of children.",
-        "Addressing the ceremony, President Murmu highlighted young recipients who have broken world records, excelled as speakers, or risked their lives to help others.",
-        "“Some children have set world records at a very young age. Some have established themselves as extraordinary orators, making their mark on society through their exceptional talent. Others have even sacrificed their own lives while protecting children in distress around them,” President Murmu said.",
-        "President noted that children received posthumous honours for giving their lives to save others, stating, “This year, three children have been honoured posthumously for their indomitable courage and for sacrificing their own lives to save others. Eleven-year-old Lakshmi from Kanpur and 14-year-old Rohit from Darbhanga lost their lives while trying to save children younger than themselves. Lolo Biakthora from Mizoram did not even know how to swim, yet he jumped into a river to save a younger student from his school. While he succeeded in saving the student, he himself was swept away by the strong current.”",
-        "President Murmu extended condolences to the bereaved families, calling the children’s courage, sensitivity, and sacrifice vital human strengths.",
-        "“Expressing my heartfelt condolences to the families of these children, I would like to say that their fearlessness, sensitivity, and sacrifice represent the finest assets of humanity. Saurav from Dholpur, who is present here with us, also made a courageous attempt to save eight children who were drowning in a river. He managed to rescue five of them. Sadly, his own younger sister was among the three he could not save,” the President added.",
-        "Drawing on ancient texts, Murmu cited the story of seven-year-old Shravan and a Buddhist teaching comparing disciplined self-shaping to a farmer guiding irrigation water and an arrow-maker straightening an arrow.",
-        "She said, “Our ancient texts are filled with stories about the sensitivity and talent of children. They share the inspiring tale of a seven-year-old boy named Shravan and offer profound teachings. The essence of these verses is that just as one who irrigates land carefully directs water where it is needed, and an arrow-maker works diligently to straighten an arrow, so too do wise individuals shape themselves through disciplined action. Through the example of a young child, Lord Buddha conveys this message to everyone.”",
-        "The President welcomed IIT Madras’s special admission provisions for art and culture awardees into specialised academic programs, urging other top institutions to adopt a whole-of-government approach and calling on all stakeholders to ensure equal access to quality education and personality development.",
-        "She added, “I am particularly pleased to learn that IIT Madras has made special provisions to grant admission to students who have received the Pradhan Mantri Rashtriya Bal Puraskar in the category of Art and Culture into its specialised academic programs. Similar proactive measures could be encouraged across other premier institutions in the country through a ‘whole-of-government’ approach."
-      ],
-      "keyTakeaways": [],
-      "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/president-murmu-confers-pradhan-mantri-rashtriya-bal-puraskar-2026-on-22-children-praising-their-bravery-talent",
-      "publishedAt": "Dec 26, 2026",
-      "publishedAtIso": "2026-12-26T09:34:50.000Z",
-      "readTime": "3 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
       "id": "india-4c6846bb59",
       "category": "india",
       "title": "Tirudui ped: A bamboo voice that carries a community in India",
@@ -501,27 +475,51 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
-      "id": "india-13881d658a",
+      "id": "india-4f9575f46e",
       "category": "india",
-      "title": "HM Amit Shah releases 12-volume Gujarati translation of four Vedas at Chaturved Yuva Conclave",
-      "summary": "Union Home and Cooperation Minister Amit Shah on Saturday released a 12-volume Gujarati translation and commentary on the four Vedas at the ‘Chaturved Yuva Conclave’, organised by the Gujarat Sanskrit Sahitya Akademi...",
+      "title": "Six Days, Three Deals with Eyes Fixed on Viksit Bharat",
+      "summary": "How India turned a VUCA world into negotiating tables, and why 2027 must be the year of delivery In cricket, a hat-trick is rare enough to bring a stadium to its feet. In trade diplomacy, where a single agreement...",
       "fullContent": [
-        "Union Home and Cooperation Minister Amit Shah on Saturday released a 12-volume Gujarati translation and commentary on the four Vedas at the ‘Chaturved Yuva Conclave’, organised by the Gujarat Sanskrit Sahitya Akademi in Gandhinagar.",
-        "The 12-volume publication, the result of years of scholarly work by Vishnudev Sankadeshwar Pandit, aims to make the knowledge contained in the Rigveda, Yajurveda, Samaveda and Atharvaveda accessible to Gujarati-speaking families and younger generations.",
-        "The publication was among the key events at the conclave, which brought together students of Sanskrit and other disciplines from across the country to explore the relevance of India’s Vedic knowledge tradition.",
-        "Addressing the gathering, Chief Minister Bhupendra Patel said the event represented a meeting of India’s ancient knowledge tradition and its youth.",
-        "He said the initiative reflected Prime Minister Narendra Modi’s vision of preserving cultural heritage alongside development, encapsulated in the slogan ‘Vikas Bhi, Virasat Bhi’.",
-        "Describing the Vedas as a source of knowledge that had guided human life for centuries, Patel said: “Their teachings remained relevant in addressing contemporary challenges, including environmental degradation, mental unrest and social concerns.”",
-        "Referring to the Prithvi Sukta of the Atharvaveda, he quoted, “Mata bhumih putro aham prithivyah” (The Earth is my mother and I am her son), saying it conveyed a fundamental message of environmental protection.",
-        "He also linked the principle to the Prime Minister’s ‘Mission LiFE’ initiative, which promotes environmentally conscious lifestyles. “The release of the Gujarati translations and commentaries would help make Vedic knowledge accessible to ordinary readers,” he added.",
-        "He also referred to the release of a book on the 16 Hindu samskaras, covering the traditional rites from conception to the last rites, which explain the importance of character, restraint and social responsibility at different stages of life.",
-        "Congratulating the Gujarat Sanskrit Sahitya Akademi for its work, Patel highlighted its initiatives, including 575 programmes under the mother tongue campaign, recognition of scholars of the Vedas and Shastras, publication of ancient texts and efforts to attract new readers to Sanskrit literature."
+        "How India turned a VUCA world into negotiating tables, and why 2027 must be the year of delivery",
+        "In cricket, a hat-trick is rare enough to bring a stadium to its feet. In trade diplomacy, where a single agreement takes decades to close, it is almost unknown. Yet, between 12 and 16 December 2026, India delivered this hat-trick. Negotiations on a Comprehensive Economic Partnership Agreement with Canada were concluded. The first tranche of an Interim Bilateral Trade Agreement with USA was substantially concluded on the sidelines of the G20 Summit in Florida. And in Brussels, the India-European Union Free Trade Agreement, nearly two decades in the making, was finally signed.",
+        "Six days. Three of the world’s largest markets. A combined opportunity the government pegs at US$60 trillion. That is not a lucky week. It is the dividend of a doctrine.",
+        "Ours is a textbook VUCA world: volatile, uncertain, complex and ambiguous. Tariffs have been turned into weapons, export controls into instruments of leverage, and supply chains into theatres of strategic rivalry. Wars in Europe and West Asia have rattled energy and shipping routes, while the multilateral trading system limps along without a functioning dispute settlement mechanism. In such a world, many middle powers either froze or chose sides.",
+        "India did neither. It negotiated with everyone, on its own terms and at its own pace. Barely a year ago, Indian exporters were absorbing punitive US tariffs of up to 50 per cent. Today, the interim agreement with Washington reportedly caps those duties at 17 per cent. This turnaround did not come from pleading. It came from patience, preparation and the quiet confidence of an economy the world can no longer afford to ignore.",
+        "Before 2014, India had a trade agreement with just one G7 nation: Japan, in 2011. Today, with the UK CETA in force since July 2026, the EU agreement embracing France, Germany and Italy, and the Canada and US deals now on the table, India’s trade architecture spans all seven G7 economies, a combined bloc worth US$55.47 trillion. Around this core sits a wider ring of partnerships built since 2021, with Mauritius, the UAE, Australia, the EFTA nations, Oman and New Zealand, diversifying India’s corridors across the Indo-Pacific, West Asia and Europe.",
+        "This is the same India that walked away from RCEP in 2019 because the terms did not serve its farmers and manufacturers. The lesson was clear then and is vindicated now: the ability to say no to a bad deal, is what earns you a good one.",
+        "The India-EU FTA links two economies worth over US$25 trillion and nearly two billion people. Indian goods gain preferential access across about 97 per cent of EU tariff lines, covering 99.5 per cent of India’s export value, with 90.7 per cent of exports entering duty-free from day one. For textiles, apparel, leather and footwear, where duties of 12 to 17 per cent had left Indian makers trailing Bangladesh and Vietnam, the playing field is finally level. Indian shrimp, which faced duties of up to 26 per cent, can now compete fairly in Europe’s US$64.6 billion seafood market."
       ],
       "keyTakeaways": [],
-      "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/hm-amit-shah-releases-12-volume-gujarati-translation-of-four-vedas-at-chaturved-yuva-conclave",
-      "publishedAt": "Dec 26, 2026",
-      "publishedAtIso": "2026-12-26T08:55:52.000Z",
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/six-days-three-deals-with-eyes-fixed-on-viksit-bharat",
+      "publishedAt": "Dec 25, 2026",
+      "publishedAtIso": "2026-12-25T13:20:05.000Z",
+      "readTime": "3 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-113791d749",
+      "category": "india",
+      "title": "India-Peru Joint WTO Chairs Conference examines gender equality in international trade",
+      "summary": "The Centre for Trade and Investment Law (CTIL) and Chanakya National Law University (CNLU), Patna, have organised the first India-Peru Joint WTO Chairs Programme Academic Research Conference, focusing on gender...",
+      "fullContent": [
+        "The Centre for Trade and Investment Law (CTIL) and Chanakya National Law University (CNLU), Patna, have organised the first India-Peru Joint WTO Chairs Programme Academic Research Conference, focusing on gender equality and women’s participation in international trade.",
+        "The two-day conference, titled “Beyond the Text: Reimagining International Trade through a Gendered Lens”, was held from December 15 to 16, 2026, at CNLU, Patna, under the World Trade Organization’s (WTO) Chairs Programme. It was organised by CTIL, Indian Institute of Foreign Trade (IIFT), under the Ministry of Commerce and Industry, in collaboration with CNLU’s Centre for Research in International Trade and Investment Law (CRITIL).",
+        "The conference brought together academicians, researchers, legal and trade professionals, and students to examine structural barriers affecting women’s participation in global trade and explore ways to make international trade policies more inclusive.",
+        "The inaugural session began with a welcome address by CNLU Vice-Chancellor Prof. Dr. Faizan Mustafa. Ujal Singh Bhatia, former Member of the WTO Appellate Body (2011–2020) and former Ambassador and Permanent Representative of India to the WTO, delivered the inaugural address as the chief guest.",
+        "Judit Fabian, Founding Core Member of the Trade and Gender Research Hub at the WTO and Fellow at the Canadian Global Affairs Institute, and Satwik Shekhar, WTO India Chair-Coordinator and Legal Consultant (Assistant Professor) at CTIL, attended as guests of honour.",
+        "In his address, Prof. Mustafa stressed the need to incorporate constitutional values of equality and social justice into international trade policymaking. He also highlighted structural barriers that continue to restrict women’s participation in global trade.",
+        "Fabian underlined the importance of cross-regional academic exchanges, observing that gender-related concerns have largely remained on the margins of international trade policy discussions. Shekhar highlighted practical challenges faced by women entrepreneurs, particularly in accessing land and property, technology and finance. He also called for responsive domestic trade policies for women-centric sectors and affirmative measures in international trade agreements to support women-led businesses.",
+        "Delivering the first expert talk, Bhatia observed that international trade rules, despite appearing gender-neutral, can perpetuate structural inequalities affecting women workers, entrepreneurs and consumers, particularly in developing economies.",
+        "He advocated a pragmatic South-South approach to gender-responsive trade governance, emphasising inclusive trade facilitation, accessible trade finance, greater representation of women in policymaking and targeted cooperation under the proposed India-Peru Free Trade Agreement.",
+        "Discussions focus on women’s participation in trade and global value chains"
+      ],
+      "keyTakeaways": [],
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/india-peru-joint-wto-chairs-conference-examines-gender-equality-in-international-trade",
+      "publishedAt": "Dec 25, 2026",
+      "publishedAtIso": "2026-12-25T11:56:20.000Z",
       "readTime": "2 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
