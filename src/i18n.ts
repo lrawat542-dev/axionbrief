@@ -573,7 +573,10 @@ export const UI_COPY = {
       `Today's edition entities have been snapshotted locally in your browser. Revisit on future editions (up to ${max} days) to automatically spot recurring topics and rising cross-beat shifts.`,
     openBrief: 'Open Brief',
     footerDesc:
-      'Independent daily intelligence briefing across AI, Cyber Security, Health & Fitness, Space, World, and India News.',
+      'The future, briefed in 2 minutes. Independent daily intelligence across AI, Cyber Security, Health, Space, World, and India News.',
+    footerTagline: 'The future, briefed in 2 minutes.',
+    topSignalLabel: 'Top Signal',
+    briefsCountLabel: (n: number) => `${n} ${n === 1 ? 'brief' : 'briefs'}`,
     footerStatus: (sources: number) =>
       `${sources} Open Sources · 30m Auto-Sync · 100% Static`,
     footerBeatsHeading: 'News Beats',
@@ -788,7 +791,10 @@ export const UI_COPY = {
       `आज के संस्करण की प्रमुख संस्थाएं आपके ब्राउज़र में स्थानीय रूप से सहेजी गई हैं। आगे के संस्करणों (${max} दिनों तक) में बार-बार आने वाले विषय स्वतः दिखेंगे।`,
     openBrief: 'सारांश खोलें',
     footerDesc:
-      'एआई, साइबर सुरक्षा, स्वास्थ्य और फिटनेस, अंतरिक्ष, विश्व और भारत समाचार का स्वतंत्र दैनिक सारांश।',
+      'भविष्य, सिर्फ 2 मिनट में। एआई, साइबर सुरक्षा, स्वास्थ्य, अंतरिक्ष, विश्व और भारत समाचार का स्वतंत्र दैनिक सारांश।',
+    footerTagline: 'भविष्य, सिर्फ 2 मिनट में।',
+    topSignalLabel: 'शीर्ष सिग्नल',
+    briefsCountLabel: (n: number) => `${n} संक्षिप्त`,
     footerStatus: (sources: number) =>
       `${sources} ओपन स्रोत · 30 मिनट ऑटो-सिंक · 100% स्टैटिक`,
     footerBeatsHeading: 'समाचार श्रेणियां',

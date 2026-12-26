@@ -21,6 +21,7 @@ interface EditionTickerProps {
   editionNumber: string;
   updatedAt: string;
   totalBriefs: number;
+  topSignalScore?: number;
   domainSnapshots: DomainSnapshot[];
   tickerPaused: boolean;
   lang: Language;
@@ -33,6 +34,7 @@ export function EditionTicker({
   editionNumber,
   updatedAt,
   totalBriefs,
+  topSignalScore,
   domainSnapshots,
   tickerPaused,
   lang,
@@ -43,20 +45,41 @@ export function EditionTicker({
   return (
     <>
       {/* Top Edition Dateline Bar */}
-      <div className="border-b border-indigo-300/20 bg-gradient-to-r from-[#0f172a] via-[#1e2952] to-[#0f172a] text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] dark:border-white/10 dark:from-[#0b1120] dark:via-[#172554] dark:to-[#0b1120]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-[11px] sm:px-6 sm:text-xs lg:px-8">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]" />
+      <div className="border-b border-white/10 bg-[#0b1020] text-slate-100">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-1.5 text-[11px] sm:px-6 sm:text-xs lg:px-8">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-0.5">
+            <span className="inline-flex h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]" />
             <span className="font-mono-label font-medium tracking-[0.06em] text-white uppercase">
               {formatLocalizedDateLabel(dateLabel, lang)}
             </span>
-            <span className="hidden text-indigo-300/50 sm:inline">/</span>
-            <span className="font-mono-label hidden tracking-wide text-slate-200/90 sm:inline">
+            <span className="hidden text-slate-500 sm:inline">/</span>
+            <span className="font-mono-label hidden tracking-wide text-slate-300 sm:inline">
               {formatLocalizedEdition(editionNumber, lang)}
             </span>
           </div>
-          <div className="font-mono-label text-[11px] text-slate-200/90">
-            {formatLocalizedUpdatedAt(updatedAt, lang)} · {totalBriefs} {t.briefs}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono-label text-[11px] text-slate-300">
+            <span>
+              {formatLocalizedUpdatedAt(updatedAt, lang)} · {t.briefsCountLabel(totalBriefs)}
+            </span>
+            {typeof topSignalScore === 'number' && (
+              <span
+                className={cn(
+                  'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold tabular-nums',
+                  topSignalScore >= 8.5
+                    ? 'border-amber-400/45 bg-amber-400/12 text-amber-200'
+                    : 'border-indigo-400/40 bg-indigo-500/15 text-indigo-200',
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'h-1.5 w-1.5 rounded-full',
+                    topSignalScore >= 8.5 ? 'bg-amber-300' : 'bg-indigo-300',
+                  )}
+                />
+                {t.topSignalLabel} {topSignalScore.toFixed(1)}
+              </span>
+            )}
           </div>
         </div>
       </div>

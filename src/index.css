@@ -2,48 +2,53 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* =====================================================================
+ * AxionBrief 2030 Editorial Design Tokens
+ * Warm paper light mode × Midnight navy dark mode · Solid opaque cards
+ * Primary indigo accent · Restrained warm gold for Future-defining (8.5+)
+ * ===================================================================== */
 :root {
-  --ax-canvas: #f6f7fb;
+  --ax-canvas: #faf9f6;
   --ax-surface: #ffffff;
   --ax-surface-solid: #ffffff;
-  --ax-surface-muted: #f4f4f8;
+  --ax-surface-muted: #f2f1ec;
+  --ax-ink: #0f172a;
   --ax-border: rgba(15, 23, 42, 0.10);
-  --ax-border-strong: rgba(79, 70, 229, 0.30);
+  --ax-border-strong: rgba(79, 70, 229, 0.32);
   --ax-accent: #4f46e5;
-  --ax-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 26px -14px rgba(15, 23, 42, 0.12);
-  --ax-shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.07), 0 20px 38px -16px rgba(79, 70, 229, 0.18);
+  --ax-gold: #b45309;
+  --ax-gold-soft: #fef3c7;
+  --ax-radius-card: 1rem;
+  --ax-radius-pill: 9999px;
+  --ax-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -14px rgba(15, 23, 42, 0.10);
+  --ax-shadow-card-hover: 0 6px 16px -6px rgba(15, 23, 42, 0.10), 0 22px 40px -18px rgba(79, 70, 229, 0.20);
 }
 
 .dark {
-  --ax-canvas: #07070a;
-  --ax-surface: #121218;
-  --ax-surface-solid: #121218;
-  --ax-surface-muted: #1c1c24;
+  --ax-canvas: #070a12;
+  --ax-surface: #0f1422;
+  --ax-surface-solid: #0f1422;
+  --ax-surface-muted: #161c2e;
+  --ax-ink: #f8fafc;
   --ax-border: rgba(255, 255, 255, 0.10);
-  --ax-border-strong: rgba(129, 140, 248, 0.38);
+  --ax-border-strong: rgba(129, 140, 248, 0.42);
   --ax-accent: #6366f1;
-  --ax-shadow-card: 0 10px 28px -12px rgba(0, 0, 0, 0.72);
-  --ax-shadow-card-hover: 0 18px 40px -14px rgba(99, 102, 241, 0.24);
+  --ax-gold: #fbbf24;
+  --ax-gold-soft: rgba(245, 158, 11, 0.14);
+  --ax-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 14px 32px -14px rgba(0, 0, 0, 0.72);
+  --ax-shadow-card-hover: 0 10px 24px -10px rgba(0, 0, 0, 0.78), 0 22px 44px -16px rgba(99, 102, 241, 0.26);
 }
 
-:root[data-glass="clear"] {
-  --ax-surface: #ffffff;
-  --ax-surface-muted: #f4f4f8;
-}
-
-.dark[data-glass="clear"] {
-  --ax-surface: #121218;
-  --ax-surface-muted: #1c1c24;
-}
-
+:root[data-glass="clear"],
 :root[data-glass="solid"] {
   --ax-surface: #ffffff;
-  --ax-surface-muted: #f4f4f8;
+  --ax-surface-muted: #f2f1ec;
 }
 
+.dark[data-glass="clear"],
 .dark[data-glass="solid"] {
-  --ax-surface: #121218;
-  --ax-surface-muted: #1c1c24;
+  --ax-surface: #0f1422;
+  --ax-surface-muted: #161c2e;
 }
 
 /* Self-hosted Noto Sans Devanagari variable subset (SIL OFL 1.1 — see public/fonts/OFL.txt) */
@@ -65,6 +70,7 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     background-color: var(--ax-canvas);
+    color: var(--ax-ink);
   }
 
   body {
@@ -74,12 +80,12 @@
 
   ::selection {
     background-color: rgba(79, 70, 229, 0.18);
-    color: #09090b;
+    color: #0f172a;
   }
 
   .dark ::selection {
-    background-color: rgba(99, 102, 241, 0.34);
-    color: #fafafa;
+    background-color: rgba(129, 140, 248, 0.34);
+    color: #f8fafc;
   }
 
   .font-editorial {
@@ -106,7 +112,7 @@
 :lang(hi) .font-editorial {
   font-family: 'Noto Sans Devanagari', Georgia, Cambria, serif;
   letter-spacing: 0;
-  line-height: 1.42;
+  line-height: 1.44;
 }
 
 :lang(hi) .font-mono-label,
@@ -138,6 +144,26 @@
   animation-play-state: paused;
 }
 
+/* Subtle CSS equalizer bars for AudioMiniPlayer */
+@keyframes ax-eq-pulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.ax-eq-bar {
+  transform-origin: bottom center;
+  animation: ax-eq-pulse 0.85s ease-in-out infinite;
+}
+
+.ax-eq-bar-paused {
+  animation-play-state: paused;
+  transform: scaleY(0.32);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-ticker {
     animation: none;
@@ -149,6 +175,11 @@
 
   .ticker-duplicate {
     display: none;
+  }
+
+  .ax-eq-bar {
+    animation: none;
+    transform: scaleY(0.55);
   }
 }
 
@@ -164,11 +195,6 @@
 .ax-glass-panel {
   backdrop-filter: blur(20px) saturate(165%);
   -webkit-backdrop-filter: blur(20px) saturate(165%);
-}
-
-[data-glass="clear"] .ax-glass-panel {
-  backdrop-filter: blur(24px) saturate(185%);
-  -webkit-backdrop-filter: blur(24px) saturate(185%);
 }
 
 [data-glass="solid"] .ax-glass-panel {

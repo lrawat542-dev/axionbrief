@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import type { NarratorVoice, PlaybackRate, SpeechQueueItem } from '@/hooks/useSpeechBrief';
 import { UI_COPY, type Language } from '@/i18n';
 import { PauseIcon, PlayIcon, StopIcon } from '@/components/Icons';
@@ -30,13 +30,8 @@ function formatVoiceLabel(name: string): string {
   return cleaned || name;
 }
 
-const EQ_BARS = [
-  { rest: 5, frames: [5, 16, 8, 14, 5], duration: 0.85 },
-  { rest: 8, frames: [8, 18, 6, 15, 8], duration: 0.72 },
-  { rest: 10, frames: [10, 19, 7, 17, 10], duration: 0.94 },
-  { rest: 7, frames: [7, 15, 5, 18, 7], duration: 0.78 },
-  { rest: 4, frames: [4, 13, 7, 12, 4], duration: 0.88 },
-];
+const EQ_BAR_DELAYS = ['0ms', '180ms', '90ms', '260ms', '140ms'];
+const EQ_BAR_DURATIONS = ['0.82s', '0.68s', '0.94s', '0.74s', '0.88s'];
 
 export function AudioMiniPlayer({
   visible,
@@ -55,8 +50,7 @@ export function AudioMiniPlayer({
   onStop,
 }: AudioMiniPlayerProps) {
   const t = UI_COPY[lang];
-  const prefersReducedMotion = useReducedMotion();
-  const isAnimatingEq = isPlaying && !isPaused && !prefersReducedMotion;
+  const isEqRunning = isPlaying && !isPaused;
 
   return (
     <AnimatePresence>
@@ -71,30 +65,23 @@ export function AudioMiniPlayer({
           transition={{ duration: 0.22, ease: 'easeOut' }}
           className="fixed inset-x-0 bottom-[72px] z-40 px-3 md:bottom-4 md:px-4"
         >
-          <div className="mx-auto flex max-w-3xl items-center justify-between gap-2.5 rounded-2xl border border-stone-700 bg-stone-950 px-3.5 py-2.5 text-white shadow-[0_18px_40px_-12px_rgba(0,0,0,0.7)] sm:gap-3 sm:px-4 sm:py-3 dark:border-slate-700 dark:bg-slate-900">
-            {/* Compact 5-bar Motion Equalizer */}
+          <div className="mx-auto flex max-w-3xl items-center justify-between gap-2.5 rounded-2xl border border-white/15 bg-[#0b1020] px-3.5 py-2.5 text-white shadow-[0_20px_48px_-14px_rgba(0,0,0,0.8)] sm:gap-3 sm:px-4 sm:py-3 dark:border-slate-700 dark:bg-[#0f1422]">
+            {/* Pure CSS animated equalizer bars (static under prefers-reduced-motion) */}
             <div
               aria-hidden="true"
               className="hidden h-5 w-6 shrink-0 items-end justify-between gap-[2px] sm:flex"
             >
-              {EQ_BARS.map((bar, idx) => (
-                <motion.span
+              {EQ_BAR_DELAYS.map((delay, idx) => (
+                <span
                   key={idx}
-                  initial={false}
-                  animate={{ height: isAnimatingEq ? bar.frames : bar.rest }}
-                  transition={
-                    isAnimatingEq
-                      ? {
-                          duration: bar.duration,
-                          repeat: Infinity,
-                          ease: 'easeInOut',
-                        }
-                      : { duration: 0.2 }
-                  }
+                  style={{
+                    animationDelay: delay,
+                    animationDuration: EQ_BAR_DURATIONS[idx],
+                  }}
                   className={cn(
-                    'w-[3px] rounded-full',
+                    'ax-eq-bar h-full w-[3px] rounded-full',
                     currentItem.dotClass ?? 'bg-indigo-400',
-                    !isPlaying || isPaused ? 'opacity-45' : 'opacity-95',
+                    !isEqRunning && 'ax-eq-bar-paused opacity-50',
                   )}
                 />
               ))}

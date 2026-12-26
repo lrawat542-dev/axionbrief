@@ -32,6 +32,7 @@ interface LeadStoryHeroProps {
   leadStory: NewsItem;
   leadCategory: CategoryMeta;
   domainSnapshots: DomainSnapshot[];
+  beatCounts?: Partial<Record<CategoryId, number>>;
   readIds: string[];
   readProgress: number;
   referenceMs?: number;
@@ -50,6 +51,7 @@ export function LeadStoryHero({
   leadStory,
   leadCategory,
   domainSnapshots,
+  beatCounts,
   readIds,
   readProgress,
   referenceMs,
@@ -143,17 +145,23 @@ export function LeadStoryHero({
               leadCategory.borderAccentClass,
             )}
           />
-          <ThreeBannerSlot
-            category={displayedCategory}
-            variant="hero"
-            enabled={threeEnabled}
-            onToggleEnabled={onToggleThree}
-            isAudioActive={isDigestActive && isSpeechPlaying}
-            readProgress={readProgress}
-            previewLabel={previewMeta?.shortLabel ?? null}
-            pointerTargetRef={heroCardRef}
-            lang={lang}
-          />
+          <div className="relative">
+            <ThreeBannerSlot
+              category={displayedCategory}
+              variant="hero"
+              enabled={threeEnabled}
+              onToggleEnabled={onToggleThree}
+              isAudioActive={isDigestActive && isSpeechPlaying}
+              readProgress={readProgress}
+              previewLabel={previewMeta?.shortLabel ?? null}
+              pointerTargetRef={heroCardRef}
+              lang={lang}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white/75 via-white/20 to-transparent dark:from-[#0f1422]/85 dark:via-[#0f1422]/25 dark:to-transparent"
+            />
+          </div>
           <div className="flex flex-1 flex-col justify-between p-6 pt-5 sm:p-8 sm:pt-6">
           <div>
             <div className="mb-5 flex flex-wrap items-center gap-2">
@@ -225,7 +233,7 @@ export function LeadStoryHero({
 
             <h1
               title={localizedLead.title}
-              className="font-editorial mb-3.5 line-clamp-3 [overflow-wrap:anywhere] text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-stone-950 sm:text-[1.75rem] lg:text-[2rem] dark:text-white"
+              className="font-editorial mb-4 line-clamp-3 [overflow-wrap:anywhere] text-[1.7rem] font-bold leading-[1.14] tracking-[-0.024em] text-stone-950 sm:text-[2.1rem] lg:text-[2.3rem] dark:text-white"
             >
               {localizedLead.title}
             </h1>
@@ -290,10 +298,33 @@ export function LeadStoryHero({
                 </span>
               </span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button variant="default" onClick={() => onOpenArticle(leadStory)}>
                 {t.readFullBrief}
               </Button>
+              {speechSupported && (
+                <Button
+                  variant={isDigestActive && isSpeechPlaying ? 'subtle' : 'outline'}
+                  aria-pressed={isDigestActive && isSpeechPlaying}
+                  onClick={onListenDigest}
+                  className="px-3.5 font-medium"
+                >
+                  {isDigestActive ? (
+                    isSpeechPlaying ? (
+                      <PauseIcon className="h-3.5 w-3.5" />
+                    ) : (
+                      <PlayIcon className="h-3.5 w-3.5" />
+                    )
+                  ) : (
+                    <HeadphonesIcon className="h-3.5 w-3.5" />
+                  )}
+                  {isDigestActive
+                    ? isSpeechPlaying
+                      ? t.pause
+                      : t.resume
+                    : t.listen}
+                </Button>
+              )}
               {safeLeadUrl && (
                 <a
                   href={safeLeadUrl}
@@ -358,12 +389,16 @@ export function LeadStoryHero({
           )}
         </div>
 
-        <ol className="flex flex-1 flex-col justify-between divide-y divide-[var(--ax-border)]">
+        <ol className="no-scrollbar flex flex-1 flex-row gap-3 overflow-x-auto snap-x snap-mandatory pb-2 lg:flex-col lg:justify-between lg:gap-0 lg:overflow-visible lg:pb-0 lg:divide-y lg:divide-[var(--ax-border)]">
           {domainSnapshots.map(({ category, story }, idx) => {
             const localizedCat = getLocalizedCategory(category, lang);
             const localizedStory = getLocalizedStory(story, lang);
+            const count = beatCounts?.[category.id];
             return (
-              <li key={category.id} className="flex flex-1 items-center">
+              <li
+                key={category.id}
+                className="flex w-[268px] shrink-0 snap-start items-stretch sm:w-[290px] lg:w-full lg:flex-1 lg:items-center"
+              >
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.985 }}
@@ -377,8 +412,15 @@ export function LeadStoryHero({
                   onBlur={() =>
                     setPreviewCategory((prev) => (prev === category.id ? null : prev))
                   }
-                  className="group flex w-full cursor-pointer items-start gap-3 py-3 text-left transition-colors focus-visible:rounded-lg focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none lg:py-2"
+                  className="group relative flex w-full cursor-pointer items-start gap-3 overflow-hidden rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-3 pl-4 text-left transition-colors hover:border-[var(--ax-border-strong)] focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:py-2.5 lg:pl-3.5 lg:hover:bg-slate-50/70 dark:lg:hover:bg-white/[0.025]"
                 >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'pointer-events-none absolute inset-y-2.5 left-0 w-[3px] rounded-full',
+                      category.borderAccentClass,
+                    )}
+                  />
                   <span className="font-mono-label mt-0.5 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
@@ -387,10 +429,15 @@ export function LeadStoryHero({
                       <span className="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-semibold text-zinc-700 dark:text-zinc-300">
                         <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', category.dotClass)} />
                         <span className="truncate">{localizedCat.label}</span>
+                        {typeof count === 'number' && (
+                          <span className="font-mono-label shrink-0 rounded-full bg-slate-200/80 px-1.5 py-px text-[10px] font-semibold text-slate-700 dark:bg-white/10 dark:text-slate-300">
+                            {count}
+                          </span>
+                        )}
                       </span>
                       <span
                         title={`${t.courtesy} ${story.sourceName}`}
-                        className="font-mono-label inline-flex max-w-[48%] shrink-0 items-center gap-1 text-[10px] text-zinc-600 dark:text-zinc-400"
+                        className="font-mono-label inline-flex max-w-[44%] shrink-0 items-center gap-1 text-[10px] text-zinc-600 dark:text-zinc-400"
                       >
                         {readIds.includes(story.id) && (
                           <Check className="h-3 w-3 shrink-0 text-emerald-700 dark:text-emerald-400" />
@@ -398,7 +445,7 @@ export function LeadStoryHero({
                         <span className="truncate">{story.sourceName}</span>
                       </span>
                     </div>
-                    <p className="font-editorial line-clamp-2 text-[15px] font-bold leading-snug text-zinc-950 group-hover:text-indigo-700 dark:text-zinc-100 dark:group-hover:text-indigo-400">
+                    <p className="font-editorial line-clamp-2 text-[14.5px] font-bold leading-snug text-zinc-950 group-hover:text-indigo-700 dark:text-zinc-100 dark:group-hover:text-indigo-400">
                       {localizedStory.title}
                     </p>
                     <div className="pt-0.5">

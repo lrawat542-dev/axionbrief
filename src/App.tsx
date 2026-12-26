@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ArrowUp, CalendarClock, RefreshCw, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUp, CalendarClock, RefreshCw, SearchX, Sparkles } from 'lucide-react';
 import {
   AnimatePresence,
   MotionConfig,
@@ -44,6 +44,8 @@ import { Card } from '@/components/ui/card';
 import { useSpeechBrief } from '@/hooks/useSpeechBrief';
 import {
   UI_COPY,
+  formatLocalizedEdition,
+  formatLocalizedUpdatedAt,
   formatRelativeAge,
   getLocalizedCategory,
   getLocalizedStory,
@@ -431,6 +433,24 @@ export function App() {
     return Number.isFinite(parsedLabel) ? parsedLabel : undefined;
   }, [edition.items, edition.dateLabel]);
 
+  const topSignalScore = useMemo(() => {
+    if (edition.items.length === 0) return undefined;
+    let best = 0;
+    for (const item of edition.items) {
+      const score = computeSignalScore(item, editionReferenceMs).score;
+      if (score > best) best = score;
+    }
+    return best > 0 ? best : undefined;
+  }, [edition.items, editionReferenceMs]);
+
+  const beatCounts = useMemo(() => {
+    const counts: Partial<Record<CategoryId, number>> = {};
+    for (const item of edition.items) {
+      counts[item.category] = (counts[item.category] ?? 0) + 1;
+    }
+    return counts;
+  }, [edition.items]);
+
   // Prefer the highest Signal Score among today's stories; otherwise keep existing fallback.
   const leadStory = useMemo(() => {
     if (edition.items.length === 0) return undefined;
@@ -814,6 +834,7 @@ export function App() {
           editionNumber={edition.editionNumber}
           updatedAt={edition.updatedAt}
           totalBriefs={edition.items.length}
+          topSignalScore={topSignalScore}
           domainSnapshots={domainSnapshots}
           tickerPaused={tickerPaused}
           lang={lang}
@@ -876,6 +897,12 @@ export function App() {
             </div>
           )}
 
+          <motion.div
+            key={isTomorrowView ? 'tomorrow-view' : 'today-view'}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+          >
           {isTomorrowView ? (
             <TomorrowView
               items={edition.items}
@@ -908,13 +935,14 @@ export function App() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.24, ease: 'easeOut' }}
-                className="relative mb-6 overflow-hidden rounded-3xl border border-[var(--ax-border)] bg-[#eef0f8] p-4 shadow-xs sm:p-6 dark:bg-[#0d0e15]"
+                className="relative mb-6 overflow-hidden rounded-3xl border border-[var(--ax-border)] bg-[#eef0f8] p-4 shadow-xs sm:p-6 dark:bg-[#0b1020]"
               >
                 <div className="relative z-10 [&>section]:mb-0 sm:[&>section]:mb-0">
                   <LeadStoryHero
                     leadStory={leadStory}
                     leadCategory={categoryMap[leadStory.category]}
                     domainSnapshots={domainSnapshots}
+                    beatCounts={beatCounts}
                     readIds={readIds}
                     readProgress={readProgress}
                     referenceMs={editionReferenceMs}
@@ -942,7 +970,7 @@ export function App() {
                 setIsTomorrowView(true);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="group mb-6 flex items-center justify-between gap-3 rounded-2xl border border-[var(--ax-border)] bg-white px-4 py-3 text-sm font-semibold text-stone-900 shadow-xs transition hover:border-[var(--ax-border-strong)] hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none sm:px-5 dark:bg-[#111522] dark:text-slate-100 dark:hover:text-indigo-300"
+              className="group mb-6 flex items-center justify-between gap-3 rounded-2xl border border-[var(--ax-border)] bg-white px-4 py-3 text-sm font-semibold text-stone-900 shadow-xs transition hover:border-[var(--ax-border-strong)] hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none sm:px-5 dark:bg-[#0f1422] dark:text-slate-100 dark:hover:text-indigo-300"
             >
               <span className="inline-flex min-w-0 items-center gap-2.5">
                 <CalendarClock className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
@@ -1135,6 +1163,9 @@ export function App() {
               transition={{ duration: 0.18 }}
             >
               <Card className="border-dashed border-stone-300 p-10 text-center shadow-none sm:p-12 dark:border-slate-700">
+                <div className="mx-auto mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] text-stone-500 dark:text-slate-400">
+                  <SearchX className="h-5 w-5" aria-hidden="true" />
+                </div>
                 <p className="font-editorial text-lg font-bold text-stone-900 dark:text-slate-100">
                   {unreadOnly ? t.caughtUpTitle : t.noMatchesTitle}
                 </p>
@@ -1290,10 +1321,12 @@ export function App() {
           <PrivacyTrustStrip lang={lang} />
           </>
           )}
+          </motion.div>
         </main>
 
         <SiteFooter
           categories={CATEGORIES}
+          editionLine={`${formatLocalizedEdition(edition.editionNumber, lang)} · ${formatLocalizedUpdatedAt(edition.updatedAt, lang)}`}
           extraBottomPadding={speech.isActive}
           lang={lang}
           onSelectCategory={(cat) => {
@@ -1378,7 +1411,7 @@ export function App() {
               }
               aria-label={t.backToTop}
               className={cn(
-                'fixed right-6 z-30 hidden cursor-pointer items-center gap-1.5 rounded-full border border-[var(--ax-border)] bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 shadow-[0_10px_28px_-10px_rgba(15,23,42,0.3)] transition hover:border-[var(--ax-border-strong)] hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none md:inline-flex dark:bg-[#111522] dark:text-slate-100 dark:shadow-[0_12px_30px_-10px_rgba(0,0,0,0.75)] dark:hover:text-indigo-300',
+                'fixed right-6 z-30 hidden cursor-pointer items-center gap-1.5 rounded-full border border-[var(--ax-border)] bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 shadow-[0_10px_28px_-10px_rgba(15,23,42,0.3)] transition hover:border-[var(--ax-border-strong)] hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none md:inline-flex dark:bg-[#0f1422] dark:text-slate-100 dark:shadow-[0_12px_30px_-10px_rgba(0,0,0,0.75)] dark:hover:text-indigo-300',
                 speech.isActive ? 'md:bottom-[92px]' : 'md:bottom-6',
               )}
             >

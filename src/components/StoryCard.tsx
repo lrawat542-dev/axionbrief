@@ -79,8 +79,8 @@ export function StoryCard({
             onOpen(item);
           }}
           className={cn(
-            'group relative flex h-full cursor-pointer flex-col overflow-hidden transition-[border-color,box-shadow] hover:border-[var(--ax-border-strong)] hover:shadow-md',
-            isRead && 'opacity-[0.92]',
+            'group relative flex h-full cursor-pointer flex-col overflow-hidden transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[var(--ax-border-strong)] hover:shadow-md motion-reduce:hover:translate-y-0',
+            isRead && 'opacity-[0.94]',
           )}
         >
           <div
@@ -91,7 +91,7 @@ export function StoryCard({
             )}
           />
 
-          <div className="flex min-w-0 flex-1 flex-col justify-between p-5 pt-[23px]">
+          <div className="flex min-w-0 flex-1 flex-col justify-between p-5 pt-[24px] sm:p-6 sm:pt-[26px]">
           <div className="min-w-0">
             <div className="mb-3.5 flex items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">

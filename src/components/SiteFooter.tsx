@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 
 interface SiteFooterProps {
   categories: CategoryMeta[];
+  editionLine?: string;
   extraBottomPadding: boolean;
   lang: Language;
   onSelectCategory: (category: CategoryId) => void;
@@ -16,6 +17,7 @@ interface SiteFooterProps {
 
 export function SiteFooter({
   categories,
+  editionLine,
   extraBottomPadding,
   lang,
   onSelectCategory,
@@ -26,24 +28,31 @@ export function SiteFooter({
   return (
     <footer
       className={cn(
-        'mt-16 border-t border-indigo-300/15 bg-gradient-to-b from-[#0b1120] to-[#070a14] text-slate-200',
-        extraBottomPadding ? 'pb-40 md:pb-24' : 'pb-24 md:pb-10',
+        'mt-16 border-t border-white/10 bg-[#070a12] text-slate-200',
+        extraBottomPadding ? 'pb-40 md:pb-24' : 'pb-24 md:pb-12',
       )}
     >
+      <div
+        aria-hidden="true"
+        className="h-[2px] w-full bg-gradient-to-r from-violet-500 via-indigo-500 via-sky-500 to-amber-500 opacity-75"
+      />
       <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
-          {/* Column 1: Brand & Status */}
+          {/* Column 1: Colophon Brand & Status */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
               <AxionLogo className="h-9 w-9 shrink-0 shadow-sm" />
-              <span className="font-editorial text-xl font-bold tracking-tight text-white">
+              <span className="font-editorial text-2xl font-bold tracking-tight text-white">
                 AxionBrief
               </span>
             </div>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-300">
+            <p className="font-editorial mt-3 text-base text-amber-200/95">
+              {t.footerTagline}
+            </p>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-300">
               {t.footerDesc}
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-indigo-300/20 bg-white/5 px-3 py-1.5 text-[11px] font-medium text-slate-200">
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-medium text-slate-200">
               <span
                 aria-hidden="true"
                 className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)] animate-pulse motion-reduce:animate-none"
@@ -169,7 +178,14 @@ export function SiteFooter({
               <span>{t.backToTop}</span>
             </button>
           </div>
-          <div className="text-slate-300/90">{t.footerPrivacyLine}</div>
+          <div className="flex flex-col items-start gap-1 sm:items-end">
+            <div className="text-slate-300">{t.footerPrivacyLine}</div>
+            {editionLine && (
+              <div className="font-mono-label text-[11px] text-slate-400">
+                {editionLine}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </footer>

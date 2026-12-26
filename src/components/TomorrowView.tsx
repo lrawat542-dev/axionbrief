@@ -124,72 +124,84 @@ export function TomorrowView({
       lang === 'hi' && ev.hiWhyItMatters ? ev.hiWhyItMatters : ev.whyItMatters;
     const countdown = formatCountdown(ev.startsAt, nowMs, lang);
     return (
-      <Card
-        key={ev.id}
-        className="relative flex min-w-0 flex-col justify-between overflow-hidden p-5 pt-[23px]"
-      >
-        <div
+      <div key={ev.id} className="relative pl-6 sm:pl-8">
+        <span
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute inset-x-0 top-0 h-[3px]',
-            cat.borderAccentClass,
+            'absolute top-6 left-[7px] h-3 w-3 rounded-full border-2 border-[var(--ax-canvas)] shadow-xs sm:left-[9px]',
+            cat.dotClass,
           )}
         />
-        <div className="min-w-0">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <Badge
-                variant="category"
-                className={cn('px-2 py-0.5 text-[11px]', cat.badgeClass)}
-              >
-                <CategoryIcon category={ev.beat} className="h-3 w-3" />
-                {locCat.shortLabel}
-              </Badge>
-              {ev.status === 'expected' && (
+        <Card className="relative flex min-w-0 flex-col justify-between overflow-hidden p-5 pt-[23px] transition-[border-color,box-shadow] hover:border-[var(--ax-border-strong)]">
+          <div
+            aria-hidden="true"
+            className={cn(
+              'pointer-events-none absolute inset-x-0 top-0 h-[3px]',
+              cat.borderAccentClass,
+            )}
+          />
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div className="min-w-0 flex-1">
+              <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
                 <Badge
-                  variant="outline"
-                  className="border-amber-300/90 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900 dark:border-amber-500/35 dark:bg-amber-500/15 dark:text-amber-200"
+                  variant="category"
+                  className={cn('px-2 py-0.5 text-[11px]', cat.badgeClass)}
                 >
-                  {t.tomorrowExpected}
+                  <CategoryIcon category={ev.beat} className="h-3 w-3" />
+                  {locCat.shortLabel}
                 </Badge>
-              )}
+                {ev.status === 'expected' && (
+                  <Badge
+                    variant="outline"
+                    className="border-amber-300/90 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900 dark:border-amber-500/35 dark:bg-amber-500/15 dark:text-amber-200"
+                  >
+                    {t.tomorrowExpected}
+                  </Badge>
+                )}
+              </div>
+
+              <p className="font-mono-label text-[11px] text-stone-600 dark:text-slate-400">
+                {formatIstEventTime(ev.startsAt, lang)}
+              </p>
+              <h3 className="font-editorial mt-1.5 [overflow-wrap:anywhere] text-lg font-bold leading-snug text-stone-950 dark:text-white">
+                {title}
+              </h3>
+              <p className="mt-1.5 max-w-[65ch] [overflow-wrap:anywhere] text-sm leading-relaxed text-stone-600 dark:text-slate-300">
+                {why}
+              </p>
             </div>
+
             {countdown && (
-              <span className="font-mono-label inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">
-                <Clock className="h-3 w-3" />
-                {countdown}
-              </span>
+              <div className="shrink-0 rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] px-3.5 py-2.5 text-left sm:text-right">
+                <div className="font-mono-label inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.1em] text-stone-500 uppercase dark:text-slate-400">
+                  <Clock className="h-3 w-3" />
+                  T−
+                </div>
+                <div className="font-mono-label mt-0.5 text-lg font-bold tracking-tight tabular-nums text-indigo-700 sm:text-xl dark:text-indigo-300">
+                  {countdown}
+                </div>
+              </div>
             )}
           </div>
 
-          <p className="font-mono-label text-[11px] text-stone-600 dark:text-slate-400">
-            {formatIstEventTime(ev.startsAt, lang)}
-          </p>
-          <h3 className="font-editorial mt-1.5 [overflow-wrap:anywhere] text-base font-bold leading-snug text-stone-950 dark:text-white">
-            {title}
-          </h3>
-          <p className="mt-2 [overflow-wrap:anywhere] text-xs leading-relaxed text-stone-600 dark:text-slate-300">
-            {why}
-          </p>
-        </div>
-
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--ax-border)] pt-3 text-xs">
-          <span className="min-w-0 truncate text-stone-600 dark:text-slate-400">
-            {ev.sourceName}
-          </span>
-          {safeUrl && (
-            <a
-              href={safeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 font-semibold text-indigo-700 hover:underline focus-visible:underline focus-visible:outline-none dark:text-indigo-400"
-            >
-              {t.source}
-              <ExternalLink className="h-3 w-3" />
-            </a>
-          )}
-        </div>
-      </Card>
+          <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--ax-border)] pt-3 text-xs">
+            <span className="min-w-0 truncate text-stone-600 dark:text-slate-400">
+              {ev.sourceName}
+            </span>
+            {safeUrl && (
+              <a
+                href={safeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1 font-semibold text-indigo-700 hover:underline focus-visible:underline focus-visible:outline-none dark:text-indigo-400"
+              >
+                {t.source}
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            )}
+          </div>
+        </Card>
+      </div>
     );
   };
 
@@ -285,14 +297,14 @@ export function TomorrowView({
           {t.tomorrowTopSignalHeading}
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
-          {topThree.map(({ item, signal }) => {
+          {topThree.map(({ item, signal }, idx) => {
             const cat = categoryMap[item.category];
             const locCat = getLocalizedCategory(cat, lang);
             const locStory = getLocalizedStory(item, lang);
             return (
               <Card
                 key={item.id}
-                className="relative flex min-w-0 flex-col justify-between overflow-hidden p-5 pt-[23px]"
+                className="relative flex min-w-0 flex-col justify-between overflow-hidden p-5 pt-[24px] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[var(--ax-border-strong)] motion-reduce:hover:translate-y-0"
               >
                 <div
                   aria-hidden="true"
@@ -302,20 +314,28 @@ export function TomorrowView({
                   )}
                 />
                 <div className="min-w-0">
-                  <div className="mb-3 flex flex-wrap items-center gap-2">
-                    <Badge
-                      variant="category"
-                      className={cn('px-2 py-0.5 text-[11px]', cat.badgeClass)}
+                  <div className="mb-3 flex items-start justify-between gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="font-editorial text-2xl font-bold leading-none tabular-nums text-stone-300 dark:text-slate-600"
                     >
-                      <CategoryIcon category={item.category} className="h-3 w-3" />
-                      {locCat.shortLabel}
-                    </Badge>
-                    <SignalBadge
-                      score={signal.score}
-                      labelKey={signal.labelKey}
-                      lang={lang}
-                      compact
-                    />
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <div className="flex flex-wrap items-center justify-end gap-1.5">
+                      <Badge
+                        variant="category"
+                        className={cn('px-2 py-0.5 text-[11px]', cat.badgeClass)}
+                      >
+                        <CategoryIcon category={item.category} className="h-3 w-3" />
+                        {locCat.shortLabel}
+                      </Badge>
+                      <SignalBadge
+                        score={signal.score}
+                        labelKey={signal.labelKey}
+                        lang={lang}
+                        compact
+                      />
+                    </div>
                   </div>
                   <h3 className="font-editorial [overflow-wrap:anywhere] text-base font-bold leading-snug text-stone-950 dark:text-white">
                     <a
@@ -371,7 +391,11 @@ export function TomorrowView({
             {t.tomorrowEmptyEvents}
           </Card>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="relative space-y-4">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-7 bottom-7 left-[12px] w-px bg-[var(--ax-border)] sm:left-[14px]"
+            />
             {tomorrowEvents.map(renderEventCard)}
           </div>
         )}
@@ -389,7 +413,11 @@ export function TomorrowView({
               {t.tomorrowComingUpHeading}
             </h2>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="relative space-y-4">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-7 bottom-7 left-[12px] w-px bg-[var(--ax-border)] sm:left-[14px]"
+            />
             {comingUpEvents.map(renderEventCard)}
           </div>
         </section>

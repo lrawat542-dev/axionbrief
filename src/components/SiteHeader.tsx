@@ -106,7 +106,7 @@ export function SiteHeader({
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-30 border-b border-[var(--ax-border)] bg-white shadow-[0_1px_0_var(--ax-border),0_8px_24px_-16px_rgba(15,23,42,0.16)] dark:bg-[#0b1120] dark:shadow-[0_1px_0_rgba(255,255,255,0.08),0_10px_28px_-16px_rgba(0,0,0,0.75)]"
+      className="sticky top-0 z-30 border-b border-[var(--ax-border)] bg-white shadow-[0_1px_0_var(--ax-border),0_8px_24px_-16px_rgba(15,23,42,0.16)] dark:bg-[#070a12] dark:shadow-[0_1px_0_rgba(255,255,255,0.08),0_10px_28px_-16px_rgba(0,0,0,0.75)]"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8">
         {/* Masthead Brand */}
@@ -359,7 +359,7 @@ export function SiteHeader({
             <div
               role="dialog"
               aria-label={t.appearanceSettings}
-              className="w-64 space-y-3.5 rounded-2xl border border-[var(--ax-border)] bg-white p-3.5 text-zinc-950 shadow-[0_20px_44px_-14px_rgba(15,23,42,0.28)] pointer-events-auto dark:bg-[#111522] dark:text-zinc-100 dark:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.85)]"
+              className="w-64 space-y-3.5 rounded-2xl border border-[var(--ax-border)] bg-white p-3.5 text-zinc-950 shadow-[0_20px_44px_-14px_rgba(15,23,42,0.28)] pointer-events-auto dark:bg-[#0f1422] dark:text-zinc-100 dark:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.85)]"
             >
               <div>
                 <div className="font-mono-label mb-1.5 text-[10px] font-semibold tracking-[0.12em] text-stone-600 uppercase dark:text-slate-400">
