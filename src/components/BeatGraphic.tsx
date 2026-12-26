@@ -421,7 +421,7 @@ export function BeatGraphic({
       ? 'h-24 sm:h-32'
       : variant === 'spotlight'
         ? 'h-20 sm:h-24'
-        : 'h-20 sm:h-24';
+        : 'h-14 sm:h-16';
 
   return (
     <div

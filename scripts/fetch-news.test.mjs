@@ -816,3 +816,145 @@ test('parseFeedItems skips NASA navigation-menu boilerplate and prefers clean de
   assert.ok(!items[0].summary.includes('Hubble Home Overview'));
   assert.equal(items[0].summary, 'Open the brief to read this story from NASA.');
 });
+
+test('decodeHtml strips <big> and HTML4/HTML5 tags while preserving math and generics', () => {
+  assert.equal(
+    decodeHtml("<big class='tagline'>'An instrument becomes meaningful only when used.'</big>"),
+    "'An instrument becomes meaningful only when used.'",
+  );
+  assert.equal(
+    decodeHtml('<font color="red">Alert</font> <center>Notice</center> <details><summary>More</summary>Info</details>'),
+    'Alert Notice More Info',
+  );
+  assert.equal(decodeHtml('p&lt;n and m&gt;k List&lt;T&gt;'), 'p<n and m>k List<T>');
+});
+
+test('mergeEdition deduplicates within and across beats, prefers specific beat, and backfills', () => {
+  const now = new Date('2026-12-26T12:00:00.000Z');
+  const sharedUrl = 'https://globalvoices.org/2026/12/26/shared-india-story';
+  const sharedTitle = 'Shared Policy Reform Report Across Regions';
+
+  const worldItems = [
+    {
+      id: 'world-dup-1',
+      category: 'world',
+      title: sharedTitle,
+      summary: 'Short world excerpt.',
+      sourceName: 'Global Voices',
+      sourceUrl: sharedUrl,
+      publishedAt: 'Dec 26, 2026',
+      publishedAtIso: '2026-12-26T10:00:00.000Z',
+      readTime: '1 min read',
+      impactLabel: 'World',
+      licenseName: 'CC BY 3.0',
+    },
+    {
+      id: 'world-uniq-2',
+      category: 'world',
+      title: 'Unique Maritime Treaty Talks Begin',
+      summary: 'Delegates met to review shipping lanes.',
+      sourceName: 'UN News',
+      sourceUrl: 'https://news.un.org/en/story/2026/12/100001',
+      publishedAt: 'Dec 26, 2026',
+      publishedAtIso: '2026-12-26T09:00:00.000Z',
+      readTime: '1 min read',
+      impactLabel: 'World',
+    },
+    {
+      id: 'world-uniq-3',
+      category: 'world',
+      title: 'Regional Energy Grid Pact Signed',
+      summary: 'Cross-border transmission lines expanded.',
+      sourceName: 'UN Climate',
+      sourceUrl: 'https://unfccc.int/news/grid-pact-2026',
+      publishedAt: 'Dec 26, 2026',
+      publishedAtIso: '2026-12-26T08:00:00.000Z',
+      readTime: '1 min read',
+      impactLabel: 'World',
+    },
+    {
+      id: 'world-backfill-4',
+      category: 'world',
+      title: 'Humanitarian Supply Corridor Reopens',
+      summary: 'Aid trucks resumed scheduled crossings.',
+      sourceName: 'UN News',
+      sourceUrl: 'https://news.un.org/en/story/2026/12/100004',
+      publishedAt: 'Dec 26, 2026',
+      publishedAtIso: '2026-12-26T07:00:00.000Z',
+      readTime: '1 min read',
+      impactLabel: 'World',
+    },
+  ];
+
+  const indiaItems = [
+    {
+      id: 'india-dup-1',
+      category: 'india',
+      title: 'Shared policy reform report across regions!',
+      summary: 'Richer India dispatch with extra reporting details and regional context.',
+      author: 'Asha Rao',
+      sourceName: 'Global Voices India',
+      sourceUrl: sharedUrl,
+      publishedAt: 'Dec 26, 2026',
+      publishedAtIso: '2026-12-26T10:00:00.000Z',
+      readTime: '2 min read',
+      impactLabel: 'India',
+      licenseName: 'CC BY 3.0',
+    },
+    {
+      id: 'india-same-beat-dup',
+      category: 'india',
+      title: 'shared policy reform report across regions',
+      summary: 'Duplicate within India beat.',
+      sourceName: 'DD News',
+      sourceUrl: 'https://ddnews.gov.in/en/dup-story',
+      publishedAt: 'Dec 26, 2026',
+      publishedAtIso: '2026-12-26T09:30:00.000Z',
+      readTime: '1 min read',
+      impactLabel: 'India',
+    },
+    {
+      id: 'india-uniq-2',
+      category: 'india',
+      title: 'National Rail Electrification Milestone Reached',
+      summary: 'New freight corridor sections entered service.',
+      sourceName: 'DD News Business',
+      sourceUrl: 'https://ddnews.gov.in/en/rail-2026',
+      publishedAt: 'Dec 26, 2026',
+      publishedAtIso: '2026-12-26T08:30:00.000Z',
+      readTime: '1 min read',
+      impactLabel: 'India',
+    },
+    {
+      id: 'india-uniq-3',
+      category: 'india',
+      title: 'RBI Publishes Quarterly Banking Stability Note',
+      summary: 'Capital buffers stayed well above regulatory minimums.',
+      sourceName: 'RBI Press Releases',
+      sourceUrl: 'https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=99999',
+      publishedAt: 'Dec 26, 2026',
+      publishedAtIso: '2026-12-26T07:30:00.000Z',
+      readTime: '1 min read',
+      impactLabel: 'India',
+    },
+  ];
+
+  const merged = mergeEdition({
+    fetchedByCategory: new Map([
+      ['world', worldItems],
+      ['india', indiaItems],
+    ]),
+    now,
+  });
+
+  const worldOut = merged.items.filter((i) => i.category === 'world');
+  const indiaOut = merged.items.filter((i) => i.category === 'india');
+
+  // Shared story must stay ONLY in the more specific `india` beat.
+  assert.equal(indiaOut.some((i) => i.sourceUrl === sharedUrl), true);
+  assert.equal(worldOut.some((i) => i.sourceUrl === sharedUrl), false);
+  // Both beats must backfill cleanly to 3 unique stories each.
+  assert.equal(worldOut.length, 3);
+  assert.equal(indiaOut.length, 3);
+  assert.equal(worldOut.some((i) => i.sourceUrl === 'https://news.un.org/en/story/2026/12/100004'), true);
+});

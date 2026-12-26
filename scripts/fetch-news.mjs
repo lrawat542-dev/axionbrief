@@ -368,10 +368,10 @@ export function isBlocked(rawUrl, blocklist = { urls: [], domains: [] }) {
 // Strip full non-content blocks (<svg>, <script>, <style>, <noscript>) before stripping tags.
 const NON_CONTENT_BLOCK_RE = /<(svg|script|style|noscript)\b[\s\S]*?<\/\1>/gi;
 
-// Strip only HTML comments and an explicit allowlist of real HTML + SVG tag names
+// Strip only HTML comments and an explicit allowlist of real HTML4/HTML5 + SVG tag names
 // (never math comparisons like "p<n and m>k" or generics like "List<T>").
 const REAL_HTML_TAG_RE =
-  /<!--[\s\S]*?-->|<\/?(?:p|div|span|a|br|hr|strong|b|em|i|u|ul|ol|li|h[1-6]|img|figure|figcaption|blockquote|pre|code|table|thead|tbody|tr|td|th|section|article|header|footer|nav|aside|main|small|sub|sup|mark|time|iframe|script|style|noscript|svg|path|circle|rect|ellipse|polygon|polyline|line|g|defs|use|symbol|clipPath|linearGradient|radialGradient|stop|tspan|text|button|input|form|label|dl|dt|dd|cite|abbr|del|ins|s|q)(?=\s|\/?>)(?:\s+[^<>]*)?\/?>/gi;
+  /<!--[\s\S]*?-->|<\/?(?:p|div|span|a|br|hr|strong|b|em|i|u|ul|ol|li|h[1-6]|img|figure|figcaption|blockquote|pre|code|table|thead|tbody|tfoot|tr|td|th|caption|colgroup|col|section|article|header|footer|nav|aside|main|small|big|font|center|strike|tt|kbd|samp|var|wbr|sub|sup|mark|time|iframe|script|style|noscript|svg|path|circle|rect|ellipse|polygon|polyline|line|g|defs|use|symbol|clipPath|linearGradient|radialGradient|stop|tspan|text|details|summary|picture|source|video|audio|canvas|legend|fieldset|optgroup|option|select|textarea|button|input|form|label|map|area|bdi|bdo|ruby|rt|rp|data|meter|progress|output|dialog|template|slot|address|dl|dt|dd|cite|abbr|del|ins|s|q)(?=\s|\/?>)(?:\s+[^<>]*)?\/?>/gi;
 
 export function decodeHtml(str = '') {
   if (typeof str !== 'string') return '';
@@ -991,6 +991,58 @@ export function parseFeedItems(
   return [...preferred, ...paywalledFallback].slice(0, limit);
 }
 
+const BEAT_SPECIFICITY = {
+  india: 3,
+  ai: 2,
+  cyber: 2,
+  health: 2,
+  space: 2,
+  world: 1,
+};
+
+function metadataRichness(item) {
+  return (
+    (hasConfirmedLicense(item) ? 100 : 0) +
+    (item.author ? 40 : 0) +
+    (Array.isArray(item.fullContent) ? item.fullContent.join(' ').length * 0.1 : 0) +
+    (typeof item.summary === 'string' ? item.summary.length : 0)
+  );
+}
+
+function dedupeWithinPool(entries) {
+  const result = [];
+  const byUrl = new Map();
+  const byTitle = new Map();
+
+  for (const entry of entries) {
+    const urlKey = entry.item.sourceUrl;
+    const titleKey = normalizeTitleKey(entry.item.title);
+    const existingIdx = byUrl.has(urlKey)
+      ? byUrl.get(urlKey)
+      : titleKey && byTitle.has(titleKey)
+        ? byTitle.get(titleKey)
+        : undefined;
+
+    if (existingIdx !== undefined) {
+      // Keep the richer version if a duplicate appears inside the same beat.
+      if (metadataRichness(entry.item) > metadataRichness(result[existingIdx].item)) {
+        result[existingIdx] = entry;
+        byUrl.set(result[existingIdx].item.sourceUrl, existingIdx);
+        const newTitleKey = normalizeTitleKey(result[existingIdx].item.title);
+        if (newTitleKey) byTitle.set(newTitleKey, existingIdx);
+      }
+      continue;
+    }
+
+    const idx = result.length;
+    result.push(entry);
+    byUrl.set(urlKey, idx);
+    if (titleKey) byTitle.set(titleKey, idx);
+  }
+
+  return result;
+}
+
 export function mergeEdition({
   feeds = FEEDS,
   existingItems = [],
@@ -1001,6 +1053,7 @@ export function mergeEdition({
   const nowMs = now.getTime();
   const mergedItems = [];
   const weightScores = new Map();
+  const poolsByCategory = new Map();
   let totalFreshCount = 0;
 
   for (const feed of feeds) {
@@ -1030,7 +1083,7 @@ export function mergeEdition({
 
     // Outage protection: if all sources for this category failed, retain previous valid items.
     if (freshList.length === 0) {
-      for (const prev of previousCategoryItems.slice(0, 3)) {
+      const preservedPool = previousCategoryItems.map((prev) => {
         const canonical = normalizeUrl(prev.sourceUrl);
         const preserved = {
           ...prev,
@@ -1048,9 +1101,9 @@ export function mergeEdition({
           preserved.weightage = 'standard';
           delete preserved.pinnedUntil;
         }
-        mergedItems.push(preserved);
-        weightScores.set(preserved.id, scoreStoryWeight(preserved));
-      }
+        return { item: preserved, score: scoreStoryWeight(preserved) };
+      });
+      poolsByCategory.set(category, dedupeWithinPool(preservedPool));
       continue;
     }
 
@@ -1110,36 +1163,57 @@ export function mergeEdition({
       return { item, score };
     });
 
-    const selected = [];
-    const seenUrls = new Set();
-    const seenTitles = new Set();
+    poolsByCategory.set(category, dedupeWithinPool([...activePinned, ...scoredFresh]));
+  }
 
-    // Keep up to MAX_PINNED_PER_CATEGORY active pinned stories first.
-    for (const entry of activePinned) {
-      const tKey = normalizeTitleKey(entry.item.title);
-      if (
-        !seenUrls.has(entry.item.sourceUrl) &&
-        !seenTitles.has(tKey) &&
-        selected.length < 3
-      ) {
-        seenUrls.add(entry.item.sourceUrl);
-        seenTitles.add(tKey);
-        selected.push(entry);
+  if (totalFreshCount === 0) {
+    return { items: [], totalFreshCount: 0, leadItem: null };
+  }
+
+  // Assign each cross-beat duplicate strictly to the most specific beat (e.g. `india` > `world`),
+  // breaking ties by metadata richness (confirmed licence, author, longer summary).
+  const preferredBeatByUrl = new Map();
+  const preferredBeatByTitle = new Map();
+  const rankEntry = (category, item) =>
+    (BEAT_SPECIFICITY[category] ?? 1) * 100000 + metadataRichness(item);
+
+  for (const [category, pool] of poolsByCategory.entries()) {
+    for (const { item } of pool) {
+      const rank = rankEntry(category, item);
+      const prevUrl = preferredBeatByUrl.get(item.sourceUrl);
+      if (!prevUrl || rank > prevUrl.rank) {
+        preferredBeatByUrl.set(item.sourceUrl, { category, rank });
+      }
+      const tKey = normalizeTitleKey(item.title);
+      if (tKey) {
+        const prevTitle = preferredBeatByTitle.get(tKey);
+        if (!prevTitle || rank > prevTitle.rank) {
+          preferredBeatByTitle.set(tKey, { category, rank });
+        }
       }
     }
+  }
 
-    // Fill remaining slots with newest fetched stories.
-    for (const entry of scoredFresh) {
+  const globalSeenUrls = new Set();
+  const globalSeenTitles = new Set();
+
+  for (const feed of feeds) {
+    const category = feed.category;
+    const pool = poolsByCategory.get(category) ?? [];
+    const selected = [];
+
+    for (const entry of pool) {
+      if (selected.length >= 3) break;
+      const urlKey = entry.item.sourceUrl;
       const tKey = normalizeTitleKey(entry.item.title);
-      if (
-        !seenUrls.has(entry.item.sourceUrl) &&
-        !seenTitles.has(tKey) &&
-        selected.length < 3
-      ) {
-        seenUrls.add(entry.item.sourceUrl);
-        seenTitles.add(tKey);
-        selected.push(entry);
-      }
+      if (preferredBeatByUrl.get(urlKey)?.category !== category) continue;
+      if (tKey && preferredBeatByTitle.get(tKey)?.category !== category) continue;
+      if (globalSeenUrls.has(urlKey)) continue;
+      if (tKey && globalSeenTitles.has(tKey)) continue;
+
+      globalSeenUrls.add(urlKey);
+      if (tKey) globalSeenTitles.add(tKey);
+      selected.push(entry);
     }
 
     for (const { item, score } of selected) {
@@ -1151,10 +1225,6 @@ export function mergeEdition({
       mergedItems.push(cleaned);
       weightScores.set(cleaned.id, score);
     }
-  }
-
-  if (totalFreshCount === 0) {
-    return { items: [], totalFreshCount: 0, leadItem: null };
   }
 
   // Pick single highest-weightage item across all categories as featured Lead Story.
