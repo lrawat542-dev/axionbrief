@@ -1,8 +1,8 @@
 {
-  "editionId": "1208ec2443a8",
+  "editionId": "e1b67daad614",
   "dateLabel": "Saturday, December 26, 2026",
   "editionNumber": "Edition #360",
-  "updatedAt": "Updated 6:39 PM IST",
+  "updatedAt": "Updated 6:49 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -254,30 +254,30 @@
       "weightage": "standard"
     },
     {
-      "id": "india-9d53c16cd5",
+      "id": "india-4f9575f46e",
       "category": "india",
-      "title": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract",
-      "summary": "1. Reserve Bank of India - Liabilities and Assets* (₹ Crore) Item 2025 2026 Variation Dec. 19 Dec. 11 Dec. 18 Week Year 1 2 3 4 5 4 Loans and Advances 4.1 Central Government 0 0 0 0 0 4.2 State Governments 32271...",
+      "title": "Six Days, Three Deals with Eyes Fixed on Viksit Bharat",
+      "summary": "How India turned a VUCA world into negotiating tables, and why 2027 must be the year of delivery In cricket, a hat-trick is rare enough to bring a stadium to its feet. In trade diplomacy, where a single agreement...",
       "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64256",
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/six-days-three-deals-with-eyes-fixed-on-viksit-bharat",
       "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T11:30:00.000Z",
-      "readTime": "1 min read",
+      "publishedAtIso": "2026-12-25T13:20:05.000Z",
+      "readTime": "3 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
     },
     {
-      "id": "india-ba2d3bff82",
+      "id": "india-113791d749",
       "category": "india",
-      "title": "Auction of State Government Securities",
-      "summary": "The following State Governments have offered to sell stock by way of auction, for an aggregate amount of ₹24,800 Crore (Face Value). Sr No State/UT Amount to be raised (₹ Crore) Additional Borrowing (Greenshoe)...",
+      "title": "India-Peru Joint WTO Chairs Conference examines gender equality in international trade",
+      "summary": "The Centre for Trade and Investment Law (CTIL) and Chanakya National Law University (CNLU), Patna, have organised the first India-Peru Joint WTO Chairs Programme Academic Research Conference, focusing on gender...",
       "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64255",
-      "publishedAt": "Dec 24, 2026",
-      "publishedAtIso": "2026-12-24T13:15:00.000Z",
-      "readTime": "1 min read",
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/india-peru-joint-wto-chairs-conference-examines-gender-equality-in-international-trade",
+      "publishedAt": "Dec 25, 2026",
+      "publishedAtIso": "2026-12-25T11:56:20.000Z",
+      "readTime": "2 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
     }

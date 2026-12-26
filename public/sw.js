@@ -1,17 +1,35 @@
 /**
  * AxionBrief Offline Service Worker
- * Uses strictly relative './' paths so GitHub Pages subpath hosting (/axionbrief/)
- * works cleanly without root-relative assumptions.
+ * Uses strictly relative './' paths and scope-relative matching so GitHub Pages
+ * subpath hosting (/axionbrief/) never collides with sibling github.io apps.
  */
 
-const CACHE_NAME = 'axionbrief-v1';
-const PRECACHE_URLS = ['./', './favicon.svg?v=2'];
+const CACHE_NAME = 'axionbrief-v2';
+const CORE_PRECACHE_URLS = ['./', './favicon.svg?v=2'];
+const OPTIONAL_PRECACHE_URLS = [
+  './data/edition-full.json',
+  './fonts/noto-sans-devanagari-var.woff2',
+];
+
+function getScopePath() {
+  const scopePathname = new URL(self.registration.scope).pathname;
+  return scopePathname.endsWith('/') ? scopePathname : `${scopePathname}/`;
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(async (cache) => {
+        await cache.addAll(CORE_PRECACHE_URLS);
+        await Promise.allSettled(
+          OPTIONAL_PRECACHE_URLS.map((url) =>
+            cache.add(url).catch(() => {
+              // Optional secondary asset unavailable; never fail SW install.
+            }),
+          ),
+        );
+      })
       .then(() => self.skipWaiting()),
   );
 });
@@ -22,7 +40,9 @@ self.addEventListener('activate', (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)),
+          keys
+            .filter((key) => key.startsWith('axionbrief-') && key !== CACHE_NAME)
+            .map((key) => caches.delete(key)),
         ),
       )
       .then(() => self.clients.claim()),
@@ -37,12 +57,15 @@ self.addEventListener('fetch', (event) => {
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return;
   if (url.origin !== self.location.origin) return;
 
+  const scopePath = getScopePath();
+  if (!url.pathname.startsWith(scopePath)) return;
+  const relPath = url.pathname.slice(scopePath.length);
+
   const isHtmlNav =
     request.mode === 'navigate' ||
     (request.headers.get('accept') || '').includes('text/html');
-  const isEditionJson =
-    url.pathname.includes('/data/') && url.pathname.endsWith('.json');
-  const isHashedAsset = url.pathname.includes('/assets/');
+  const isEditionJson = relPath.startsWith('data/') && relPath.endsWith('.json');
+  const isStaticAsset = relPath.startsWith('assets/') || relPath.startsWith('fonts/');
 
   // Network-first for HTML and edition JSON so new deploys & 30m refreshes arrive immediately.
   if (isHtmlNav || isEditionJson) {
@@ -66,8 +89,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for hashed build assets.
-  if (isHashedAsset) {
+  // Cache-first for hashed build assets and self-hosted fonts.
+  if (isStaticAsset) {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;

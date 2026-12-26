@@ -139,42 +139,53 @@ export function readEmbeddedEdition(): DailyEdition {
   }
 }
 
+export type EditionFetchResult<T> =
+  | { status: 'ok'; data: T }
+  | { status: 'stale'; editionId: string }
+  | { status: 'error' };
+
 export async function fetchFullEnglishContents(
   expectedEditionId: string,
-): Promise<Record<string, string[]> | null> {
-  if (!expectedEditionId || typeof fetch !== 'function') return null;
+): Promise<EditionFetchResult<Record<string, string[]>>> {
+  if (!expectedEditionId || typeof fetch !== 'function') return { status: 'error' };
   try {
     const res = await fetch('./data/edition-full.json', { cache: 'no-cache' });
-    if (!res.ok) return null;
+    if (!res.ok) return { status: 'error' };
     const data = (await res.json()) as {
       editionId?: string;
       fullContents?: Record<string, string[]>;
     };
-    if (!data || data.editionId !== expectedEditionId || !data.fullContents) {
-      return null;
+    if (!data || typeof data.editionId !== 'string' || !data.fullContents) {
+      return { status: 'error' };
     }
-    return data.fullContents;
+    if (data.editionId !== expectedEditionId) {
+      return { status: 'stale', editionId: data.editionId };
+    }
+    return { status: 'ok', data: data.fullContents };
   } catch {
-    return null;
+    return { status: 'error' };
   }
 }
 
 export async function fetchHindiTranslations(
   expectedEditionId: string,
-): Promise<Record<string, LocalizedNewsContent> | null> {
-  if (!expectedEditionId || typeof fetch !== 'function') return null;
+): Promise<EditionFetchResult<Record<string, LocalizedNewsContent>>> {
+  if (!expectedEditionId || typeof fetch !== 'function') return { status: 'error' };
   try {
     const res = await fetch('./data/edition-hi.json', { cache: 'no-cache' });
-    if (!res.ok) return null;
+    if (!res.ok) return { status: 'error' };
     const data = (await res.json()) as {
       editionId?: string;
       translations?: Record<string, LocalizedNewsContent>;
     };
-    if (!data || data.editionId !== expectedEditionId || !data.translations) {
-      return null;
+    if (!data || typeof data.editionId !== 'string' || !data.translations) {
+      return { status: 'error' };
     }
-    return data.translations;
+    if (data.editionId !== expectedEditionId) {
+      return { status: 'stale', editionId: data.editionId };
+    }
+    return { status: 'ok', data: data.translations };
   } catch {
-    return null;
+    return { status: 'error' };
   }
 }

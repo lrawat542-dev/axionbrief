@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, RefreshCw } from 'lucide-react';
 import {
   AnimatePresence,
   MotionConfig,
@@ -113,6 +113,7 @@ export function App() {
   const [infoModalMounted, setInfoModalMounted] = useState(false);
   const [infoModalTab, setInfoModalTab] = useState<InfoModalTab>('about');
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [newEditionAvailable, setNewEditionAvailable] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
   const resultsCountRef = useRef<HTMLDivElement | null>(null);
@@ -168,11 +169,16 @@ export function App() {
         return;
       }
       fullInFlightRef.current = editionId;
-      void fetchFullEnglishContents(editionId).then((fullMap) => {
+      void fetchFullEnglishContents(editionId).then((result) => {
         if (fullInFlightRef.current === editionId) {
           fullInFlightRef.current = '';
         }
-        if (!fullMap) return;
+        if (result.status === 'stale') {
+          setNewEditionAvailable(true);
+          return;
+        }
+        if (result.status !== 'ok') return;
+        const fullMap = result.data;
         fullLoadedForRef.current = editionId;
         setEdition((prev) => {
           if (prev.editionId !== editionId) return prev;
@@ -184,6 +190,18 @@ export function App() {
                 : item,
             ),
           };
+        });
+        setSavedItems((prev) => {
+          let changed = false;
+          const next = prev.map((item) => {
+            const hasFull = Array.isArray(item.fullContent) && item.fullContent.length > 0;
+            if (!hasFull && Array.isArray(fullMap[item.id])) {
+              changed = true;
+              return { ...item, fullContent: fullMap[item.id] };
+            }
+            return item;
+          });
+          return changed ? next : prev;
         });
       });
     };
@@ -222,11 +240,16 @@ export function App() {
     }
 
     hiInFlightRef.current = editionId;
-    void fetchHindiTranslations(editionId).then((translations) => {
+    void fetchHindiTranslations(editionId).then((result) => {
       if (hiInFlightRef.current === editionId) {
         hiInFlightRef.current = '';
       }
-      if (!translations) return;
+      if (result.status === 'stale') {
+        setNewEditionAvailable(true);
+        return;
+      }
+      if (result.status !== 'ok') return;
+      const translations = result.data;
       hiLoadedForRef.current = editionId;
       setEdition((prev) => {
         if (prev.editionId !== editionId) return prev;
@@ -236,6 +259,17 @@ export function App() {
             translations[item.id] ? { ...item, hi: translations[item.id] } : item,
           ),
         };
+      });
+      setSavedItems((prev) => {
+        let changed = false;
+        const next = prev.map((item) => {
+          if (!item.hi && translations[item.id]) {
+            changed = true;
+            return { ...item, hi: translations[item.id] };
+          }
+          return item;
+        });
+        return changed ? next : prev;
       });
     });
   }, [lang, edition.editionId]);
@@ -651,6 +685,26 @@ export function App() {
         />
 
         <main className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
+          {newEditionAvailable && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-indigo-300/70 bg-indigo-50/90 px-4 py-2.5 text-xs font-semibold text-indigo-950 shadow-xs backdrop-blur-md sm:text-sm dark:border-indigo-400/35 dark:bg-indigo-950/60 dark:text-indigo-100"
+            >
+              <span className="inline-flex items-center gap-2">
+                <RefreshCw className="h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-indigo-300" />
+                {lang === 'hi' ? 'नया संस्करण उपलब्ध है' : 'New edition available'}
+              </span>
+              <Button
+                variant="default"
+                size="sm"
+                onClick={() => window.location.reload()}
+              >
+                {lang === 'hi' ? 'रीफ़्रेश करें' : 'Refresh'}
+              </Button>
+            </div>
+          )}
+
           <DashboardStrip
             categories={CATEGORIES}
             items={edition.items}
