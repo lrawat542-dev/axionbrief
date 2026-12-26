@@ -1,6 +1,7 @@
 import { Check, Copy, EyeOff, RotateCcw } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { CategoryId, CategoryMeta, NewsItem } from '@/data/dailyBriefing';
+import { UI_COPY, getLocalizedCategory, type Language } from '@/i18n';
 import { CategoryIcon } from '@/components/Icons';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -13,6 +14,7 @@ interface DashboardStripProps {
   selectedCategory: CategoryId | 'all';
   unreadOnly: boolean;
   copied: boolean;
+  lang: Language;
   onSelectCategory: (category: CategoryId | 'all') => void;
   onToggleUnreadOnly: () => void;
   onResetRead: () => void;
@@ -26,11 +28,13 @@ export function DashboardStrip({
   selectedCategory,
   unreadOnly,
   copied,
+  lang,
   onSelectCategory,
   onToggleUnreadOnly,
   onResetRead,
   onCopyDigest,
 }: DashboardStripProps) {
+  const t = UI_COPY[lang];
   const totalCount = items.length;
   const readCount = items.filter((item) => readIds.includes(item.id)).length;
   const progressRatio = totalCount > 0 ? Math.min(readCount / totalCount, 1) : 0;
@@ -43,25 +47,25 @@ export function DashboardStrip({
           <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <span className="font-mono-label whitespace-nowrap text-[11px] font-semibold tracking-wider text-stone-600 uppercase dark:text-slate-400">
-                Daily Progress
+                {t.dailyProgress}
               </span>
               <div className="flex items-center gap-2 whitespace-nowrap">
                 <span className="font-mono-label whitespace-nowrap text-sm font-bold text-zinc-950 dark:text-white">
                   {readCount} / {totalCount}
                 </span>
                 <span className="whitespace-nowrap text-xs text-stone-600 dark:text-slate-400">
-                  read today
+                  {t.readToday}
                 </span>
                 {readCount > 0 && (
                   <button
                     type="button"
                     onClick={onResetRead}
-                    aria-label="Reset reading progress"
-                    title="Reset reading progress"
+                    aria-label={t.resetProgress}
+                    title={t.resetProgress}
                     className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium whitespace-nowrap text-stone-600 transition hover:bg-stone-100 hover:text-stone-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                   >
                     <RotateCcw className="h-3 w-3" />
-                    <span>Reset</span>
+                    <span>{t.reset}</span>
                   </button>
                 )}
               </div>
@@ -69,7 +73,7 @@ export function DashboardStrip({
 
             <div
               role="progressbar"
-              aria-label="Daily reading progress"
+              aria-label={t.dailyProgress}
               aria-valuenow={readCount}
               aria-valuemin={0}
               aria-valuemax={totalCount}
@@ -93,7 +97,7 @@ export function DashboardStrip({
               className="flex-1 whitespace-nowrap sm:flex-none"
             >
               <EyeOff className="h-3.5 w-3.5" />
-              Unread Only
+              {t.unreadOnly}
             </Button>
 
             <Button
@@ -105,12 +109,12 @@ export function DashboardStrip({
               {copied ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
-                  Copied!
+                  {t.copied}
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5" />
-                  Copy Daily Digest
+                  {t.copyDailyDigest}
                 </>
               )}
             </Button>
@@ -124,6 +128,7 @@ export function DashboardStrip({
             const catRead = catItems.filter((item) => readIds.includes(item.id)).length;
             const isComplete = catItems.length > 0 && catRead === catItems.length;
             const isSelected = selectedCategory === cat.id;
+            const localizedCat = getLocalizedCategory(cat, lang);
 
             return (
               <motion.button
@@ -145,7 +150,7 @@ export function DashboardStrip({
                 <div className="flex flex-col gap-0.5">
                   <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-stone-700 dark:text-slate-200">
                     <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', cat.dotClass)} />
-                    <span>{cat.shortLabel}</span>
+                    <span>{localizedCat.shortLabel}</span>
                   </span>
                   <span
                     className={cn(

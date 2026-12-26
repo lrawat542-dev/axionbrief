@@ -10,8 +10,11 @@ import {
 } from 'motion/react';
 import {
   CATEGORIES,
-  DAILY_EDITION,
+  fetchFullEnglishContents,
+  fetchHindiTranslations,
+  readEmbeddedEdition,
   type CategoryId,
+  type DailyEdition,
   type NewsItem,
 } from '@/data/dailyBriefing';
 import { AmbientBackdrop } from '@/components/AmbientBackdrop';
@@ -19,6 +22,7 @@ import { AudioBriefCta } from '@/components/AudioBriefCta';
 import { AudioMiniPlayer } from '@/components/AudioMiniPlayer';
 import { DashboardStrip } from '@/components/DashboardStrip';
 import { EditionTicker } from '@/components/EditionTicker';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { CategoryIcon } from '@/components/Icons';
 import type { InfoModalTab } from '@/components/InfoModal';
 import { LeadStoryHero } from '@/components/LeadStoryHero';
@@ -36,6 +40,14 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useSpeechBrief } from '@/hooks/useSpeechBrief';
+import {
+  UI_COPY,
+  getLocalizedCategory,
+  getLocalizedStory,
+  readLanguagePreference,
+  writeLanguagePreference,
+  type Language,
+} from '@/i18n';
 import {
   cn,
   isLegacyPositionalId,
@@ -61,7 +73,6 @@ const LazyIntelligenceCenter = lazy(() =>
 );
 
 const categoryMap = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
-const READ_STORAGE_KEY = `axionbrief-read-${DAILY_EDITION.dateLabel}`;
 const SAVED_ITEMS_STORAGE_KEY = 'axionbrief-saved-items';
 const GLASS_STORAGE_KEY = 'axionbrief-glass';
 const TEXT_SIZE_STORAGE_KEY = 'axionbrief-text-size';
@@ -81,6 +92,16 @@ function readReaderTextSize(): ReaderTextSize {
 }
 
 export function App() {
+  const [edition, setEdition] = useState<DailyEdition>(() => readEmbeddedEdition());
+  const readStorageKey = `axionbrief-read-${edition.dateLabel}`;
+  const fullLoadedForRef = useRef<string>('');
+  const fullInFlightRef = useRef<string>('');
+  const hiLoadedForRef = useRef<string>('');
+  const hiInFlightRef = useRef<string>('');
+  const intelSentinelRef = useRef<HTMLDivElement | null>(null);
+  const [intelInView, setIntelInView] = useState<boolean>(
+    () => typeof IntersectionObserver === 'undefined',
+  );
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeArticle, setActiveArticle] = useState<NewsItem | null>(null);
@@ -95,7 +116,9 @@ export function App() {
   const copyTimerRef = useRef<number | null>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
   const resultsCountRef = useRef<HTMLDivElement | null>(null);
-  const speech = useSpeechBrief();
+  const [lang, setLang] = useState<Language>(readLanguagePreference);
+  const t = UI_COPY[lang];
+  const speech = useSpeechBrief(lang);
   const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll();
@@ -122,8 +145,118 @@ export function App() {
   );
 
   const [readIds, setReadIds] = useState<string[]>(() =>
-    readStoredStringArray(READ_STORAGE_KEY).filter((id) => !isLegacyPositionalId(id)),
+    readStoredStringArray(readStorageKey).filter((id) => !isLegacyPositionalId(id)),
   );
+
+  // Lazily fetch full English article paragraphs (relative ./data/edition-full.json)
+  // on idle or immediately when opening a brief, verifying editionId before merging.
+  useEffect(() => {
+    const editionId = edition.editionId ?? '';
+    if (
+      !editionId ||
+      fullLoadedForRef.current === editionId ||
+      fullInFlightRef.current === editionId
+    ) {
+      return;
+    }
+
+    const loadFull = () => {
+      if (
+        fullLoadedForRef.current === editionId ||
+        fullInFlightRef.current === editionId
+      ) {
+        return;
+      }
+      fullInFlightRef.current = editionId;
+      void fetchFullEnglishContents(editionId).then((fullMap) => {
+        if (fullInFlightRef.current === editionId) {
+          fullInFlightRef.current = '';
+        }
+        if (!fullMap) return;
+        fullLoadedForRef.current = editionId;
+        setEdition((prev) => {
+          if (prev.editionId !== editionId) return prev;
+          return {
+            ...prev,
+            items: prev.items.map((item) =>
+              Array.isArray(fullMap[item.id])
+                ? { ...item, fullContent: fullMap[item.id] }
+                : item,
+            ),
+          };
+        });
+      });
+    };
+
+    if (activeArticle || intelInView) {
+      loadFull();
+      return;
+    }
+
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const idleId = w.requestIdleCallback(loadFull, { timeout: 2500 });
+      return () => {
+        w.cancelIdleCallback?.(idleId);
+      };
+    }
+    const timerId = window.setTimeout(loadFull, 1200);
+    return () => {
+      window.clearTimeout(timerId);
+    };
+  }, [edition.editionId, activeArticle, intelInView]);
+
+  // Lazily fetch Hindi translations (relative ./data/edition-hi.json) ONLY when lang === 'hi'.
+  useEffect(() => {
+    const editionId = edition.editionId ?? '';
+    if (
+      lang !== 'hi' ||
+      !editionId ||
+      hiLoadedForRef.current === editionId ||
+      hiInFlightRef.current === editionId
+    ) {
+      return;
+    }
+
+    hiInFlightRef.current = editionId;
+    void fetchHindiTranslations(editionId).then((translations) => {
+      if (hiInFlightRef.current === editionId) {
+        hiInFlightRef.current = '';
+      }
+      if (!translations) return;
+      hiLoadedForRef.current = editionId;
+      setEdition((prev) => {
+        if (prev.editionId !== editionId) return prev;
+        return {
+          ...prev,
+          items: prev.items.map((item) =>
+            translations[item.id] ? { ...item, hi: translations[item.id] } : item,
+          ),
+        };
+      });
+    });
+  }, [lang, edition.editionId]);
+
+  // Load IntelligenceCenter chunk only when scrolled near the viewport.
+  useEffect(() => {
+    if (intelInView || typeof IntersectionObserver === 'undefined') return;
+    const node = intelSentinelRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIntelInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [intelInView]);
 
   useEffect(() => {
     pruneOldReadKeys('axionbrief-read-', 7);
@@ -151,6 +284,11 @@ export function App() {
   }, [readerTextSize]);
 
   useEffect(() => {
+    document.documentElement.lang = lang;
+    writeLanguagePreference(lang);
+  }, [lang]);
+
+  useEffect(() => {
     writeThreePreference(threeEnabled);
   }, [threeEnabled]);
 
@@ -167,8 +305,8 @@ export function App() {
   }, [savedItems]);
 
   useEffect(() => {
-    writeStorageValue(READ_STORAGE_KEY, JSON.stringify(readIds));
-  }, [readIds]);
+    writeStorageValue(readStorageKey, JSON.stringify(readIds));
+  }, [readStorageKey, readIds]);
 
   useEffect(() => {
     return () => {
@@ -225,26 +363,31 @@ export function App() {
     setReadIds([]);
   }, []);
 
+  const activeArticleResolved = useMemo(() => {
+    if (!activeArticle) return null;
+    return edition.items.find((item) => item.id === activeArticle.id) ?? activeArticle;
+  }, [activeArticle, edition.items]);
+
   const leadStory = useMemo(
-    () => DAILY_EDITION.items.find((item) => item.featured) ?? DAILY_EDITION.items[0],
-    [],
+    () => edition.items.find((item) => item.featured) ?? edition.items[0],
+    [edition.items],
   );
 
   const domainSnapshots = useMemo(
     () =>
       CATEGORIES.map((cat) => ({
         category: cat,
-        story: DAILY_EDITION.items.find((item) => item.category === cat.id),
+        story: edition.items.find((item) => item.category === cat.id),
       })).filter(
         (entry): entry is { category: (typeof CATEGORIES)[number]; story: NewsItem } =>
           Boolean(entry.story),
       ),
-    [],
+    [edition.items],
   );
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const basePool = showSavedOnly ? savedItems : DAILY_EDITION.items;
+    const basePool = showSavedOnly ? savedItems : edition.items;
     return basePool.filter((item) => {
       // Keep the currently open story visible while the dialog is open so focus returns cleanly.
       if (unreadOnly && readIds.includes(item.id) && activeArticle?.id !== item.id) {
@@ -257,10 +400,16 @@ export function App() {
         item.summary.toLowerCase().includes(q) ||
         item.sourceName.toLowerCase().includes(q) ||
         item.impactLabel.toLowerCase().includes(q) ||
-        item.keyTakeaways.some((t) => t.toLowerCase().includes(q))
+        item.keyTakeaways.some((tk) => tk.toLowerCase().includes(q)) ||
+        Boolean(
+          item.hi &&
+            (item.hi.title.toLowerCase().includes(q) ||
+              item.hi.summary.toLowerCase().includes(q)),
+        )
       );
     });
   }, [
+    edition.items,
     selectedCategory,
     searchQuery,
     showSavedOnly,
@@ -283,17 +432,15 @@ export function App() {
 
   const activeAudioCategory = useMemo(() => {
     if (!isDigestActive || !speech.isPlaying || !speech.activeId) return null;
-    return (
-      DAILY_EDITION.items.find((item) => item.id === speech.activeId)?.category ?? null
-    );
-  }, [isDigestActive, speech.isPlaying, speech.activeId]);
+    return edition.items.find((item) => item.id === speech.activeId)?.category ?? null;
+  }, [edition.items, isDigestActive, speech.isPlaying, speech.activeId]);
 
   const readProgress = useMemo(() => {
-    const total = DAILY_EDITION.items.length;
+    const total = edition.items.length;
     if (total === 0) return 0;
-    const count = DAILY_EDITION.items.filter((item) => readIds.includes(item.id)).length;
+    const count = edition.items.filter((item) => readIds.includes(item.id)).length;
     return Math.min(1, count / total);
-  }, [readIds]);
+  }, [edition.items, readIds]);
 
   const toggleThreeEnabled = useCallback(() => {
     setThreeEnabled((prev) => !prev);
@@ -305,16 +452,23 @@ export function App() {
       return;
     }
     speech.playQueue(
-      domainSnapshots.map(({ category, story }) => ({
-        id: story.id,
-        label: category.label,
-        title: story.title,
-        text: `${category.label}, from ${story.sourceName}. ${story.title}. ${story.summary}`,
-        dotClass: category.dotClass,
-      })),
+      domainSnapshots.map(({ category, story }) => {
+        const locCat = getLocalizedCategory(category, lang);
+        const locStory = getLocalizedStory(story, lang);
+        return {
+          id: story.id,
+          label: locCat.label,
+          title: locStory.title,
+          text:
+            lang === 'hi'
+              ? `${locCat.label}, ${story.sourceName} से। ${locStory.title}। ${locStory.summary}`
+              : `${locCat.label}, from ${story.sourceName}. ${locStory.title}. ${locStory.summary}`,
+          dotClass: category.dotClass,
+        };
+      }),
       'digest',
     );
-  }, [domainSnapshots, isDigestActive, speech]);
+  }, [domainSnapshots, isDigestActive, lang, speech]);
 
   const handleListenArticle = useCallback(
     (article: NewsItem) => {
@@ -322,43 +476,62 @@ export function App() {
         speech.togglePlayPause();
         return;
       }
-      const category = categoryMap[article.category];
+      const category = getLocalizedCategory(categoryMap[article.category], lang);
+      const locStory = getLocalizedStory(article, lang);
       const takeawaysScript =
-        article.keyTakeaways.length > 0
-          ? ` Key takeaways: ${article.keyTakeaways.join(' ')}`
+        locStory.keyTakeaways.length > 0
+          ? ` ${t.keyTakeaways}: ${locStory.keyTakeaways.join(' ')}`
           : '';
       const bodyText =
-        article.fullContent && article.fullContent.length > 0
-          ? article.fullContent.join(' ')
-          : article.summary;
+        locStory.fullContent && locStory.fullContent.length > 0
+          ? locStory.fullContent.join(' ')
+          : locStory.summary;
       speech.playQueue(
         [
           {
             id: article.id,
             label: category.label,
-            title: article.title,
-            text: `${article.title}. ${bodyText}${takeawaysScript}`,
+            title: locStory.title,
+            text: `${locStory.title}. ${bodyText}${takeawaysScript}`,
             dotClass: category.dotClass,
           },
         ],
         'article',
       );
     },
-    [speech],
+    [lang, speech, t.keyTakeaways],
   );
 
   const handleCopyDigest = useCallback(async () => {
     const lines = [
-      `AxionBrief Daily Digest — ${DAILY_EDITION.dateLabel} (${DAILY_EDITION.editionNumber})`,
+      `AxionBrief Daily Digest — ${edition.dateLabel} (${edition.editionNumber})`,
       '',
       ...domainSnapshots.flatMap(({ category, story }) => {
+        const locCat = getLocalizedCategory(category, lang);
+        const locStory = getLocalizedStory(story, lang);
         const safeUrl = sanitizeExternalUrl(story.sourceUrl);
-        return [
-          `[${category.label}] ${story.title}`,
-          story.summary,
+        const safeLicenseUrl = story.licenseUrl
+          ? sanitizeExternalUrl(story.licenseUrl)
+          : null;
+        const isTranslated = lang === 'hi' && Boolean(story.hi?.title);
+        const metaParts = [
           safeUrl
-            ? `Courtesy: ${story.sourceName} (${safeUrl})`
-            : `Courtesy: ${story.sourceName}`,
+            ? `${t.courtesy} ${story.sourceName} (${safeUrl})`
+            : `${t.courtesy} ${story.sourceName}`,
+          ...(story.author ? [`${t.byAuthor} ${story.author}`] : []),
+          ...(story.licenseName
+            ? [
+                safeLicenseUrl
+                  ? `${t.licenseLabel}: ${story.licenseName} (${safeLicenseUrl})`
+                  : `${t.licenseLabel}: ${story.licenseName}`,
+              ]
+            : []),
+          ...(isTranslated ? [t.translatedFromEnglish] : []),
+        ];
+        return [
+          `[${locCat.label}] ${locStory.title}`,
+          locStory.summary,
+          metaParts.join(' · '),
           '',
         ];
       }),
@@ -383,7 +556,16 @@ export function App() {
       window.clearTimeout(copyTimerRef.current);
     }
     copyTimerRef.current = window.setTimeout(() => setCopiedDigest(false), 2000);
-  }, [domainSnapshots]);
+  }, [
+    domainSnapshots,
+    edition.dateLabel,
+    edition.editionNumber,
+    lang,
+    t.byAuthor,
+    t.courtesy,
+    t.licenseLabel,
+    t.translatedFromEnglish,
+  ]);
 
   const openInfoModal = useCallback(
     (tab: InfoModalTab) => {
@@ -404,15 +586,15 @@ export function App() {
 
   const filterTabs = useMemo(
     () => [
-      { id: 'all' as const, label: 'All Topics', count: DAILY_EDITION.items.length },
+      { id: 'all' as const, label: t.allTopics, count: edition.items.length },
       ...CATEGORIES.map((cat) => ({
         id: cat.id,
-        label: cat.label,
-        count: DAILY_EDITION.items.filter((i) => i.category === cat.id).length,
+        label: getLocalizedCategory(cat, lang).label,
+        count: edition.items.filter((i) => i.category === cat.id).length,
         dotClass: cat.dotClass,
       })),
     ],
-    [],
+    [edition.items, lang, t.allTopics],
   );
 
   const isThisArticleActive = Boolean(
@@ -435,12 +617,13 @@ export function App() {
         />
 
         <EditionTicker
-          dateLabel={DAILY_EDITION.dateLabel}
-          editionNumber={DAILY_EDITION.editionNumber}
-          updatedAt={DAILY_EDITION.updatedAt}
-          totalBriefs={DAILY_EDITION.items.length}
+          dateLabel={edition.dateLabel}
+          editionNumber={edition.editionNumber}
+          updatedAt={edition.updatedAt}
+          totalBriefs={edition.items.length}
           domainSnapshots={domainSnapshots}
           tickerPaused={tickerPaused}
+          lang={lang}
           onToggleTickerPause={() => setTickerPaused((p) => !p)}
           onSelectStory={openArticle}
         />
@@ -451,6 +634,7 @@ export function App() {
           showSavedOnly={showSavedOnly}
           savedCount={savedItems.length}
           darkMode={darkMode}
+          lang={lang}
           glassMode={glassMode}
           readerTextSize={readerTextSize}
           onSearchChange={setSearchQuery}
@@ -460,6 +644,7 @@ export function App() {
           }}
           onToggleSaved={() => setShowSavedOnly((v) => !v)}
           onToggleTheme={() => setDarkMode((d) => !d)}
+          onLanguageChange={setLang}
           onGlassModeChange={setGlassMode}
           onReaderTextSizeChange={setReaderTextSize}
           onResetHome={handleResetFilters}
@@ -468,11 +653,12 @@ export function App() {
         <main className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
           <DashboardStrip
             categories={CATEGORIES}
-            items={DAILY_EDITION.items}
+            items={edition.items}
             readIds={readIds}
             selectedCategory={selectedCategory}
             unreadOnly={unreadOnly}
             copied={copiedDigest}
+            lang={lang}
             onSelectCategory={setSelectedCategory}
             onToggleUnreadOnly={() => setUnreadOnly((v) => !v)}
             onResetRead={resetReadProgress}
@@ -511,6 +697,7 @@ export function App() {
                     speechSupported={speech.isSupported}
                     isDigestActive={isDigestActive}
                     isSpeechPlaying={speech.isPlaying}
+                    lang={lang}
                     onOpenArticle={openArticle}
                     onListenDigest={handleListenDigest}
                   />
@@ -551,7 +738,7 @@ export function App() {
                         <span className={cn('h-1.5 w-1.5 rounded-full', tab.dotClass)} />
                       )}
                       {tab.label}
-                      <span className="font-mono-label text-[11px] opacity-80">
+                      <span className="font-mono-label text-[11px]">
                         {tab.count}
                       </span>
                     </span>
@@ -568,69 +755,72 @@ export function App() {
               <span className="font-semibold text-stone-900 dark:text-slate-100">
                 {filteredItems.length}
               </span>{' '}
-              {filteredItems.length === 1 ? 'story' : 'stories'}
-              {showSavedOnly ? ' · saved' : ''}
-              {unreadOnly ? ' · unread' : ''}
+              {filteredItems.length === 1 ? t.story : t.stories}
+              {showSavedOnly ? ` · ${t.savedTag}` : ''}
+              {unreadOnly ? ` · ${t.unreadTag}` : ''}
             </div>
           </section>
 
-          {/* Category Spotlight Banner */}
-          <AnimatePresence mode="wait">
-            {activeCategoryMeta && (
-              <motion.section
-                key={activeCategoryMeta.id}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.18, ease: 'easeOut' }}
-              >
-                <Card className="group relative mb-6 overflow-hidden border-[var(--ax-border)] shadow-xs">
-                  <div
-                    aria-hidden="true"
-                    className={cn(
-                      'pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px]',
-                      activeCategoryMeta.borderAccentClass,
-                    )}
-                  />
-                  <ThreeBannerSlot
-                    category={activeCategoryMeta.id}
-                    variant="spotlight"
-                    enabled={threeEnabled && !isDefaultView}
-                    onToggleEnabled={toggleThreeEnabled}
-                    isAudioActive={isDigestActive && speech.isPlaying}
-                    readProgress={readProgress}
-                  />
-                  <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={cn(
-                        'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11',
-                        activeCategoryMeta.badgeClass,
-                      )}
-                    >
-                      <CategoryIcon category={activeCategoryMeta.id} className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h2 className="font-editorial text-lg font-bold tracking-tight text-stone-950 sm:text-xl dark:text-white">
-                        {activeCategoryMeta.label}
-                      </h2>
-                      <p className="text-xs text-stone-600 sm:text-sm dark:text-slate-400">
-                        {activeCategoryMeta.tagline}
-                      </p>
-                    </div>
-                  </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setSelectedCategory('all')}
+          {/* Category Spotlight Banner — keep ThreeBannerSlot mounted outside keyed motion
+              so beat switches swap only the 3D scene group on one persistent WebGL canvas. */}
+          {activeCategoryMeta && (
+            <section aria-label={getLocalizedCategory(activeCategoryMeta, lang).label}>
+              <Card className="group relative mb-6 overflow-hidden border-[var(--ax-border)] shadow-xs">
+                <div
+                  aria-hidden="true"
+                  className={cn(
+                    'pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px]',
+                    activeCategoryMeta.borderAccentClass,
+                  )}
+                />
+                <ThreeBannerSlot
+                  category={activeCategoryMeta.id}
+                  variant="spotlight"
+                  enabled={threeEnabled && !isDefaultView}
+                  onToggleEnabled={toggleThreeEnabled}
+                  isAudioActive={isDigestActive && speech.isPlaying}
+                  readProgress={readProgress}
+                  lang={lang}
+                />
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeCategoryMeta.id}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16, ease: 'easeOut' }}
+                    className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5"
                   >
-                    ← All Topics
-                  </Button>
-                  </div>
-                </Card>
-              </motion.section>
-            )}
-          </AnimatePresence>
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={cn(
+                          'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11',
+                          activeCategoryMeta.badgeClass,
+                        )}
+                      >
+                        <CategoryIcon category={activeCategoryMeta.id} className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <h2 className="font-editorial text-lg font-bold tracking-tight text-stone-950 sm:text-xl dark:text-white">
+                          {getLocalizedCategory(activeCategoryMeta, lang).label}
+                        </h2>
+                        <p className="text-xs text-stone-600 sm:text-sm dark:text-slate-400">
+                          {getLocalizedCategory(activeCategoryMeta, lang).tagline}
+                        </p>
+                      </div>
+                    </div>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setSelectedCategory('all')}
+                    >
+                      {t.backToAllTopics}
+                    </Button>
+                  </motion.div>
+                </AnimatePresence>
+              </Card>
+            </section>
+          )}
 
           {/* Story Grid */}
           {filteredItems.length === 0 ? (
@@ -641,17 +831,13 @@ export function App() {
             >
               <Card className="border-dashed border-stone-300 p-10 text-center shadow-none sm:p-12 dark:border-slate-700">
                 <p className="font-editorial text-lg font-bold text-stone-900 dark:text-slate-100">
-                  {unreadOnly
-                    ? 'You’re all caught up on this view.'
-                    : 'No matching stories found'}
+                  {unreadOnly ? t.caughtUpTitle : t.noMatchesTitle}
                 </p>
                 <p className="mt-1 text-sm text-stone-600 dark:text-slate-400">
-                  {unreadOnly
-                    ? 'Toggle off Unread Only or reset your filters to browse all briefs.'
-                    : 'Try clearing your search or switching back to All Topics.'}
+                  {unreadOnly ? t.caughtUpBody : t.noMatchesBody}
                 </p>
                 <Button variant="default" className="mt-4" onClick={handleResetFilters}>
-                  Reset Filters
+                  {t.resetFilters}
                 </Button>
               </Card>
             </motion.div>
@@ -674,17 +860,18 @@ export function App() {
                             id={`beat-heading-${cat.id}`}
                             className="font-editorial text-xl font-bold tracking-tight text-stone-950 sm:text-2xl dark:text-white"
                           >
-                            {cat.label}
+                            {getLocalizedCategory(cat, lang).label}
                           </h2>
                         </div>
                         <p className="mt-1 pl-5 text-xs text-stone-600 sm:text-sm dark:text-slate-400">
-                          {cat.tagline}
+                          {getLocalizedCategory(cat, lang).tagline}
                         </p>
                       </div>
 
                       <div className="flex shrink-0 items-center gap-3 pl-5 sm:pl-0">
                         <span className="font-mono-label text-[11px] text-stone-600 dark:text-slate-400">
-                          {catItems.length} {catItems.length === 1 ? 'brief' : 'briefs'}
+                          {catItems.length}{' '}
+                          {catItems.length === 1 ? t.brief : t.briefsLower}
                         </span>
                         <button
                           type="button"
@@ -694,7 +881,7 @@ export function App() {
                           }}
                           className="cursor-pointer rounded-md text-xs font-semibold text-indigo-700 transition hover:underline focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none dark:text-indigo-400"
                         >
-                          Focus beat →
+                          {t.focusBeat}
                         </button>
                       </div>
                     </div>
@@ -708,6 +895,7 @@ export function App() {
                           index={idx}
                           isSaved={savedIdSet.has(item.id)}
                           isRead={readIds.includes(item.id)}
+                          lang={lang}
                           onOpen={openArticle}
                           onToggleSave={toggleSave}
                         />
@@ -728,6 +916,7 @@ export function App() {
                     index={idx}
                     isSaved={savedIdSet.has(item.id)}
                     isRead={readIds.includes(item.id)}
+                    lang={lang}
                     onOpen={openArticle}
                     onToggleSave={toggleSave}
                   />
@@ -736,41 +925,66 @@ export function App() {
             </motion.section>
           )}
 
-          <Suspense
-            fallback={
+          <div ref={intelSentinelRef} className="mt-14">
+            {intelInView ? (
+              <ErrorBoundary
+                fallback={
+                  <section
+                    role="alert"
+                    className="ax-glass-panel rounded-3xl border border-[var(--ax-border)] bg-[var(--ax-surface)] p-6 text-center text-sm text-stone-700 dark:text-slate-300"
+                  >
+                    {lang === 'hi'
+                      ? 'इंटेलिजेंस सेंटर अभी लोड नहीं हो सका। मुख्य समाचार पठन सामान्य रूप से उपलब्ध है।'
+                      : 'Intelligence Center could not load right now. All daily briefs remain available.'}
+                  </section>
+                }
+              >
+                <Suspense
+                  fallback={
+                    <div
+                      aria-hidden="true"
+                      className="ax-glass-panel h-44 rounded-3xl border border-[var(--ax-border)] bg-[var(--ax-surface)]"
+                    />
+                  }
+                >
+                  <LazyIntelligenceCenter
+                    items={edition.items}
+                    savedItems={savedItems}
+                    categories={CATEGORIES}
+                    lang={lang}
+                    editionMeta={{
+                      dateLabel: edition.dateLabel,
+                      editionNumber: edition.editionNumber,
+                    }}
+                    onOpenArticle={openArticle}
+                  />
+                </Suspense>
+              </ErrorBoundary>
+            ) : (
               <div
                 aria-hidden="true"
-                className="ax-glass-panel mt-14 h-44 rounded-3xl border border-[var(--ax-border)] bg-[var(--ax-surface)]"
+                className="ax-glass-panel h-44 rounded-3xl border border-[var(--ax-border)] bg-[var(--ax-surface)]"
               />
-            }
-          >
-            <LazyIntelligenceCenter
-              items={DAILY_EDITION.items}
-              savedItems={savedItems}
-              categories={CATEGORIES}
-              editionMeta={{
-                dateLabel: DAILY_EDITION.dateLabel,
-                editionNumber: DAILY_EDITION.editionNumber,
-              }}
-              onOpenArticle={openArticle}
-            />
-          </Suspense>
+            )}
+          </div>
 
           <AudioBriefCta
             speechSupported={speech.isSupported}
             isDigestActive={isDigestActive}
             isSpeechPlaying={speech.isPlaying}
             copied={copiedDigest}
+            lang={lang}
             onListenDigest={handleListenDigest}
             onCopyDigest={handleCopyDigest}
           />
 
-          <PrivacyTrustStrip />
+          <PrivacyTrustStrip lang={lang} />
         </main>
 
         <SiteFooter
           categories={CATEGORIES}
           extraBottomPadding={speech.isActive}
+          lang={lang}
           onSelectCategory={(cat) => {
             setSelectedCategory(cat);
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -779,25 +993,33 @@ export function App() {
         />
 
         {infoModalMounted && (
-          <Suspense fallback={null}>
-            <LazyInfoModal
-              open={infoModalOpen}
-              activeTab={infoModalTab}
-              onTabChange={setInfoModalTab}
-              onOpenChange={setInfoModalOpen}
-              onCloseAutoFocus={restoreDialogFocus}
-            />
-          </Suspense>
+          <ErrorBoundary fallback={null}>
+            <Suspense fallback={null}>
+              <LazyInfoModal
+                open={infoModalOpen}
+                activeTab={infoModalTab}
+                lang={lang}
+                onTabChange={setInfoModalTab}
+                onOpenChange={setInfoModalOpen}
+                onCloseAutoFocus={restoreDialogFocus}
+              />
+            </Suspense>
+          </ErrorBoundary>
         )}
 
         <QuickBriefDialog
-          article={activeArticle}
-          category={activeArticle ? categoryMap[activeArticle.category] : null}
-          isSaved={activeArticle ? savedIdSet.has(activeArticle.id) : false}
+          article={activeArticleResolved}
+          category={
+            activeArticleResolved ? categoryMap[activeArticleResolved.category] : null
+          }
+          isSaved={
+            activeArticleResolved ? savedIdSet.has(activeArticleResolved.id) : false
+          }
           speechSupported={speech.isSupported}
           isThisArticleActive={isThisArticleActive}
           isSpeechPlaying={speech.isPlaying}
           readerTextSize={readerTextSize}
+          lang={lang}
           onClose={() => setActiveArticle(null)}
           onToggleSave={toggleSave}
           onListenArticle={handleListenArticle}
@@ -815,6 +1037,7 @@ export function App() {
           rate={speech.rate}
           voices={speech.voices}
           selectedVoiceURI={speech.selectedVoiceURI}
+          lang={lang}
           onSelectVoice={speech.selectVoice}
           onCycleRate={speech.cycleRate}
           onTogglePlayPause={speech.togglePlayPause}
@@ -836,7 +1059,7 @@ export function App() {
                   behavior: prefersReducedMotion ? 'auto' : 'smooth',
                 })
               }
-              aria-label="Back to top"
+              aria-label={t.backToTop}
               className={cn(
                 'ax-glass-panel fixed right-4 z-30 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--ax-border)] bg-white/85 px-3.5 py-2 text-xs font-semibold text-stone-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_-10px_rgba(15,23,42,0.28)] transition hover:border-[var(--ax-border-strong)] hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none dark:bg-[#121218]/85 dark:text-slate-100 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_30px_-10px_rgba(0,0,0,0.65)] dark:hover:text-indigo-300',
                 speech.isActive
@@ -845,7 +1068,7 @@ export function App() {
               )}
             >
               <ArrowUp className="h-3.5 w-3.5" />
-              <span>Top</span>
+              <span>{t.backToTop}</span>
             </motion.button>
           )}
         </AnimatePresence>
@@ -858,6 +1081,7 @@ export function App() {
           isDigestActive={isDigestActive}
           isSpeechPlaying={speech.isPlaying}
           darkMode={darkMode}
+          lang={lang}
           onSelectAll={() => {
             handleResetFilters();
             window.scrollTo({ top: 0, behavior: 'smooth' });

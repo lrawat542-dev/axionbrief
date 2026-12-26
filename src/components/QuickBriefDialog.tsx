@@ -2,6 +2,14 @@ import { useState } from 'react';
 import { Maximize2, Minimize2, Pin } from 'lucide-react';
 import type { CategoryMeta, NewsItem } from '@/data/dailyBriefing';
 import {
+  UI_COPY,
+  formatLocalizedReadTime,
+  formatLocalizedShortDate,
+  getLocalizedCategory,
+  getLocalizedStory,
+  type Language,
+} from '@/i18n';
+import {
   BookmarkIcon,
   CategoryIcon,
   ExternalLinkIcon,
@@ -41,6 +49,7 @@ interface QuickBriefDialogProps {
   isThisArticleActive: boolean;
   isSpeechPlaying: boolean;
   readerTextSize?: ReaderTextSize;
+  lang: Language;
   onClose: () => void;
   onToggleSave: (story: NewsItem) => void;
   onListenArticle: (story: NewsItem) => void;
@@ -56,19 +65,26 @@ export function QuickBriefDialog({
   isThisArticleActive,
   isSpeechPlaying,
   readerTextSize = 'normal',
+  lang,
   onClose,
   onToggleSave,
   onListenArticle,
   onStopSpeech,
   onCloseAutoFocus,
 }: QuickBriefDialogProps) {
+  const t = UI_COPY[lang];
   const [focusExpanded, setFocusExpanded] = useState(false);
   const isExpanded = Boolean(article) && focusExpanded;
   const safeArticleUrl = article ? sanitizeExternalUrl(article.sourceUrl) : null;
-  const readerParagraphs = article
-    ? article.fullContent && article.fullContent.length > 0
-      ? article.fullContent
-      : [article.summary]
+  const safeLicenseUrl =
+    article && article.licenseUrl ? sanitizeExternalUrl(article.licenseUrl) : null;
+  const isTranslated = Boolean(article && lang === 'hi' && article.hi?.title);
+  const localizedArticle = article ? getLocalizedStory(article, lang) : null;
+  const localizedCategory = category ? getLocalizedCategory(category, lang) : null;
+  const readerParagraphs = localizedArticle
+    ? localizedArticle.fullContent && localizedArticle.fullContent.length > 0
+      ? localizedArticle.fullContent
+      : [localizedArticle.summary]
     : [];
 
   return (
@@ -82,13 +98,14 @@ export function QuickBriefDialog({
       }}
     >
       <DialogContent
+        closeLabel={t.close}
         className={cn(
           'flex flex-col overflow-hidden p-5 transition-[max-width,max-height] duration-200 sm:p-7',
           isExpanded ? 'max-h-[94vh] sm:max-w-4xl' : 'max-h-[90vh] max-w-2xl',
         )}
         onCloseAutoFocus={onCloseAutoFocus}
       >
-        {article && category && (
+        {article && category && localizedArticle && localizedCategory && (
           <>
             <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-3 pr-10">
               <div className="flex flex-wrap items-center gap-2">
@@ -97,13 +114,13 @@ export function QuickBriefDialog({
                   className={cn('px-2.5 py-0.5 text-[11px]', category.badgeClass)}
                 >
                   <CategoryIcon category={article.category} className="h-3 w-3" />
-                  {category.label}
+                  {localizedCategory.label}
                 </Badge>
                 <Badge
                   variant="secondary"
                   className="font-mono-label py-0.5 text-[10px] font-semibold tracking-[0.06em] uppercase"
                 >
-                  {article.impactLabel}
+                  {localizedArticle.impactLabel}
                 </Badge>
                 {article.weightage === 'high' && (
                   <Badge
@@ -111,7 +128,15 @@ export function QuickBriefDialog({
                     className="border-amber-200/90 bg-amber-50/90 py-0.5 text-[10px] font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300"
                   >
                     <Pin className="h-2.5 w-2.5" />
-                    24h Pin
+                    {t.pin24h}
+                  </Badge>
+                )}
+                {isTranslated && (
+                  <Badge
+                    variant="outline"
+                    className="border-indigo-200/90 bg-indigo-50/90 py-0.5 text-[10px] font-medium text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-200"
+                  >
+                    {t.translatedFromEnglish}
                   </Badge>
                 )}
               </div>
@@ -119,19 +144,19 @@ export function QuickBriefDialog({
               <button
                 type="button"
                 aria-pressed={isExpanded}
-                aria-label={isExpanded ? 'Switch to compact reader view' : 'Expand focus reader view'}
+                aria-label={isExpanded ? t.compact : t.focus}
                 onClick={() => setFocusExpanded((v) => !v)}
                 className="hidden cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] px-2.5 py-1 text-[11px] font-semibold text-stone-700 transition hover:text-stone-950 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none sm:inline-flex dark:text-slate-300 dark:hover:text-white"
               >
                 {isExpanded ? (
                   <>
                     <Minimize2 className="h-3 w-3" />
-                    Compact
+                    {t.compact}
                   </>
                 ) : (
                   <>
                     <Maximize2 className="h-3 w-3" />
-                    Focus
+                    {t.focus}
                   </>
                 )}
               </button>
@@ -146,17 +171,18 @@ export function QuickBriefDialog({
                       isExpanded ? 'text-2xl sm:text-[1.9rem]' : 'text-xl sm:text-2xl',
                     )}
                   >
-                    {article.title}
+                    {localizedArticle.title}
                   </DialogTitle>
                   <DialogDescription className="pt-1 text-xs text-stone-600 dark:text-slate-400">
-                    Courtesy:{' '}
+                    {t.courtesy}{' '}
                     <span className="font-semibold text-stone-800 dark:text-slate-200">
                       {article.sourceName}
                     </span>
+                    {article.author ? ` · ${t.byAuthor} ${article.author}` : ''}
                     {article.publishedAt ? (
-                      <span className="tabular-nums">{` · ${article.publishedAt}`}</span>
+                      <span className="tabular-nums">{` · ${formatLocalizedShortDate(article.publishedAt, lang)}`}</span>
                     ) : null}
-                    <span className="tabular-nums">{` · ${article.readTime}`}</span>
+                    <span className="tabular-nums">{` · ${formatLocalizedReadTime(article.readTime, lang)}`}</span>
                   </DialogDescription>
                 </DialogHeader>
 
@@ -185,13 +211,13 @@ export function QuickBriefDialog({
                   );
                 })}
 
-                {article.keyTakeaways.length > 0 && (
+                {localizedArticle.keyTakeaways.length > 0 && (
                   <div className="mt-4 rounded-xl border border-stone-200/80 bg-stone-50/80 p-4 dark:border-slate-800 dark:bg-slate-800/60">
                     <div className="font-mono-label mb-2.5 text-[10px] font-semibold tracking-[0.1em] text-stone-600 uppercase dark:text-slate-400">
-                      Key Takeaways
+                      {t.keyTakeaways}
                     </div>
                     <ul className="space-y-2 text-sm leading-relaxed text-stone-700 dark:text-slate-200">
-                      {article.keyTakeaways.map((point, idx) => (
+                      {localizedArticle.keyTakeaways.map((point, idx) => (
                         <li key={idx} className="flex items-start gap-2.5">
                           <span
                             className={cn(
@@ -226,7 +252,7 @@ export function QuickBriefDialog({
                           : 'text-stone-600 dark:text-slate-400',
                       )}
                     />
-                    {isSaved ? 'Saved' : 'Save for Later'}
+                    {isSaved ? t.saved : t.saveForLater}
                   </Button>
 
                   {speechSupported && (
@@ -248,16 +274,16 @@ export function QuickBriefDialog({
                         )}
                         {isThisArticleActive
                           ? isSpeechPlaying
-                            ? 'Pause'
-                            : 'Resume'
-                          : 'Listen'}
+                            ? t.pause
+                            : t.resume
+                          : t.listen}
                       </Button>
                       {isThisArticleActive && (
                         <Button
                           variant="outline"
                           size="icon"
                           onClick={onStopSpeech}
-                          aria-label="Stop audio briefing"
+                          aria-label={t.stopAudio}
                         >
                           <StopIcon className="h-3.5 w-3.5" />
                         </Button>
@@ -273,18 +299,35 @@ export function QuickBriefDialog({
                     rel="noopener noreferrer"
                     className={buttonVariants({ variant: 'default' })}
                   >
-                    Read Original Article
+                    {t.readOriginalArticle}
                     <ExternalLinkIcon className="h-4 w-4" />
                   </a>
                 )}
               </div>
 
               <p className="text-[11px] text-stone-600 dark:text-slate-400">
-                Courtesy:{' '}
+                {t.courtesy}{' '}
                 <span className="font-semibold text-stone-800 dark:text-slate-200">
                   {article.sourceName}
                 </span>
-                . Use Read Original Article above for the full publication and figures.
+                {article.author ? ` · ${t.byAuthor} ${article.author}` : ''}
+                {article.licenseName && safeLicenseUrl ? (
+                  <>
+                    {` · ${t.licenseLabel}: `}
+                    <a
+                      href={safeLicenseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-stone-400 underline-offset-2 hover:text-indigo-700 dark:hover:text-indigo-300"
+                    >
+                      {article.licenseName}
+                    </a>
+                  </>
+                ) : article.licenseName ? (
+                  ` · ${t.licenseLabel}: ${article.licenseName}`
+                ) : null}
+                {isTranslated ? ` · ${t.translatedFromEnglish}` : ''}.{' '}
+                {t.dialogAttributionSuffix}
               </p>
             </DialogFooter>
           </>

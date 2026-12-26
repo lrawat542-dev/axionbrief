@@ -125,13 +125,18 @@ export function createCyberScene(): ProceduralSceneHandle {
   }
   rig.add(sentinelGroup);
 
+  let pulsePhase = 0;
+  let swayPhase = 0;
+
   return {
     group,
-    update({ elapsed, delta, audioBoost, readProgress }) {
+    update({ delta, audioBoost, readProgress }) {
       const cadence = 1 + audioBoost * 1.25;
       const glow = 1 + readProgress * 0.32 + audioBoost * 0.28;
+      pulsePhase += delta * 2.4 * cadence;
+      swayPhase += delta * 0.4;
 
-      rig.rotation.y = Math.sin(elapsed * 0.4) * 0.22;
+      rig.rotation.y = Math.sin(swayPhase) * 0.22;
       hexCore.rotation.z += delta * 0.14 * cadence;
       hexEdges.rotation.z = hexCore.rotation.z;
       beacon.rotation.y += delta * 0.85 * cadence;
@@ -143,7 +148,7 @@ export function createCyberScene(): ProceduralSceneHandle {
       radarSweep.rotation.z -= delta * 1.15 * cadence;
       sentinelGroup.rotation.z += delta * 0.22 * cadence;
 
-      const pulse = 1 + Math.sin(elapsed * 2.4 * cadence) * (0.04 + audioBoost * 0.06);
+      const pulse = 1 + Math.sin(pulsePhase) * (0.04 + audioBoost * 0.06);
       beacon.scale.setScalar(pulse);
       hexMat.opacity = Math.min(0.6, 0.24 * glow);
       hexEdgesMat.opacity = Math.min(1, 0.72 * glow);

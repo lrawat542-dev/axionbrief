@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Check, Copy, Mail, Scale, Send, ShieldCheck, User } from 'lucide-react';
 import { motion } from 'motion/react';
 import { CATEGORIES } from '@/data/dailyBriefing';
-import { SITE_INFO } from '@/data/siteInfo';
+import { getSiteInfo } from '@/data/siteInfo';
+import { UI_COPY, getLocalizedCategory, type Language } from '@/i18n';
 import { CategoryIcon } from '@/components/Icons';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -21,6 +22,7 @@ export type InfoModalTab = 'about' | 'contact' | 'copyright';
 interface InfoModalProps {
   open: boolean;
   activeTab: InfoModalTab;
+  lang: Language;
   onTabChange: (tab: InfoModalTab) => void;
   onOpenChange: (open: boolean) => void;
   onCloseAutoFocus?: (event: Event) => void;
@@ -29,10 +31,13 @@ interface InfoModalProps {
 export function InfoModal({
   open,
   activeTab,
+  lang,
   onTabChange,
   onOpenChange,
   onCloseAutoFocus,
 }: InfoModalProps) {
+  const t = UI_COPY[lang];
+  const siteInfo = getSiteInfo(lang);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [name, setName] = useState('');
@@ -50,10 +55,10 @@ export function InfoModal({
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(SITE_INFO.contactEmail);
+      await navigator.clipboard.writeText(siteInfo.contactEmail);
     } catch {
       const textarea = document.createElement('textarea');
-      textarea.value = SITE_INFO.contactEmail;
+      textarea.value = siteInfo.contactEmail;
       textarea.style.position = 'fixed';
       textarea.style.opacity = '0';
       document.body.appendChild(textarea);
@@ -74,39 +79,43 @@ export function InfoModal({
     const mailSubject = subject.trim() || 'Hello from AxionBrief';
     const senderLine = name.trim() ? `From: ${name.trim()}\n\n` : '';
     const mailBody = `${senderLine}${message.trim()}`;
-    const mailtoUrl = `mailto:${SITE_INFO.contactEmail}?subject=${encodeURIComponent(
+    const mailtoUrl = `mailto:${siteInfo.contactEmail}?subject=${encodeURIComponent(
       mailSubject,
     )}&body=${encodeURIComponent(mailBody)}`;
     window.location.href = mailtoUrl;
   };
 
   const tabs: Array<{ id: InfoModalTab; label: string; icon: typeof User }> = [
-    { id: 'about', label: 'About Me', icon: User },
-    { id: 'contact', label: 'Contact Us', icon: Mail },
-    { id: 'copyright', label: 'Copyright', icon: Scale },
+    { id: 'about', label: t.aboutMe, icon: User },
+    { id: 'contact', label: t.contactUs, icon: Mail },
+    { id: 'copyright', label: t.copyright, icon: Scale },
   ];
 
   const headerTitle =
     activeTab === 'about'
-      ? 'About AxionBrief'
+      ? t.infoAboutTitle
       : activeTab === 'contact'
-        ? 'Get in Touch'
-        : 'Copyright & Attribution';
+        ? t.infoContactTitle
+        : t.infoCopyrightTitle;
 
   const headerDescription =
     activeTab === 'about'
-      ? `${SITE_INFO.creatorName} · ${SITE_INFO.creatorRole}`
+      ? `${siteInfo.creatorName} · ${siteInfo.creatorRole}`
       : activeTab === 'contact'
-        ? SITE_INFO.responseNote
-        : 'Site ownership, publisher attribution, and content removal.';
+        ? siteInfo.responseNote
+        : t.infoCopyrightDesc;
 
-  const removalMailto = `mailto:${SITE_INFO.contactEmail}?subject=${encodeURIComponent(
+  const removalMailto = `mailto:${siteInfo.contactEmail}?subject=${encodeURIComponent(
     'Content Removal Request - AxionBrief',
   )}`;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl p-5 sm:p-7" onCloseAutoFocus={onCloseAutoFocus}>
+      <DialogContent
+        closeLabel={t.close}
+        className="max-w-xl p-5 sm:p-7"
+        onCloseAutoFocus={onCloseAutoFocus}
+      >
         <DialogHeader className="pr-8">
           <div
             role="tablist"
@@ -155,38 +164,38 @@ export function InfoModal({
             <div className="flex items-start gap-4 rounded-xl border border-stone-100 bg-stone-50/90 p-4 dark:border-slate-800 dark:bg-slate-800/50">
               {avatarFailed ? (
                 <div
-                  aria-label={SITE_INFO.creatorName}
+                  aria-label={siteInfo.creatorName}
                   className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-base font-bold text-white ring-2 ring-indigo-500/30 shadow-sm"
                 >
                   LR
                 </div>
               ) : (
                 <img
-                  src={SITE_INFO.creatorAvatar}
-                  alt={SITE_INFO.creatorName}
+                  src={siteInfo.creatorAvatar}
+                  alt={siteInfo.creatorName}
                   onError={() => setAvatarFailed(true)}
                   className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-indigo-500/30 shadow-sm"
                 />
               )}
               <div className="min-w-0">
                 <div className="text-sm font-bold text-stone-900 dark:text-white">
-                  {SITE_INFO.creatorName}
+                  {siteInfo.creatorName}
                 </div>
                 <div className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
-                  {SITE_INFO.creatorRole}
+                  {siteInfo.creatorRole}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-slate-300">
-                  {SITE_INFO.aboutBio}
+                  {siteInfo.aboutBio}
                 </p>
               </div>
             </div>
 
             <div className="space-y-2.5">
               <div className="font-mono-label text-[11px] font-semibold tracking-wider text-stone-500 uppercase dark:text-slate-400">
-                Built With Focus
+                {t.infoBuiltWithFocus}
               </div>
               <ul className="space-y-2 text-sm text-stone-700 dark:text-slate-200">
-                {SITE_INFO.missionPoints.map((point, idx) => (
+                {siteInfo.missionPoints.map((point, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" />
                     <span>{point}</span>
@@ -197,7 +206,7 @@ export function InfoModal({
 
             <div className="space-y-2.5 border-t border-stone-100 pt-4 dark:border-slate-800">
               <div className="font-mono-label text-[11px] font-semibold tracking-wider text-stone-500 uppercase dark:text-slate-400">
-                5 Daily Coverage Beats
+                {t.infoSixBeats}
               </div>
               <div className="flex flex-wrap gap-2">
                 {CATEGORIES.map((cat) => (
@@ -207,7 +216,7 @@ export function InfoModal({
                     className={cn('px-3 py-1', cat.badgeClass)}
                   >
                     <CategoryIcon category={cat.id} className="h-3.5 w-3.5" />
-                    {cat.label}
+                    {getLocalizedCategory(cat, lang).label}
                   </Badge>
                 ))}
               </div>
@@ -218,10 +227,10 @@ export function InfoModal({
             <div className="flex flex-col gap-3 rounded-xl border border-stone-200 bg-stone-50/90 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-800/50">
               <div className="min-w-0">
                 <div className="font-mono-label text-[10px] font-semibold tracking-wider text-stone-500 uppercase dark:text-slate-400">
-                  Direct Email
+                  {t.infoDirectEmail}
                 </div>
                 <div className="mt-0.5 truncate text-sm font-bold text-stone-900 dark:text-white">
-                  {SITE_INFO.contactEmail}
+                  {siteInfo.contactEmail}
                 </div>
               </div>
               <div className="flex shrink-0 items-center gap-2">
@@ -233,68 +242,68 @@ export function InfoModal({
                   {copiedEmail ? (
                     <>
                       <Check className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
-                      Copied!
+                      {t.copied}
                     </>
                   ) : (
                     <>
                       <Copy className="h-3.5 w-3.5" />
-                      Copy Email
+                      {t.infoCopyEmail}
                     </>
                   )}
                 </Button>
                 <a
-                  href={`mailto:${SITE_INFO.contactEmail}`}
+                  href={`mailto:${siteInfo.contactEmail}`}
                   className={buttonVariants({ variant: 'default', size: 'sm' })}
                 >
                   <Mail className="h-3.5 w-3.5" />
-                  Open Mail App
+                  {t.infoOpenMail}
                 </a>
               </div>
             </div>
 
             <form onSubmit={handleComposeMail} className="space-y-3">
               <div className="font-mono-label text-[11px] font-semibold tracking-wider text-stone-500 uppercase dark:text-slate-400">
-                Quick Message
+                {t.infoQuickMsg}
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="flex flex-col gap-1.5 text-xs font-medium text-stone-600 dark:text-slate-300">
-                  Your Name
+                  {t.infoYourName}
                   <Input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Rivera"
+                    placeholder={t.infoNamePlaceholder}
                   />
                 </label>
                 <label className="flex flex-col gap-1.5 text-xs font-medium text-stone-600 dark:text-slate-300">
-                  Subject
+                  {t.infoSubject}
                   <Input
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    placeholder="Feedback or source tip"
+                    placeholder={t.infoSubjectPlaceholder}
                   />
                 </label>
               </div>
 
               <label className="flex flex-col gap-1.5 text-xs font-medium text-stone-600 dark:text-slate-300">
-                Message
+                {t.infoMessage}
                 <textarea
                   rows={4}
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share feedback, report a broken link, or suggest a news feed..."
+                  placeholder={t.infoMsgPlaceholder}
                   className="w-full resize-none rounded-xl border border-stone-200 bg-stone-100/80 px-3 py-2 text-sm text-stone-900 transition-colors placeholder:text-stone-400 focus-visible:border-indigo-400 focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-indigo-500/20 focus-visible:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus-visible:border-indigo-500"
                 />
               </label>
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <span className="text-[11px] text-stone-600 dark:text-slate-400">
-                  Opens your default email app pre-filled (no server storage).
+                  {t.infoMailNote}
                 </span>
                 <Button type="submit" size="sm">
                   <Send className="h-3.5 w-3.5" />
-                  Compose Email
+                  {t.infoComposeEmail}
                 </Button>
               </div>
             </form>
@@ -303,41 +312,41 @@ export function InfoModal({
           <div className="mt-5 space-y-4">
             <div className="rounded-xl border border-stone-200 bg-stone-50/90 p-4 dark:border-slate-800 dark:bg-slate-800/50">
               <div className="font-mono-label mb-1.5 text-[11px] font-semibold tracking-wider text-stone-500 uppercase dark:text-slate-400">
-                Site Ownership
+                {t.infoSiteOwnership}
               </div>
               <p className="text-sm font-medium text-stone-900 dark:text-white">
-                {SITE_INFO.legal.copyrightLine}
+                {siteInfo.legal.copyrightLine}
               </p>
             </div>
 
             <div className="rounded-xl border border-stone-100 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/60">
               <div className="font-mono-label mb-1.5 text-[11px] font-semibold tracking-wider text-stone-500 uppercase dark:text-slate-400">
-                Third-Party Attribution &amp; No Affiliation
+                {t.infoAttributionTitle}
               </div>
               <p className="text-sm leading-relaxed text-stone-600 dark:text-slate-300">
-                {SITE_INFO.legal.attributionNotice}
+                {siteInfo.legal.attributionNotice}
               </p>
               <p className="mt-2 text-xs font-medium text-stone-500 dark:text-slate-400">
-                {SITE_INFO.legal.noAffiliationNotice}
+                {siteInfo.legal.noAffiliationNotice}
               </p>
             </div>
 
             <div className="rounded-xl border border-stone-100 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/60">
               <div className="font-mono-label mb-1.5 text-[11px] font-semibold tracking-wider text-stone-500 uppercase dark:text-slate-400">
-                Informational Disclaimer
+                {t.infoDisclaimerTitle}
               </div>
               <p className="text-sm leading-relaxed text-stone-600 dark:text-slate-300">
-                {SITE_INFO.legal.infoDisclaimer}
+                {siteInfo.legal.infoDisclaimer}
               </p>
             </div>
 
             <div className="rounded-xl border border-indigo-200/70 bg-indigo-50/50 p-4 dark:border-indigo-500/25 dark:bg-indigo-500/10">
               <div className="font-mono-label mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-indigo-700 uppercase dark:text-indigo-300">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                Content Removal / Takedown
+                {t.infoTakedownTitle}
               </div>
               <p className="text-sm leading-relaxed text-stone-700 dark:text-slate-200">
-                {SITE_INFO.legal.takedownNotice}
+                {siteInfo.legal.takedownNotice}
               </p>
               <div className="mt-3">
                 <a
@@ -345,7 +354,7 @@ export function InfoModal({
                   className={buttonVariants({ variant: 'default', size: 'sm' })}
                 >
                   <Mail className="h-3.5 w-3.5" />
-                  Request Removal
+                  {t.infoRequestRemoval}
                 </a>
               </div>
             </div>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CATEGORIES, type CategoryId } from '@/data/dailyBriefing';
+import { UI_COPY, getLocalizedCategory, type Language } from '@/i18n';
 import {
   AxionLogo,
   BookmarkIcon,
@@ -12,30 +13,20 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn, type GlassMode, type ReaderTextSize } from '@/lib/utils';
 
-const GLASS_OPTIONS: { value: GlassMode; label: string }[] = [
-  { value: 'clear', label: 'Clear' },
-  { value: 'frosted', label: 'Frosted' },
-  { value: 'solid', label: 'Solid' },
-];
-
-const TEXT_SIZE_OPTIONS: { value: ReaderTextSize; label: string }[] = [
-  { value: 'normal', label: 'Normal' },
-  { value: 'large', label: 'Large' },
-  { value: 'xl', label: 'XL' },
-];
-
 interface SiteHeaderProps {
   searchQuery: string;
   selectedCategory: CategoryId | 'all';
   showSavedOnly: boolean;
   savedCount: number;
   darkMode: boolean;
+  lang: Language;
   glassMode: GlassMode;
   readerTextSize: ReaderTextSize;
   onSearchChange: (value: string) => void;
   onSelectCategory: (category: CategoryId | 'all') => void;
   onToggleSaved: () => void;
   onToggleTheme: () => void;
+  onLanguageChange: (lang: Language) => void;
   onGlassModeChange: (mode: GlassMode) => void;
   onReaderTextSizeChange: (size: ReaderTextSize) => void;
   onResetHome: () => void;
@@ -47,16 +38,29 @@ export function SiteHeader({
   showSavedOnly,
   savedCount,
   darkMode,
+  lang,
   glassMode,
   readerTextSize,
   onSearchChange,
   onSelectCategory,
   onToggleSaved,
   onToggleTheme,
+  onLanguageChange,
   onGlassModeChange,
   onReaderTextSizeChange,
   onResetHome,
 }: SiteHeaderProps) {
+  const t = UI_COPY[lang];
+  const glassOptions: { value: GlassMode; label: string }[] = [
+    { value: 'clear', label: t.clear },
+    { value: 'frosted', label: t.frosted },
+    { value: 'solid', label: t.solid },
+  ];
+  const textSizeOptions: { value: ReaderTextSize; label: string }[] = [
+    { value: 'normal', label: t.normal },
+    { value: 'large', label: t.large },
+    { value: 'xl', label: t.xl },
+  ];
   const [appearanceOpen, setAppearanceOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
   const mobileAaRef = useRef<HTMLButtonElement | null>(null);
@@ -125,6 +129,7 @@ export function SiteHeader({
               >
                 {CATEGORIES.map((cat, idx) => {
                   const isActive = selectedCategory === cat.id;
+                  const localizedCat = getLocalizedCategory(cat, lang);
                   return (
                     <span key={cat.id} className="inline-flex items-center gap-1.5">
                       {idx > 0 && (
@@ -146,7 +151,7 @@ export function SiteHeader({
                             : 'text-stone-600 dark:text-slate-400',
                         )}
                       >
-                        {cat.shortLabel}
+                        {localizedCat.shortLabel}
                       </button>
                     </span>
                   );
@@ -156,12 +161,34 @@ export function SiteHeader({
           </div>
 
           <div className="flex items-center gap-1.5 sm:hidden">
+            <div
+              role="group"
+              aria-label="Language"
+              className="inline-flex h-9 items-center rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-0.5"
+            >
+              {(['en', 'hi'] as const).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  aria-pressed={lang === code}
+                  onClick={() => onLanguageChange(code)}
+                  className={cn(
+                    'cursor-pointer rounded-lg px-2 py-1 text-[11px] font-bold transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none',
+                    lang === code
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'text-stone-700 hover:text-stone-950 dark:text-slate-300 dark:hover:text-white',
+                  )}
+                >
+                  {code === 'en' ? 'EN' : 'हिं'}
+                </button>
+              ))}
+            </div>
             <Button
               ref={mobileAaRef}
               variant={appearanceOpen ? 'subtle' : 'outline'}
               size="icon"
               onClick={() => setAppearanceOpen((v) => !v)}
-              aria-label="Appearance settings"
+              aria-label={t.appearanceSettings}
               aria-expanded={appearanceOpen}
               aria-haspopup="dialog"
               className="font-editorial text-[13px] font-bold tracking-tight"
@@ -172,7 +199,7 @@ export function SiteHeader({
               variant="outline"
               size="icon"
               onClick={onToggleTheme}
-              aria-label="Toggle theme"
+              aria-label={t.toggleTheme}
               aria-pressed={darkMode}
             >
               {darkMode ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
@@ -181,21 +208,21 @@ export function SiteHeader({
         </div>
 
         {/* Search & Controls */}
-        <div className="flex flex-1 items-center justify-end gap-2 sm:max-w-md sm:gap-2.5">
+        <div className="flex flex-1 items-center justify-end gap-2 sm:max-w-lg sm:gap-2.5">
           <div className="relative flex-1">
             <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-stone-500 dark:text-slate-400" />
             <Input
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              aria-label="Search headlines"
-              placeholder="Search headlines, CVEs, missions..."
+              aria-label={t.searchAriaLabel}
+              placeholder={t.searchPlaceholder}
               className="rounded-xl border-[var(--ax-border)] bg-[var(--ax-surface-muted)] pr-8 pl-10 shadow-[inset_0_1px_2px_rgba(15,23,42,0.06)] focus-visible:bg-[var(--ax-surface)]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => onSearchChange('')}
-                aria-label="Clear search"
+                aria-label={t.clearSearch}
                 className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-stone-600 hover:text-stone-900 focus-visible:outline-none dark:text-slate-400 dark:hover:text-slate-200"
               >
                 <CloseIcon className="h-3.5 w-3.5" />
@@ -207,11 +234,11 @@ export function SiteHeader({
             variant={showSavedOnly ? 'dark' : 'outline'}
             aria-pressed={showSavedOnly}
             onClick={onToggleSaved}
-            className="hidden px-3 font-medium md:inline-flex"
-            title="Saved articles"
+            className="hidden shrink-0 px-3 font-medium md:inline-flex"
+            title={t.saved}
           >
             <BookmarkIcon filled={showSavedOnly} className="h-4 w-4" />
-            <span>Saved</span>
+            <span>{t.saved}</span>
             {savedCount > 0 && (
               <span
                 className={cn(
@@ -226,15 +253,38 @@ export function SiteHeader({
             )}
           </Button>
 
+          <div
+            role="group"
+            aria-label="Language"
+            className="hidden h-9 shrink-0 items-center rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-0.5 sm:inline-flex"
+          >
+            {(['en', 'hi'] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={lang === code}
+                onClick={() => onLanguageChange(code)}
+                className={cn(
+                  'cursor-pointer rounded-lg px-2 py-1 text-[11px] font-bold transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none',
+                  lang === code
+                    ? 'bg-indigo-600 text-white shadow-xs'
+                    : 'text-stone-700 hover:text-stone-950 dark:text-slate-300 dark:hover:text-white',
+                )}
+              >
+                {code === 'en' ? 'EN' : 'हिं'}
+              </button>
+            ))}
+          </div>
+
           <Button
             ref={desktopAaRef}
             variant={appearanceOpen ? 'subtle' : 'outline'}
             size="icon"
             onClick={() => setAppearanceOpen((v) => !v)}
-            aria-label="Appearance settings"
+            aria-label={t.appearanceSettings}
             aria-expanded={appearanceOpen}
             aria-haspopup="dialog"
-            className="hidden font-editorial text-[13px] font-bold tracking-tight sm:inline-flex"
+            className="hidden shrink-0 font-editorial text-[13px] font-bold tracking-tight sm:inline-flex"
           >
             Aa
           </Button>
@@ -243,9 +293,9 @@ export function SiteHeader({
             variant="outline"
             size="icon"
             onClick={onToggleTheme}
-            aria-label="Toggle theme"
+            aria-label={t.toggleTheme}
             aria-pressed={darkMode}
-            className="hidden sm:inline-flex"
+            className="hidden shrink-0 sm:inline-flex"
           >
             {darkMode ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
           </Button>
@@ -257,15 +307,15 @@ export function SiteHeader({
           <div className="flex justify-end pt-2">
             <div
               role="dialog"
-              aria-label="Appearance settings"
+              aria-label={t.appearanceSettings}
               className="ax-glass-panel pointer-events-auto w-64 space-y-3.5 rounded-2xl border border-[var(--ax-border)] bg-white/92 p-3.5 text-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_20px_44px_-14px_rgba(15,23,42,0.28)] dark:bg-[#121218]/92 dark:text-zinc-100 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_24px_48px_-14px_rgba(0,0,0,0.75)]"
             >
               <div>
                 <div className="font-mono-label mb-1.5 text-[10px] font-semibold tracking-[0.12em] text-stone-600 uppercase dark:text-slate-400">
-                  Glass
+                  {t.glass}
                 </div>
                 <div className="grid grid-cols-3 gap-1 rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-1">
-                  {GLASS_OPTIONS.map((opt) => {
+                  {glassOptions.map((opt) => {
                     const isActive = glassMode === opt.value;
                     return (
                       <button
@@ -289,10 +339,10 @@ export function SiteHeader({
 
               <div>
                 <div className="font-mono-label mb-1.5 text-[10px] font-semibold tracking-[0.12em] text-stone-600 uppercase dark:text-slate-400">
-                  Reader Text
+                  {t.readerText}
                 </div>
                 <div className="grid grid-cols-3 gap-1 rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-1">
-                  {TEXT_SIZE_OPTIONS.map((opt) => {
+                  {textSizeOptions.map((opt) => {
                     const isActive = readerTextSize === opt.value;
                     return (
                       <button

@@ -135,11 +135,24 @@ export function createIndiaScene(): ProceduralSceneHandle {
     return mesh;
   });
 
+  let swayPhase = 0;
+  let pulsePhase = 0;
+  let saffronOrbitPhase = 0;
+  let emeraldOrbitPhase = 0;
+  let saffronPulsePhase = 0;
+  let emeraldPulsePhase = 0;
+
   return {
     group,
-    update({ elapsed, delta, audioBoost, readProgress }) {
+    update({ delta, audioBoost, readProgress }) {
       const cadence = 1 + audioBoost * 1.15;
       const glow = 1 + readProgress * 0.32 + audioBoost * 0.28;
+      swayPhase += delta * 0.36;
+      pulsePhase += delta * 2.2 * cadence;
+      saffronOrbitPhase += delta * 0.42 * cadence;
+      emeraldOrbitPhase += delta * 0.38 * cadence;
+      saffronPulsePhase += delta * 3.1;
+      emeraldPulsePhase += delta * 2.8;
 
       spokes.rotation.z -= delta * 0.22 * cadence;
       rim.rotation.z += delta * 0.1 * cadence;
@@ -147,9 +160,9 @@ export function createIndiaScene(): ProceduralSceneHandle {
       hub.rotation.x += delta * 0.32 * cadence;
       saffronOrbit.rotation.z += delta * 0.26 * cadence;
       emeraldOrbit.rotation.z -= delta * 0.22 * cadence;
-      rig.rotation.y = Math.sin(elapsed * 0.36) * 0.18;
+      rig.rotation.y = Math.sin(swayPhase) * 0.18;
 
-      const pulse = 1 + Math.sin(elapsed * 2.2 * cadence) * (0.04 + audioBoost * 0.06);
+      const pulse = 1 + Math.sin(pulsePhase) * (0.04 + audioBoost * 0.06);
       hub.scale.setScalar(pulse);
       rimMat.opacity = Math.min(1, 0.72 * glow);
       spokeMat.opacity = Math.min(0.95, 0.56 * glow);
@@ -158,16 +171,16 @@ export function createIndiaScene(): ProceduralSceneHandle {
       hubHaloMat.opacity = Math.min(0.55, 0.26 * glow);
 
       saffronNodes.forEach((node, idx) => {
-        const angle = (idx / saffronNodes.length) * Math.PI * 2 + elapsed * 0.42 * cadence;
+        const angle = (idx / saffronNodes.length) * Math.PI * 2 + saffronOrbitPhase;
         node.position.set(Math.cos(angle) * 1.52, Math.sin(angle) * 1.52, 0);
-        const s = 0.8 + Math.sin(elapsed * 3.1 + idx * 1.4) * 0.28;
+        const s = 0.8 + Math.sin(saffronPulsePhase + idx * 1.4) * 0.28;
         node.scale.setScalar(s);
       });
 
       emeraldNodes.forEach((node, idx) => {
-        const angle = (idx / emeraldNodes.length) * Math.PI * 2 - elapsed * 0.38 * cadence;
+        const angle = (idx / emeraldNodes.length) * Math.PI * 2 - emeraldOrbitPhase;
         node.position.set(Math.cos(angle) * 1.78, Math.sin(angle) * 1.78, 0);
-        const s = 0.8 + Math.sin(elapsed * 2.8 + idx * 1.7) * 0.28;
+        const s = 0.8 + Math.sin(emeraldPulsePhase + idx * 1.7) * 0.28;
         node.scale.setScalar(s);
       });
     },

@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CategoryId } from '@/data/dailyBriefing';
+import { GRAPHIC_LABELS, type Language } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 interface BeatGraphicProps {
@@ -8,6 +9,7 @@ interface BeatGraphicProps {
   variant?: 'hero' | 'card' | 'spotlight';
   seed?: number;
   badgeText?: string;
+  lang?: Language;
   className?: string;
 }
 
@@ -64,15 +66,6 @@ const SLOT_FRAME_TRANSFORM: [string, string, string] = [
   'translate-x-[-14px] scale-[1.06] -rotate-[1.5deg]',
   'translate-x-[12px] scale-[0.96] rotate-[1.5deg]',
 ];
-
-const LABEL_TEXT: Record<CategoryId, string> = {
-  ai: 'Neural Systems',
-  cyber: 'Threat Defense',
-  health: 'Vitality & Science',
-  space: 'Orbital & Deep Space',
-  world: 'Global Dispatch',
-  india: 'India Dispatch',
-};
 
 function AiArtwork({ uid }: { uid: string }) {
   return (
@@ -415,6 +408,7 @@ export function BeatGraphic({
   variant = 'card',
   seed = 0,
   badgeText,
+  lang = 'en',
   className,
 }: BeatGraphicProps) {
   const uid = useId().replace(/:/g, '');
@@ -484,7 +478,7 @@ export function BeatGraphic({
 
       {variant !== 'spotlight' && (
         <span className="font-mono-label pointer-events-none absolute bottom-2 left-3.5 text-[10px] font-semibold tracking-[0.12em] text-white/85 uppercase">
-          {LABEL_TEXT[category]}
+          {GRAPHIC_LABELS[lang][category]}
         </span>
       )}
     </div>

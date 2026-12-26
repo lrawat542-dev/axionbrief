@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { PerspectiveCamera, Scene, WebGLRenderer } from 'three';
 import type { CategoryId } from '@/data/dailyBriefing';
+import { GRAPHIC_LABELS, UI_COPY, type Language } from '@/i18n';
 import { BeatGraphic } from '@/components/BeatGraphic';
 import { cn } from '@/lib/utils';
 import {
@@ -26,6 +27,7 @@ export interface ThreeBeatBannerProps {
   readProgress?: number;
   previewLabel?: string | null;
   pointerTargetRef?: RefObject<HTMLElement | null>;
+  lang?: Language;
   className?: string;
 }
 
@@ -36,15 +38,6 @@ const SURFACE_CLASS: Record<CategoryId, string> = {
   space: 'bg-gradient-to-br from-sky-950 via-slate-950 to-indigo-950',
   world: 'bg-gradient-to-br from-amber-950 via-stone-950 to-zinc-950',
   india: 'bg-gradient-to-br from-orange-950 via-stone-950 to-slate-950',
-};
-
-const LABEL_TEXT: Record<CategoryId, string> = {
-  ai: 'Neural Systems',
-  cyber: 'Threat Defense',
-  health: 'Vitality & Science',
-  space: 'Orbital & Deep Space',
-  world: 'Global Dispatch',
-  india: 'India Dispatch',
 };
 
 function createSceneForCategory(category: CategoryId): ProceduralSceneHandle {
@@ -73,8 +66,10 @@ export function ThreeBeatBanner({
   readProgress = 0,
   previewLabel = null,
   pointerTargetRef,
+  lang = 'en',
   className,
 }: ThreeBeatBannerProps) {
+  const t = UI_COPY[lang];
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasHostRef = useRef<HTMLDivElement | null>(null);
 
@@ -127,7 +122,7 @@ export function ThreeBeatBanner({
       renderer = new WebGLRenderer({
         alpha: true,
         antialias: true,
-        powerPreference: 'high-performance',
+        powerPreference: 'low-power',
       });
     } catch {
       return;
@@ -198,11 +193,14 @@ export function ThreeBeatBanner({
     resizeObserver.observe(container);
 
     // Pause rendering when scrolled offscreen or tab is hidden.
+    // Cap decorative scenes at 30 fps to reduce GPU/battery load.
+    const MIN_FRAME_MS = 1000 / 30;
     let inView = true;
     let tabVisible = !document.hidden;
     let isContextLost = false;
     let rafId: number | null = null;
     let lastTime = performance.now();
+    let lastRenderedAt = 0;
     let elapsed = 0;
     let smoothedAudioBoost = stateRef.current.isAudioActive ? 1 : 0;
 
@@ -238,7 +236,13 @@ export function ThreeBeatBanner({
       rafId = null;
       if (!inView || !tabVisible || isContextLost) return;
 
-      const delta = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      if (lastRenderedAt !== 0 && now - lastRenderedAt < MIN_FRAME_MS - 1) {
+        rafId = window.requestAnimationFrame(renderFrame);
+        return;
+      }
+      lastRenderedAt = now;
+
+      const delta = Math.min(0.08, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
       elapsed += delta;
 
@@ -340,6 +344,7 @@ export function ThreeBeatBanner({
       threeSceneRef.current = null;
       mountedCategoryRef.current = null;
       renderer.dispose();
+      renderer.forceContextLoss();
       if (canvas.parentNode === canvasHost) {
         canvasHost.removeChild(canvas);
       }
@@ -398,7 +403,12 @@ export function ThreeBeatBanner({
 
       {showFallback ? (
         <div className="relative z-10 h-full w-full">
-          <BeatGraphic category={category} variant={variant} className="h-full" />
+          <BeatGraphic
+            category={category}
+            variant={variant}
+            lang={lang}
+            className="h-full"
+          />
         </div>
       ) : (
         <>
@@ -422,7 +432,7 @@ export function ThreeBeatBanner({
 
           {variant !== 'spotlight' && (
             <span className="font-mono-label pointer-events-none absolute bottom-2 left-3.5 text-[10px] font-semibold tracking-[0.12em] text-white/90 uppercase">
-              {LABEL_TEXT[category]}
+              {GRAPHIC_LABELS[lang][category]}
             </span>
           )}
         </>
@@ -432,29 +442,27 @@ export function ThreeBeatBanner({
       <div className="absolute top-2.5 right-3 z-20 flex items-center gap-1.5">
         {previewLabel && (
           <span className="font-mono-label pointer-events-none rounded-full border border-white/20 bg-black/35 px-2 py-0.5 text-[10px] font-semibold tracking-[0.06em] text-white/95 backdrop-blur-md">
-            Preview · {previewLabel}
+            {t.bannerPreviewPrefix} · {previewLabel}
           </span>
         )}
         {!previewLabel && isAudioActive && !showFallback && (
           <span className="font-mono-label pointer-events-none inline-flex items-center gap-1.5 rounded-full border border-emerald-300/35 bg-black/35 px-2 py-0.5 text-[10px] font-semibold tracking-[0.06em] text-emerald-200 backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]" />
-            Live Signal
+            {t.bannerLiveSignal}
           </span>
         )}
         {webglReady && !reducedMotion && (
           <button
             type="button"
             aria-pressed={enabled && !contextLost}
-            aria-label={
-              enabled ? 'Switch banner to Classic SVG mode' : 'Switch banner to live 3D mode'
-            }
+            aria-label={enabled ? t.bannerSwitchToClassic : t.bannerSwitchTo3D}
             onClick={(e) => {
               e.stopPropagation();
               onToggleEnabled();
             }}
             className="font-mono-label cursor-pointer rounded-full border border-white/25 bg-black/35 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-white/95 uppercase backdrop-blur-md transition hover:border-white/45 hover:bg-black/50 focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none"
           >
-            {enabled && !contextLost ? '3D' : 'Classic'}
+            {enabled && !contextLost ? '3D' : t.bannerClassic}
           </button>
         )}
       </div>

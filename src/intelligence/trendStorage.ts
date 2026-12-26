@@ -3,7 +3,7 @@ import { extractEntities } from './textAnalysis';
 import type { EditionSnapshot, TrendEntry, TrendSummary } from './types';
 
 const DB_NAME = 'axionbrief-intelligence-v1';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE_NAME = 'editions';
 const MAX_EDITIONS = 30;
 
@@ -16,10 +16,16 @@ function openDatabase(): Promise<IDBDatabase | null> {
   return new Promise((resolve) => {
     try {
       const request = window.indexedDB.open(DB_NAME, DB_VERSION);
-      request.onupgradeneeded = () => {
+      request.onupgradeneeded = (event) => {
         const db = request.result;
         if (!db.objectStoreNames.contains(STORE_NAME)) {
           db.createObjectStore(STORE_NAME, { keyPath: 'key' });
+        } else if (event.oldVersion < 2) {
+          // Schema v2 resets legacy snapshots built with capitalized-phrase guessing.
+          const tx = request.transaction;
+          if (tx) {
+            tx.objectStore(STORE_NAME).clear();
+          }
         }
       };
       request.onsuccess = () => resolve(request.result);
@@ -102,19 +108,33 @@ export function buildEditionSnapshot(
 ): EditionSnapshot {
   const beatCounts: Partial<Record<CategoryId, number>> = {};
   const entityCounts: EditionSnapshot['entityCounts'] = {};
+  const seenStoryIds = new Set<string>();
+  const keyToLabel = new Map<string, string>();
 
   for (const item of items) {
+    // Guarantee each unique story is counted strictly once per edition.
+    if (seenStoryIds.has(item.id)) continue;
+    seenStoryIds.add(item.id);
+
     beatCounts[item.category] = (beatCounts[item.category] ?? 0) + 1;
     const entities = extractEntities(item, 6);
+    const seenInStory = new Set<string>();
     for (const ent of entities) {
-      const existing = entityCounts[ent];
+      const normKey = ent.toLowerCase();
+      if (seenInStory.has(normKey)) continue;
+      seenInStory.add(normKey);
+
+      const canonicalLabel = keyToLabel.get(normKey) ?? ent;
+      keyToLabel.set(normKey, canonicalLabel);
+
+      const existing = entityCounts[canonicalLabel];
       if (existing) {
         existing.count += 1;
         if (!existing.beats.includes(item.category)) {
           existing.beats.push(item.category);
         }
       } else {
-        entityCounts[ent] = { count: 1, beats: [item.category] };
+        entityCounts[canonicalLabel] = { count: 1, beats: [item.category] };
       }
     }
   }
@@ -124,56 +144,85 @@ export function buildEditionSnapshot(
     dateLabel,
     editionNumber,
     recordedAt: nowMs,
-    storyCount: items.length,
+    storyCount: seenStoryIds.size,
     beatCounts,
     entityCounts,
   };
 }
 
-function computeTrends(snapshots: EditionSnapshot[]): TrendEntry[] {
+/**
+ * Compares two chronological time windows (most recent half vs preceding half)
+ * so "Rising" reflects genuine acceleration in recent editions rather than
+ * simply appearing twice.
+ */
+export function computeTrends(snapshots: EditionSnapshot[]): TrendEntry[] {
+  const sorted = [...snapshots].sort((a, b) => b.recordedAt - a.recordedAt);
+  const splitIdx = sorted.length >= 2 ? Math.ceil(sorted.length / 2) : sorted.length;
+  const recentWindow = sorted.slice(0, splitIdx);
+  const previousWindow = sorted.slice(splitIdx);
+
   const aggregate = new Map<
     string,
-    { entity: string; editions: number; totalMentions: number; beats: Set<CategoryId> }
+    {
+      entity: string;
+      editions: number;
+      totalMentions: number;
+      recentMentions: number;
+      previousMentions: number;
+      beats: Set<CategoryId>;
+    }
   >();
 
-  const latestKeys = new Set(snapshots.slice(0, 1).map((s) => s.key));
-
-  for (const snap of snapshots) {
-    for (const [entity, info] of Object.entries(snap.entityCounts)) {
-      if (!info || typeof info.count !== 'number') continue;
-      const key = entity.toLowerCase();
-      let entry = aggregate.get(key);
-      if (!entry) {
-        entry = {
-          entity,
-          editions: 0,
-          totalMentions: 0,
-          beats: new Set<CategoryId>(),
-        };
-        aggregate.set(key, entry);
-      }
-      entry.editions += 1;
-      entry.totalMentions += info.count;
-      if (Array.isArray(info.beats)) {
-        for (const beat of info.beats) entry.beats.add(beat);
+  const ingestWindow = (windowSnaps: EditionSnapshot[], isRecent: boolean) => {
+    for (const snap of windowSnaps) {
+      for (const [entity, info] of Object.entries(snap.entityCounts)) {
+        if (!info || typeof info.count !== 'number') continue;
+        const key = entity.toLowerCase();
+        let entry = aggregate.get(key);
+        if (!entry) {
+          entry = {
+            entity,
+            editions: 0,
+            totalMentions: 0,
+            recentMentions: 0,
+            previousMentions: 0,
+            beats: new Set<CategoryId>(),
+          };
+          aggregate.set(key, entry);
+        }
+        entry.editions += 1;
+        entry.totalMentions += info.count;
+        if (isRecent) {
+          entry.recentMentions += info.count;
+        } else {
+          entry.previousMentions += info.count;
+        }
+        if (Array.isArray(info.beats)) {
+          for (const beat of info.beats) entry.beats.add(beat);
+        }
       }
     }
-  }
+  };
 
-  const latestEntityKeys = new Set<string>();
-  for (const snap of snapshots) {
-    if (!latestKeys.has(snap.key)) continue;
-    for (const ent of Object.keys(snap.entityCounts)) {
-      latestEntityKeys.add(ent.toLowerCase());
-    }
-  }
+  ingestWindow(recentWindow, true);
+  ingestWindow(previousWindow, false);
+
+  const recentAvgDivisor = Math.max(1, recentWindow.length);
+  const prevAvgDivisor = Math.max(1, previousWindow.length);
 
   return [...aggregate.values()]
     .map((entry): TrendEntry => {
       let trend: TrendEntry['trend'] = 'New';
-      if (entry.editions >= 3) trend = 'Recurring';
-      else if (entry.editions === 2 && latestEntityKeys.has(entry.entity.toLowerCase())) {
-        trend = 'Rising';
+      if (previousWindow.length > 0) {
+        const recentRate = entry.recentMentions / recentAvgDivisor;
+        const prevRate = entry.previousMentions / prevAvgDivisor;
+        if (entry.recentMentions > 0 && entry.previousMentions === 0) {
+          trend = 'New';
+        } else if (recentRate > prevRate * 1.25 && entry.recentMentions > entry.previousMentions) {
+          trend = 'Rising';
+        } else if (entry.editions >= 2 && entry.previousMentions > 0) {
+          trend = 'Recurring';
+        }
       }
       return {
         entity: entry.entity,

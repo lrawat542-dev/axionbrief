@@ -153,17 +153,20 @@ export function createSpaceScene(): ProceduralSceneHandle {
   });
   satellite.add(new Mesh(satGlowGeo, satGlowMat));
 
+  let orbitPhase = 0;
+
   return {
     group,
-    update({ elapsed, delta, audioBoost, readProgress }) {
+    update({ delta, audioBoost, readProgress }) {
       const cadence = 1 + audioBoost * 1.1;
       const glow = 1 + readProgress * 0.32 + audioBoost * 0.25;
+      orbitPhase += delta * 0.52 * cadence;
 
       planetRig.rotation.y += delta * 0.1 * cadence;
       shell.rotation.y -= delta * 0.06 * cadence;
       starfield.rotation.z += delta * 0.015 * cadence;
 
-      const angle = elapsed * 0.52 * cadence;
+      const angle = orbitPhase;
       satellite.position.set(Math.cos(angle) * 1.82, Math.sin(angle) * 1.82, 0);
       satellite.rotation.x += delta * 0.9 * cadence;
 

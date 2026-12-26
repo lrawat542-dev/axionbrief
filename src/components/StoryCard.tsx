@@ -1,6 +1,13 @@
 import { Check, Pin } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { CategoryMeta, NewsItem } from '@/data/dailyBriefing';
+import {
+  UI_COPY,
+  formatLocalizedShortDate,
+  getLocalizedCategory,
+  getLocalizedStory,
+  type Language,
+} from '@/i18n';
 import { BeatGraphic } from '@/components/BeatGraphic';
 import { BookmarkIcon, CategoryIcon } from '@/components/Icons';
 import { TiltCard } from '@/components/TiltCard';
@@ -15,6 +22,7 @@ interface StoryCardProps {
   index: number;
   isSaved: boolean;
   isRead: boolean;
+  lang: Language;
   onOpen: (story: NewsItem) => void;
   onToggleSave: (story: NewsItem) => void;
 }
@@ -25,9 +33,14 @@ export function StoryCard({
   index,
   isSaved,
   isRead,
+  lang,
   onOpen,
   onToggleSave,
 }: StoryCardProps) {
+  const t = UI_COPY[lang];
+  const localizedCat = getLocalizedCategory(category, lang);
+  const localizedStory = getLocalizedStory(item, lang);
+  const isTranslated = lang === 'hi' && Boolean(item.hi?.title);
   return (
     <motion.div
       layout="position"
@@ -67,6 +80,7 @@ export function StoryCard({
             variant="card"
             seed={index}
             badgeText={String((index % 3) + 1).padStart(2, '0')}
+            lang={lang}
           />
 
           <div className="flex flex-1 flex-col justify-between p-5 pt-4">
@@ -78,15 +92,20 @@ export function StoryCard({
                   className={cn('px-2 py-0.5 text-[11px]', category.badgeClass)}
                 >
                   <CategoryIcon category={item.category} className="h-3 w-3" />
-                  {category.shortLabel}
+                  {localizedCat.shortLabel}
                 </Badge>
                 {isRead && (
                   <span
                     className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300"
-                    title="Opened today"
+                    title={t.read}
                   >
                     <Check className="h-2.5 w-2.5" />
-                    Read
+                    {t.read}
+                  </span>
+                )}
+                {isTranslated && (
+                  <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-medium text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-200">
+                    {t.translatedFromEnglish}
                   </span>
                 )}
               </div>
@@ -98,7 +117,7 @@ export function StoryCard({
                     title="High-impact story pinned for 24 hours"
                   >
                     <Pin className="h-2.5 w-2.5" />
-                    24h Pin
+                    {t.pin24h}
                   </span>
                 )}
                 <Button
@@ -106,7 +125,7 @@ export function StoryCard({
                   size="icon-sm"
                   aria-pressed={isSaved}
                   onClick={() => onToggleSave(item)}
-                  aria-label={isSaved ? 'Remove bookmark' : 'Save article'}
+                  aria-label={isSaved ? t.removeBookmark : t.saveArticle}
                   className={cn(
                     isSaved
                       ? 'text-amber-600 hover:bg-amber-50 hover:text-amber-700 dark:text-amber-400 dark:hover:bg-amber-500/10'
@@ -124,29 +143,30 @@ export function StoryCard({
             >
               <button
                 type="button"
-                title={item.title}
+                title={localizedStory.title}
                 onClick={() => onOpen(item)}
                 className="line-clamp-3 cursor-pointer text-left focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none"
               >
-                {item.title}
+                {localizedStory.title}
               </button>
             </h3>
             <p className="line-clamp-3 text-sm leading-[1.6] text-stone-700 dark:text-slate-300">
-              {item.summary}
+              {localizedStory.summary}
             </p>
           </div>
 
           <div className="mt-5 flex items-center justify-between border-t border-[var(--ax-border)] pt-3.5 text-xs">
             <div
-              title={`Courtesy: ${item.sourceName}`}
+              title={`${t.courtesy} ${item.sourceName}${item.author ? ` · ${t.byAuthor} ${item.author}` : ''}`}
               className="min-w-0 truncate pr-2 text-zinc-600 dark:text-zinc-400"
             >
-              Courtesy:{' '}
+              {t.courtesy}{' '}
               <span className="font-semibold text-zinc-800 dark:text-zinc-200">
                 {item.sourceName}
               </span>
+              {item.author ? ` · ${item.author}` : ''}
               {item.publishedAt ? (
-                <span className="font-mono-label text-[11px]">{` · ${item.publishedAt}`}</span>
+                <span className="font-mono-label text-[11px]">{` · ${formatLocalizedShortDate(item.publishedAt, lang)}`}</span>
               ) : null}
             </div>
             <button
@@ -154,7 +174,7 @@ export function StoryCard({
               onClick={() => onOpen(item)}
               className="shrink-0 cursor-pointer text-xs font-semibold text-indigo-700 transition-transform hover:underline active:scale-[0.98] focus-visible:underline focus-visible:outline-none dark:text-indigo-400"
             >
-              Brief →
+              {t.briefArrow}
             </button>
           </div>
           </div>

@@ -37,31 +37,27 @@ jobs:
       - name: Fetch latest RSS/Atom feeds
         run: npm run update-news
 
-      - name: Commit updated items if changed
+      - name: Commit updated edition JSON if changed
         id: commit_check
         run: |
-          ITEMS_CHANGED=$(node -e "
+          EDITION_CHANGED=$(node -e "
             const { execSync } = require('node:child_process');
             const fs = require('node:fs');
-            const marker = 'export const DAILY_EDITION: DailyEdition =';
-            const extractItems = (src) => {
-              const idx = src.indexOf(marker);
-              if (idx === -1) return null;
-              const raw = src.slice(idx + marker.length).trim().replace(/;\s*$/, '');
-              return JSON.stringify(JSON.parse(raw).items ?? []);
+            const readId = (raw) => {
+              try { return JSON.parse(raw).editionId || ''; } catch { return ''; }
             };
-            const prev = extractItems(execSync('git show HEAD:src/data/dailyBriefing.ts', { encoding: 'utf8' }));
-            const next = extractItems(fs.readFileSync('src/data/dailyBriefing.ts', 'utf8'));
-            console.log(prev === next ? 'false' : 'true');
+            const prev = readId(execSync('git show HEAD:public/data/edition-slim.json', { encoding: 'utf8' }));
+            const next = readId(fs.readFileSync('public/data/edition-slim.json', 'utf8'));
+            console.log(prev && prev === next ? 'false' : 'true');
           ")
-          if [ "$ITEMS_CHANGED" = "false" ]; then
+          if [ "$EDITION_CHANGED" = "false" ]; then
             echo "Edition items unchanged (ignoring updatedAt/editionNumber); skipping commit."
-            git checkout -- src/data/dailyBriefing.ts
+            git checkout -- public/data/edition-slim.json public/data/edition-full.json public/data/edition-hi.json
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add src/data/dailyBriefing.ts
+            git add public/data/edition-slim.json public/data/edition-full.json public/data/edition-hi.json
             git commit -m "chore: auto-refresh AxionBrief edition"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -102,6 +98,12 @@ jobs:
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
+
+      - name: Run feed parser and intelligence tests
+        run: node --test scripts/fetch-news.test.mjs scripts/intelligence.test.mjs
+
+      - name: Run lint
+        run: npm run lint
 
       - name: Build static site
         run: npm run build

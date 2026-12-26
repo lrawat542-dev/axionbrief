@@ -1,105 +1,169 @@
 import type { NewsItem } from '@/data/dailyBriefing';
+import type { Language } from '@/i18n';
 
 const STOPWORDS = new Set([
+  // English stopwords (including conversational question words like "tell", "me", "give")
   'a', 'an', 'and', 'are', 'as', 'at', 'be', 'been', 'being', 'between', 'both',
   'but', 'by', 'can', 'could', 'did', 'do', 'does', 'doing', 'done', 'during',
-  'each', 'even', 'for', 'from', 'get', 'gets', 'got', 'had', 'has', 'have',
-  'having', 'he', 'her', 'here', 'hers', 'him', 'his', 'how', 'if', 'in', 'into',
-  'is', 'it', 'its', 'just', 'like', 'may', 'more', 'most', 'must', 'new', 'no',
-  'not', 'now', 'of', 'off', 'on', 'once', 'one', 'only', 'or', 'other', 'our',
-  'out', 'over', 'own', 'same', 'say', 'says', 'said', 'see', 'seen', 'she',
-  'should', 'since', 'so', 'some', 'such', 'than', 'that', 'the', 'their',
-  'theirs', 'them', 'then', 'there', 'these', 'they', 'this', 'those', 'through',
-  'to', 'too', 'under', 'until', 'up', 'use', 'used', 'using', 'very', 'was',
-  'we', 'were', 'what', 'when', 'where', 'which', 'while', 'who', 'whom', 'why',
-  'will', 'with', 'would', 'you', 'your', 'about', 'after', 'before', 'also',
-  'back', 'been', 'first', 'second', 'third', 'make', 'makes', 'made', 'many',
-  'much', 'need', 'next', 'part', 'report', 'reports', 'latest', 'open', 'link',
-  'full', 'coverage', 'original', 'article', 'source', 'courtesy', 'read',
-  'today', 'week', 'weeks', 'month', 'months', 'year', 'years', 'time', 'times',
-  'people', 'study', 'studies', 'data', 'based', 'including', 'within', 'across',
+  'each', 'even', 'for', 'from', 'get', 'gets', 'got', 'give', 'had', 'has',
+  'have', 'having', 'he', 'her', 'here', 'hers', 'him', 'his', 'how', 'if',
+  'in', 'into', 'is', 'it', 'its', 'just', 'know', 'like', 'list', 'look',
+  'may', 'me', 'more', 'most', 'must', 'new', 'no', 'not', 'now', 'of', 'off',
+  'on', 'once', 'one', 'only', 'or', 'other', 'our', 'out', 'over', 'own',
+  'please', 'same', 'say', 'says', 'said', 'see', 'seen', 'she', 'should',
+  'since', 'so', 'some', 'something', 'anything', 'everything', 'such', 'tell',
+  'than', 'that', 'the', 'their', 'theirs', 'them', 'then', 'there', 'these',
+  'they', 'things', 'this', 'those', 'through', 'to', 'too', 'under', 'until',
+  'up', 'use', 'used', 'using', 'very', 'want', 'was', 'we', 'were', 'what',
+  'when', 'where', 'which', 'while', 'who', 'whom', 'why', 'will', 'with',
+  'would', 'you', 'your', 'about', 'after', 'before', 'also', 'back', 'first',
+  'second', 'third', 'make', 'makes', 'made', 'many', 'much', 'need', 'next',
+  'part', 'report', 'reports', 'latest', 'open', 'link', 'full', 'coverage',
+  'original', 'article', 'source', 'courtesy', 'read', 'today', 'week',
+  'weeks', 'month', 'months', 'year', 'years', 'time', 'times', 'people',
+  'study', 'studies', 'data', 'based', 'including', 'within', 'across',
   'against', 'among', 'around', 'still', 'well', 'well-known', 'two', 'three',
   'four', 'five', 'six', 'show', 'shows', 'shown', 'found', 'finds', 'find',
   'paper', 'results', 'result', 'approach', 'method', 'methods', 'however',
   'whether', 'whose', 'because', 'though', 'although', 'another', 'every',
-  'global', 'world', 'news', 'brief', 'briefs', 'edition', 'daily', 'update',
-  'updates', 'published', 'originally', 'via',
+  'explain', 'help', 'info', 'information', 'recent', 'current', 'global',
+  'world', 'news', 'brief', 'briefs', 'edition', 'daily', 'update', 'updates',
+  'published', 'originally', 'via',
+  // Hindi (Devanagari) stopwords
+  'का', 'की', 'के', 'को', 'में', 'से', 'पर', 'और', 'या', 'है', 'हैं', 'था',
+  'थी', 'थे', 'हूँ', 'हो', 'होता', 'होती', 'होते', 'हुआ', 'हुई', 'हुए', 'होगा',
+  'होगी', 'होंगे', 'यह', 'वह', 'ये', 'वे', 'इस', 'उस', 'इन', 'उन', 'कि', 'तो',
+  'भी', 'ही', 'ने', 'द्वारा', 'साथ', 'बाद', 'पहले', 'लिए', 'बारे', 'क्या',
+  'कौन', 'कैसे', 'क्यों', 'कब', 'कहाँ', 'मुझे', 'मेरा', 'मेरी', 'मेरे', 'आप',
+  'हम', 'एक', 'दो', 'नहीं', 'ना', 'कर', 'करना', 'करने', 'किया', 'किए', 'गया',
+  'गई', 'गए', 'रहा', 'रही', 'रहे', 'सकता', 'सकती', 'सकते', 'जा', 'जाता',
+  'जाती', 'जाते', 'दिया', 'दी', 'दिए', 'बताएं', 'बताओ', 'बताइए', 'आज', 'कल',
+  'अब', 'तब', 'जब', 'तक', 'फिर', 'व', 'एवं', 'तथा', 'लेकिन', 'मगर', 'परंतु',
+  'क्योंकि', 'अगर', 'यदि', 'सभी', 'कुछ', 'अधिक', 'कम', 'बहुत', 'सबसे', 'बड़ी',
+  'बड़ा', 'बड़े', 'खबर', 'खबरें', 'समाचार', 'ताज़ा', 'प्रमुख', 'नया', 'नई',
+  'नए', 'वाला', 'वाली', 'वाले', 'अपना', 'अपनी', 'अपने', 'उसे', 'इसे', 'उन्हें',
+  'इन्हें', 'सौजन्य',
 ]);
 
-const KNOWN_ACRONYMS = new Set([
-  'AI', 'ML', 'LLM', 'LLMs', 'NLP', 'API', 'APIs', 'CISA', 'NIST', 'NCSC',
-  'KEV', 'CVE', 'ICS', 'OT', 'IT', 'SOC', 'RCE', 'XSS', 'SQL', 'TLS', 'DNS',
-  'NASA', 'ESA', 'JPL', 'ISRO', 'ISS', 'LEO', 'GEO', 'WHO', 'WTO', 'RBI',
-  'IMF', 'UN', 'OCHA', 'FDA', 'CDC', 'NIH', 'PLOS', 'GDP', 'CPI', 'G20',
-  'EU', 'UK', 'US', 'USA', 'NATO', 'BRICS', 'HIV', 'AMR', 'PCR', 'RNA', 'DNA',
-  'EV', 'EVs', 'ESG', 'DD', 'GPU', 'GPUs', 'TPU', 'CPU',
-]);
+/**
+ * Curated bilingual EN-HI alias table.
+ * Replaces fragile capitalized-phrase guessing so cross-beat links and trends
+ * only count deliberate, verifiable entities & domain terms across both languages.
+ */
+interface EntityAlias {
+  label: string;
+  en?: RegExp;
+  caseSensitiveEn?: RegExp;
+  hi?: string[];
+  generic?: boolean;
+}
 
-const DOMAIN_KEY_TERMS: Array<[RegExp, string]> = [
-  [/\bzero[- ]day\b/i, 'Zero-Day'],
-  [/\bransomware\b/i, 'Ransomware'],
-  [/\bcybersecurity\b/i, 'Cybersecurity'],
-  [/\bvulnerabilit(?:y|ies)\b/i, 'Vulnerability'],
-  [/\bexploit(?:ed|ation|ing)?\b/i, 'Exploitation'],
-  [/\bencryption\b/i, 'Encryption'],
-  [/\bclimate\b/i, 'Climate'],
-  [/\bemissions?\b/i, 'Emissions'],
-  [/\brenewable\b/i, 'Renewable Energy'],
-  [/\bhumanitarian\b/i, 'Humanitarian'],
-  [/\bpeacekeeping\b/i, 'Peacekeeping'],
-  [/\bdiplomac(?:y|tic)\b/i, 'Diplomacy'],
-  [/\bceasefire\b/i, 'Ceasefire'],
-  [/\bsanctions?\b/i, 'Sanctions'],
-  [/\btariffs?\b/i, 'Tariffs'],
-  [/\binternational trade\b|\btrade\b/i, 'Trade'],
-  [/\bgovernance\b/i, 'Governance'],
-  [/\bpolic(?:y|ies)\b/i, 'Policy'],
-  [/\bgender equality\b|\bgender\b/i, 'Gender'],
-  [/\bvaccin(?:e|es|ation)\b/i, 'Vaccines'],
-  [/\bclinical trial(?:s)?\b/i, 'Clinical Trials'],
-  [/\bantibiotic(?:s)?\b/i, 'Antibiotics'],
-  [/\bcancer\b/i, 'Cancer'],
-  [/\bdiabetes\b/i, 'Diabetes'],
-  [/\bmortality\b/i, 'Mortality'],
-  [/\bmental health\b/i, 'Mental Health'],
-  [/\bpublic health\b/i, 'Public Health'],
-  [/\bsatellite(?:s)?\b/i, 'Satellites'],
-  [/\bmars\b/i, 'Mars'],
-  [/\blunar\b|\bmoon\b/i, 'Lunar'],
-  [/\basteroid(?:s)?\b/i, 'Asteroids'],
-  [/\btelescope(?:s)?\b/i, 'Telescope'],
-  [/\borbit(?:al|ing)?\b/i, 'Orbit'],
-  [/\bspacecraft\b/i, 'Spacecraft'],
-  [/\bsolar\b/i, 'Solar'],
-  [/\brobotic(?:s)?\b/i, 'Robotics'],
-  [/\breasoning\b/i, 'Reasoning'],
-  [/\btransformer(?:s)?\b/i, 'Transformers'],
-  [/\bneuroscience\b/i, 'Neuroscience'],
-  [/\binfrastructure\b/i, 'Infrastructure'],
-  [/\binflation\b/i, 'Inflation'],
-  [/\beconom(?:y|ic)\b/i, 'Economy'],
-  [/\bsecurity\b/i, 'Security'],
-  [/\bsupply chain\b/i, 'Supply Chain'],
-  [/\bindia\b/i, 'India'],
-  [/\bperu\b/i, 'Peru'],
-  [/\beurope(?:an)?\b/i, 'Europe'],
-  [/\bafrica(?:n)?\b/i, 'Africa'],
-  [/\basia(?:n)?\b/i, 'Asia'],
+const CURATED_ENTITY_ALIASES: EntityAlias[] = [
+  // Acronyms (case-sensitive in English so "who" != "WHO", "un" != "UN", "it" != "IT")
+  { label: 'AI', caseSensitiveEn: /\bAI\b/, hi: ['एआई', 'कृत्रिम बुद्धिमत्ता'], generic: true },
+  { label: 'ML', caseSensitiveEn: /\bML\b/, hi: ['मशीन लर्निंग'] },
+  { label: 'LLM', caseSensitiveEn: /\bLLMs?\b/ },
+  { label: 'NLP', caseSensitiveEn: /\bNLP\b/ },
+  { label: 'CISA', caseSensitiveEn: /\bCISA\b/ },
+  { label: 'NIST', caseSensitiveEn: /\bNIST\b/ },
+  { label: 'NCSC', caseSensitiveEn: /\bNCSC\b/ },
+  { label: 'KEV', caseSensitiveEn: /\bKEV\b/ },
+  { label: 'CVE', caseSensitiveEn: /\bCVE\b/ },
+  { label: 'ICS', caseSensitiveEn: /\bICS\b/ },
+  { label: 'NASA', caseSensitiveEn: /\bNASA\b/, hi: ['नासा'] },
+  { label: 'ESA', caseSensitiveEn: /\bESA\b/, hi: ['ईएसए'] },
+  { label: 'JPL', caseSensitiveEn: /\bJPL\b/ },
+  { label: 'ISRO', caseSensitiveEn: /\bISRO\b/, hi: ['इसरो'] },
+  { label: 'ISS', caseSensitiveEn: /\bISS\b/ },
+  { label: 'WHO', caseSensitiveEn: /\bWHO\b/, hi: ['डब्ल्यूएचओ', 'विश्व स्वास्थ्य संगठन'] },
+  { label: 'WTO', caseSensitiveEn: /\bWTO\b/, hi: ['डब्ल्यूटीओ', 'विश्व व्यापार संगठन'] },
+  { label: 'RBI', caseSensitiveEn: /\bRBI\b/, hi: ['आरबीआई', 'भारतीय रिज़र्व बैंक'] },
+  { label: 'IMF', caseSensitiveEn: /\bIMF\b/, hi: ['आईएमएफ'] },
+  { label: 'UN', caseSensitiveEn: /\bUN\b/, hi: ['संयुक्त राष्ट्र'], generic: true },
+  { label: 'OCHA', caseSensitiveEn: /\bOCHA\b/ },
+  { label: 'FDA', caseSensitiveEn: /\bFDA\b/ },
+  { label: 'CDC', caseSensitiveEn: /\bCDC\b/ },
+  { label: 'NIH', caseSensitiveEn: /\bNIH\b/ },
+  { label: 'PLOS', caseSensitiveEn: /\bPLOS\b/ },
+  { label: 'GDP', caseSensitiveEn: /\bGDP\b/, hi: ['जीडीपी'] },
+  { label: 'CPI', caseSensitiveEn: /\bCPI\b/ },
+  { label: 'G20', caseSensitiveEn: /\bG20\b/, hi: ['जी20'] },
+  { label: 'BRICS', caseSensitiveEn: /\bBRICS\b/, hi: ['ब्रिक्स'] },
+  { label: 'NATO', caseSensitiveEn: /\bNATO\b/, hi: ['नाटो'] },
+  { label: 'EU', caseSensitiveEn: /\bEU\b/, hi: ['यूरोपीय संघ'], generic: true },
+  { label: 'UK', caseSensitiveEn: /\bUK\b/, hi: ['ब्रिटेन', 'यूके'], generic: true },
+  { label: 'US', caseSensitiveEn: /\bU\.?S\.?A?\b/, hi: ['अमेरिका', 'संयुक्त राज्य अमेरिका'], generic: true },
+  { label: 'HIV', caseSensitiveEn: /\bHIV\b/, hi: ['एचआईवी'] },
+  { label: 'AMR', caseSensitiveEn: /\bAMR\b/ },
+  { label: 'GPU', caseSensitiveEn: /\bGPUs?\b/, hi: ['जीपीयू'] },
+  { label: 'RNA', caseSensitiveEn: /\bRNA\b/ },
+  { label: 'DNA', caseSensitiveEn: /\bDNA\b/ },
+
+  // Countries & Regions (EN + HI)
+  { label: 'India', en: /\bindia(?:n)?\b/i, hi: ['भारत', 'भारतीय'] },
+  { label: 'China', en: /\bchina|chinese\b/i, hi: ['चीन', 'चीनी'] },
+  { label: 'Russia', en: /\brussia(?:n)?\b/i, hi: ['रूस', 'रूसी'] },
+  { label: 'Ukraine', en: /\bukraine|ukrainian\b/i, hi: ['यूक्रेन'] },
+  { label: 'Japan', en: /\bjapan(?:ese)?\b/i, hi: ['जापान'] },
+  { label: 'Germany', en: /\bgermany|german\b/i, hi: ['जर्मनी'] },
+  { label: 'France', en: /\bfrance|french\b/i, hi: ['फ्रांस', 'फ़्रांस'] },
+  { label: 'Israel', en: /\bisrael(?:i)?\b/i, hi: ['इज़राइल', 'इजराइल'] },
+  { label: 'Iran', en: /\biran(?:ian)?\b/i, hi: ['ईरान'] },
+  { label: 'Gaza', en: /\bgaza\b/i, hi: ['गाज़ा', 'गाजा'] },
+  { label: 'Sudan', en: /\bsudan\b/i, hi: ['सूडान'] },
+  { label: 'Peru', en: /\bperu\b/i, hi: ['पेरू'] },
+  { label: 'Europe', en: /\beurope(?:an)?\b/i, hi: ['यूरोप', 'यूरोपीय'] },
+  { label: 'Africa', en: /\bafrica(?:n)?\b/i, hi: ['अफ्रीका', 'अफ़्रीका'] },
+  { label: 'Asia', en: /\basia(?:n)?\b/i, hi: ['एशिया'] },
+
+  // Domain policy / technical / health / space concepts (EN + HI)
+  { label: 'Zero-Day', en: /\bzero[- ]day\b/i, hi: ['ज़ीरो-डे', 'जीरो-डे'] },
+  { label: 'Ransomware', en: /\bransomware\b/i, hi: ['रैंसमवेयर'] },
+  { label: 'Cybersecurity', en: /\bcybersecurity\b/i, hi: ['साइबर सुरक्षा'] },
+  { label: 'Vulnerability', en: /\bvulnerabilit(?:y|ies)\b/i, hi: ['कमज़ोरी', 'सुरक्षा खामी', 'खामी'] },
+  { label: 'Exploitation', en: /\bexploit(?:ed|ation|ing)?\b/i, hi: ['शोषण'] },
+  { label: 'Encryption', en: /\bencryption\b/i, hi: ['एन्क्रिप्शन'] },
+  { label: 'Climate', en: /\bclimate\b/i, hi: ['जलवायु'] },
+  { label: 'Emissions', en: /\bemissions?\b/i, hi: ['उत्सर्जन'] },
+  { label: 'Renewable Energy', en: /\brenewable(?:s|\s+energy)?\b/i, hi: ['नवीकरणीय ऊर्जा'] },
+  { label: 'Humanitarian', en: /\bhumanitarian\b/i, hi: ['मानवीय सहायता', 'मानवीय'] },
+  { label: 'Peacekeeping', en: /\bpeacekeeping\b/i, hi: ['शांति स्थापना'] },
+  { label: 'Diplomacy', en: /\bdiplomac(?:y|tic)\b/i, hi: ['कूटनीति', 'राजनयिक'] },
+  { label: 'Ceasefire', en: /\bceasefire\b/i, hi: ['युद्धविराम'] },
+  { label: 'Sanctions', en: /\bsanctions?\b/i, hi: ['प्रतिबंध'] },
+  { label: 'Tariffs', en: /\btariffs?\b/i, hi: ['टैरिफ', 'शुल्क'] },
+  { label: 'Trade', en: /\binternational trade|\btrade\b/i, hi: ['व्यापार'], generic: true },
+  { label: 'Governance', en: /\bgovernance\b/i, hi: ['शासन'] },
+  { label: 'Policy', en: /\bpolic(?:y|ies)\b/i, hi: ['नीति'], generic: true },
+  { label: 'Gender', en: /\bgender equality|\bgender\b/i, hi: ['लैंगिक'] },
+  { label: 'Vaccines', en: /\bvaccin(?:e|es|ation)\b/i, hi: ['वैक्सीन', 'टीका', 'टीके'] },
+  { label: 'Clinical Trials', en: /\bclinical trials?\b/i, hi: ['क्लिनिकल परीक्षण'] },
+  { label: 'Antibiotics', en: /\bantibiotics?\b/i, hi: ['एंटीबायोटिक'] },
+  { label: 'Cancer', en: /\bcancer\b/i, hi: ['कैंसर'] },
+  { label: 'Diabetes', en: /\bdiabetes\b/i, hi: ['मधुमेह'] },
+  { label: 'Mortality', en: /\bmortality\b/i, hi: ['मृत्यु दर'] },
+  { label: 'Mental Health', en: /\bmental health\b/i, hi: ['मानसिक स्वास्थ्य'] },
+  { label: 'Public Health', en: /\bpublic health\b/i, hi: ['सार्वजनिक स्वास्थ्य'] },
+  { label: 'Satellites', en: /\bsatellites?\b/i, hi: ['उपग्रह'] },
+  { label: 'Mars', en: /\bmars\b/i, hi: ['मंगल'] },
+  { label: 'Lunar', en: /\blunar|\bmoon\b/i, hi: ['चंद्र', 'चंद्रमा'] },
+  { label: 'Asteroids', en: /\basteroids?\b/i, hi: ['क्षुद्रग्रह'] },
+  { label: 'Telescope', en: /\btelescopes?\b/i, hi: ['टेलीस्कोप', 'दूरबीन'] },
+  { label: 'Orbit', en: /\borbit(?:al|ing)?\b/i, hi: ['कक्षा', 'कक्षीय'] },
+  { label: 'Spacecraft', en: /\bspacecraft\b/i, hi: ['अंतरिक्ष यान'] },
+  { label: 'Solar', en: /\bsolar\b/i, hi: ['सौर'] },
+  { label: 'Robotics', en: /\brobotics?\b/i, hi: ['रोबोटिक्स'] },
+  { label: 'Transformers', en: /\btransformers?\b/i, hi: ['ट्रांसफॉर्मर'] },
+  { label: 'Neuroscience', en: /\bneuroscience\b/i, hi: ['तंत्रिका विज्ञान'] },
+  { label: 'Infrastructure', en: /\binfrastructure\b/i, hi: ['बुनियादी ढांचा'] },
+  { label: 'Inflation', en: /\binflation\b/i, hi: ['मुद्रास्फीति', 'महंगाई'] },
+  { label: 'Economy', en: /\beconom(?:y|ic)\b/i, hi: ['अर्थव्यवस्था', 'आर्थिक'] },
+  { label: 'Supply Chain', en: /\bsupply chain\b/i, hi: ['आपूर्ति श्रृंखला'] },
 ];
 
-const PROPER_NOUN_SKIP = new Set([
-  'The', 'This', 'That', 'These', 'Those', 'Read Original', 'Original Article',
-  'Open', 'Latest Report', 'Key Takeaways', 'Prime Minister', 'New Delhi',
-  'United States', 'United Kingdom', 'Global Voices', 'India News',
-  'Reserve Bank', 'Weekly Statistical', 'World Health',
-]);
-
-const LEADING_STOP_WORDS = new Set([
-  'The', 'In', 'On', 'At', 'For', 'With', 'From', 'As', 'By', 'To', 'An', 'A',
-  'And', 'But', 'Or', 'If', 'It', 'This', 'That', 'These', 'Those', 'How',
-  'Why', 'When', 'Where', 'What', 'Who', 'After', 'Before', 'During', 'Over',
-  'Under', 'Into', 'About', 'New', 'More', 'Most', 'First', 'Last', 'Next',
-]);
+export const GENERIC_ENTITY_KEYS = new Set(
+  CURATED_ENTITY_ALIASES.filter((e) => e.generic).map((e) => e.label.toLowerCase()),
+);
 
 const ABBREV_DOT_RE =
   /\b(U\.S|U\.K|E\.U|Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|Jan|Feb|Mar|Apr|Aug|Sept|Oct|Nov|Dec)\./g;
@@ -110,22 +174,53 @@ export function getStoryText(item: NewsItem): string {
     item.summary,
     ...(item.keyTakeaways ?? []),
     ...(item.fullContent ?? []),
+    item.hi?.title,
+    item.hi?.summary,
+    ...(item.hi?.keyTakeaways ?? []),
+    ...(item.hi?.fullContent ?? []),
   ];
   return parts.filter(Boolean).join(' ');
 }
 
 export function tokenize(text: string): string[] {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9-]+/g, ' ')
-    .split(/\s+/)
+  const matches = text.normalize('NFC').toLowerCase().match(/[\p{L}\p{M}\p{N}-]+/gu);
+  if (!matches) return [];
+  return matches
     .map((tok) => tok.replace(/^-+|-+$/g, ''))
     .filter((tok) => tok.length >= 2 && !STOPWORDS.has(tok) && !/^\d+$/.test(tok));
 }
 
+function matchesAlias(alias: EntityAlias, enText: string, hiText: string): boolean {
+  if (alias.caseSensitiveEn && alias.caseSensitiveEn.test(enText)) return true;
+  if (alias.en && alias.en.test(enText)) return true;
+  if (alias.hi && hiText) {
+    for (const term of alias.hi) {
+      if (hiText.includes(term)) return true;
+    }
+  }
+  return false;
+}
+
 export function extractEntities(item: NewsItem, maxEntities = 10): string[] {
-  const headlineAndSummary = `${item.title}. ${item.summary}`;
-  const fullText = getStoryText(item);
+  const enHeadlineAndSummary = `${item.title}. ${item.summary}`;
+  const enFullText = [
+    item.title,
+    item.summary,
+    ...(item.keyTakeaways ?? []),
+    ...(item.fullContent ?? []),
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const hiHeadlineAndSummary = `${item.hi?.title ?? ''}. ${item.hi?.summary ?? ''}`;
+  const hiFullText = [
+    item.hi?.title,
+    item.hi?.summary,
+    ...(item.hi?.keyTakeaways ?? []),
+    ...(item.hi?.fullContent ?? []),
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   const scored = new Map<string, { label: string; weight: number }>();
 
   const bump = (label: string, weight: number) => {
@@ -141,43 +236,20 @@ export function extractEntities(item: NewsItem, maxEntities = 10): string[] {
   };
 
   // 1. Explicit CVEs
-  const cveMatches = fullText.match(/\bCVE-\d{4}-\d{4,}\b/gi) ?? [];
+  const cveMatches = enFullText.match(/\bCVE-\d{4}-\d{4,}\b/gi) ?? [];
   for (const cve of cveMatches) {
     bump(cve.toUpperCase(), 8);
   }
 
-  // 2. Recognized acronyms
-  const acronymMatches = fullText.match(/\b[A-Z][A-Z0-9]{1,5}\b/g) ?? [];
-  for (const acr of acronymMatches) {
-    if (KNOWN_ACRONYMS.has(acr)) {
-      const inTitle = item.title.includes(acr);
-      bump(acr, inTitle ? 5 : 2);
+  // 2. Curated EN-HI entity & alias list (no capitalized-phrase guessing)
+  for (const alias of CURATED_ENTITY_ALIASES) {
+    if (matchesAlias(alias, item.title, item.hi?.title ?? '')) {
+      bump(alias.label, 5);
+    } else if (matchesAlias(alias, enHeadlineAndSummary, hiHeadlineAndSummary)) {
+      bump(alias.label, 3.2);
+    } else if (matchesAlias(alias, enFullText, hiFullText)) {
+      bump(alias.label, 1.4);
     }
-  }
-
-  // 3. Domain policy / technical key terms
-  for (const [pattern, label] of DOMAIN_KEY_TERMS) {
-    if (pattern.test(headlineAndSummary)) {
-      const inTitle = pattern.test(item.title);
-      bump(label, inTitle ? 4.5 : 2.5);
-    } else if (pattern.test(fullText)) {
-      bump(label, 1.2);
-    }
-  }
-
-  // 4. Capitalized multi-word proper nouns in title/summary
-  const propMatches =
-    headlineAndSummary.match(/\b[A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,}){1,2}\b/g) ?? [];
-  for (const rawPhrase of propMatches) {
-    const words = rawPhrase.split(/\s+/);
-    while (words.length > 1 && LEADING_STOP_WORDS.has(words[0])) {
-      words.shift();
-    }
-    if (words.length < 2) continue;
-    const phrase = words.join(' ');
-    if (PROPER_NOUN_SKIP.has(phrase)) continue;
-    if (phrase.toLowerCase() === item.sourceName.toLowerCase()) continue;
-    bump(phrase, item.title.includes(phrase) ? 4 : 2);
   }
 
   return [...scored.values()]
@@ -204,6 +276,8 @@ export function buildTfIdfVectors(items: NewsItem[]): TfIdfModel {
       ...tokenize(item.summary),
       ...tokenize((item.keyTakeaways ?? []).join(' ')),
       ...tokenize((item.fullContent ?? []).slice(0, 4).join(' ')),
+      ...tokenize(item.hi?.title ?? ''),
+      ...tokenize(item.hi?.summary ?? ''),
     ];
     const tf = new Map<string, number>();
     for (const tok of tokens) {
@@ -256,16 +330,28 @@ export function cosineSimilarity(
   return dot;
 }
 
-export function bm25Score(queryTokens: string[], docs: NewsItem[]): Map<string, number> {
-  const scores = new Map<string, number>();
-  if (queryTokens.length === 0 || docs.length === 0) return scores;
+export interface Bm25Result {
+  score: number;
+  matchedTerms: number;
+  matchShare: number;
+}
+
+export function bm25ScoreDetailed(
+  queryTokens: string[],
+  docs: NewsItem[],
+): Map<string, Bm25Result> {
+  const results = new Map<string, Bm25Result>();
+  if (queryTokens.length === 0 || docs.length === 0) return results;
 
   const k1 = 1.5;
   const b = 0.75;
   const uniqueQuery = [...new Set(queryTokens)];
 
   const docTokenLists = docs.map((item) => {
-    const titleToks = tokenize(item.title);
+    const titleToks = [
+      ...tokenize(item.title),
+      ...tokenize(item.hi?.title ?? ''),
+    ];
     const bodyToks = tokenize(getStoryText(item));
     const combined = [...titleToks, ...titleToks, ...bodyToks];
     const tf = new Map<string, number>();
@@ -290,17 +376,32 @@ export function bm25Score(queryTokens: string[], docs: NewsItem[]): Map<string, 
   const N = docTokenLists.length;
   for (const doc of docTokenLists) {
     let score = 0;
+    let matchedTerms = 0;
     for (const term of uniqueQuery) {
       const freq = doc.tf.get(term) ?? 0;
       if (freq === 0) continue;
+      matchedTerms += 1;
       const docFreq = df.get(term) ?? 0;
       const idf = Math.log(1 + (N - docFreq + 0.5) / (docFreq + 0.5));
       const denom = freq + k1 * (1 - b + b * (doc.length / avgLen));
       score += idf * ((freq * (k1 + 1)) / denom);
     }
-    scores.set(doc.item.id, score);
+    results.set(doc.item.id, {
+      score,
+      matchedTerms,
+      matchShare: uniqueQuery.length > 0 ? matchedTerms / uniqueQuery.length : 0,
+    });
   }
 
+  return results;
+}
+
+export function bm25Score(queryTokens: string[], docs: NewsItem[]): Map<string, number> {
+  const detailed = bm25ScoreDetailed(queryTokens, docs);
+  const scores = new Map<string, number>();
+  for (const [id, entry] of detailed.entries()) {
+    scores.set(id, entry.score);
+  }
   return scores;
 }
 
@@ -309,19 +410,27 @@ export function splitSentences(text: string): string[] {
   if (!cleaned) return [];
   const masked = cleaned.replace(ABBREV_DOT_RE, (m) => m.replace(/\./g, '<DOT>'));
   return masked
-    .split(/(?<=[.!?])\s+/)
+    .split(/(?<=[।॥])\s*|(?<=[.!?])\s+/)
     .map((s) => s.replace(/<DOT>/g, '.').trim())
     .filter((s) => s.length >= 24);
 }
 
-export function extractBestSentence(item: NewsItem, queryTokens: string[]): string {
-  const sourcePool =
-    item.fullContent && item.fullContent.length > 0
+export function extractBestSentence(
+  item: NewsItem,
+  queryTokens: string[],
+  lang: Language = 'en',
+): string {
+  const useHi = lang === 'hi' && Boolean(item.hi);
+  const sourcePool = useHi
+    ? item.hi?.fullContent && item.hi.fullContent.length > 0
+      ? item.hi.fullContent.join(' ')
+      : item.hi?.summary ?? item.summary
+    : item.fullContent && item.fullContent.length > 0
       ? item.fullContent.join(' ')
       : item.summary;
   const sentences = splitSentences(sourcePool);
   if (sentences.length === 0) {
-    return item.summary.slice(0, 220).trim();
+    return sourcePool.slice(0, 220).trim();
   }
 
   if (queryTokens.length === 0) {

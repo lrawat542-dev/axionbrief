@@ -1,14 +1,11 @@
 import type { CategoryId, NewsItem } from '@/data/dailyBriefing';
 import {
+  GENERIC_ENTITY_KEYS,
   buildTfIdfVectors,
   cosineSimilarity,
   extractEntities,
 } from './textAnalysis';
 import type { CrossDomainConnection } from './types';
-
-const GENERIC_SHARED_ENTITIES = new Set([
-  'ai', 'un', 'us', 'uk', 'eu', 'security', 'policy', 'trade', 'data',
-]);
 
 const BEAT_SHORT_LABEL: Record<CategoryId, string> = {
   ai: 'AI',
@@ -20,9 +17,9 @@ const BEAT_SHORT_LABEL: Record<CategoryId, string> = {
 };
 
 /**
- * Detects genuine cross-beat relationships using shared extracted entities and
- * TF-IDF cosine similarity above strict minimum thresholds. Returns an empty
- * or short list honestly when few real overlaps exist in an edition.
+ * Detects genuine cross-beat relationships using shared curated EN-HI entities
+ * and TF-IDF cosine similarity. Returns an empty list honestly when no real
+ * specific overlaps exist in an edition.
  */
 export function analyzeCrossDomainLinks(
   items: NewsItem[],
@@ -55,32 +52,29 @@ export function analyzeCrossDomainLinks(
 
       const entsB = entitySets.get(b.id);
       const vecB = vectors.get(b.id);
-      const sharedEntities: string[] = [];
+      const specificShared: string[] = [];
 
       if (entsA && entsB) {
         for (const [key, label] of entsA.entries()) {
-          if (entsB.has(key)) {
-            sharedEntities.push(label);
+          if (entsB.has(key) && !GENERIC_ENTITY_KEYS.has(key)) {
+            specificShared.push(label);
           }
         }
       }
 
-      const specificShared = sharedEntities.filter(
-        (label) => !GENERIC_SHARED_ENTITIES.has(label.toLowerCase()),
-      );
+      // Require at least one specific curated EN-HI alias/entity overlap.
+      if (specificShared.length === 0) continue;
+
       const similarity = cosineSimilarity(vecA, vecB);
-
-      const meetsStrictThreshold =
+      const meetsThreshold =
         specificShared.length >= 2 ||
-        (specificShared.length >= 1 && similarity >= 0.08) ||
-        (sharedEntities.length >= 1 && similarity >= 0.14);
+        (specificShared.length >= 1 && similarity >= 0.05);
 
-      if (!meetsStrictThreshold) continue;
+      if (!meetsThreshold) continue;
 
       const isStrong =
-        (specificShared.length >= 2 && similarity >= 0.1) || similarity >= 0.18;
-      const displayedEntities = (specificShared.length > 0 ? specificShared : sharedEntities)
-        .slice(0, 4);
+        (specificShared.length >= 2 && similarity >= 0.08) || similarity >= 0.16;
+      const displayedEntities = specificShared.slice(0, 4);
       const joinedEntities = displayedEntities.join(', ');
 
       connections.push({
@@ -90,7 +84,7 @@ export function analyzeCrossDomainLinks(
         sharedEntities: displayedEntities,
         similarity: Number(similarity.toFixed(3)),
         strength: isStrong ? 'Strong' : 'Moderate',
-        explanation: `Both ${BEAT_SHORT_LABEL[a.category]} and ${BEAT_SHORT_LABEL[b.category]} briefs reference ${joinedEntities} (${Math.round(similarity * 100)}% lexical overlap).`,
+        explanation: `Matched terms between ${BEAT_SHORT_LABEL[a.category]} and ${BEAT_SHORT_LABEL[b.category]}: ${joinedEntities} (${Math.round(similarity * 100)}% lexical overlap).`,
       });
     }
   }

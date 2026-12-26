@@ -17,6 +17,10 @@ import { decode as decodeEntities } from 'he';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUTPUT_FILE = path.resolve(__dirname, '../src/data/dailyBriefing.ts');
+const DATA_DIR = path.resolve(__dirname, '../public/data');
+const SLIM_EDITION_FILE = path.join(DATA_DIR, 'edition-slim.json');
+const FULL_EDITION_FILE = path.join(DATA_DIR, 'edition-full.json');
+const HI_EDITION_FILE = path.join(DATA_DIR, 'edition-hi.json');
 const BLOCKLIST_FILE = path.resolve(__dirname, './blocklist.json');
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -52,14 +56,23 @@ export const FEEDS = [
       {
         sourceName: 'arXiv AI',
         url: 'https://rss.arxiv.org/rss/cs.AI',
+        licenseName: '',
+        licenseUrl: '',
+        allowPageScrape: false,
       },
       {
         sourceName: 'arXiv Machine Learning',
         url: 'https://rss.arxiv.org/rss/cs.LG',
+        licenseName: '',
+        licenseUrl: '',
+        allowPageScrape: false,
       },
       {
         sourceName: 'arXiv Language & AI',
         url: 'https://rss.arxiv.org/rss/cs.CL',
+        licenseName: '',
+        licenseUrl: '',
+        allowPageScrape: false,
       },
     ],
   },
@@ -71,19 +84,31 @@ export const FEEDS = [
       {
         sourceName: 'CISA Advisories',
         url: 'https://www.cisa.gov/cybersecurity-advisories/all.xml',
+        licenseName: 'US Public Domain',
+        licenseUrl: '',
+        allowPageScrape: false,
       },
       {
         sourceName: 'UK NCSC',
         url: 'https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml',
+        licenseName: 'Open Government Licence v3.0',
+        licenseUrl: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
+        allowPageScrape: true,
       },
       {
         sourceName: 'NIST Cybersecurity',
         url: 'https://www.nist.gov/blogs/cybersecurity-insights/rss.xml',
+        licenseName: 'US Public Domain',
+        licenseUrl: '',
+        allowPageScrape: false,
       },
     ],
     fallbackSource: {
       sourceName: 'CISA ICS Advisories',
       url: 'https://www.cisa.gov/cybersecurity-advisories/ics-advisories.xml',
+      licenseName: 'US Public Domain',
+      licenseUrl: '',
+      allowPageScrape: false,
     },
   },
   {
@@ -94,19 +119,31 @@ export const FEEDS = [
       {
         sourceName: 'WHO News',
         url: 'https://www.who.int/rss-feeds/news-english.xml',
+        licenseName: '',
+        licenseUrl: '',
+        allowPageScrape: false,
       },
       {
         sourceName: 'PLOS Medicine',
         url: 'https://journals.plos.org/plosmedicine/feed/atom',
+        licenseName: 'CC BY 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+        allowPageScrape: false,
       },
       {
         sourceName: 'PLOS Global Public Health',
         url: 'https://journals.plos.org/globalpublichealth/feed/atom',
+        licenseName: 'CC BY 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+        allowPageScrape: true,
       },
     ],
     fallbackSource: {
       sourceName: 'PLOS ONE',
       url: 'https://journals.plos.org/plosone/feed/atom',
+      licenseName: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      allowPageScrape: true,
     },
   },
   {
@@ -117,19 +154,31 @@ export const FEEDS = [
       {
         sourceName: 'NASA',
         url: 'https://www.nasa.gov/rss/dyn/breaking_news.rss',
+        licenseName: 'US Public Domain',
+        licenseUrl: '',
+        allowPageScrape: false,
       },
       {
         sourceName: 'NASA JPL',
         url: 'https://www.nasa.gov/centers-and-facilities/jpl/feed/',
+        licenseName: 'US Public Domain',
+        licenseUrl: '',
+        allowPageScrape: false,
       },
       {
         sourceName: 'ESA',
         url: 'https://www.esa.int/rssfeed/TopNews',
+        licenseName: '',
+        licenseUrl: '',
+        allowPageScrape: false,
       },
     ],
     fallbackSource: {
       sourceName: 'NASA Science',
       url: 'https://science.nasa.gov/feed/',
+      licenseName: 'US Public Domain',
+      licenseUrl: '',
+      allowPageScrape: false,
     },
   },
   {
@@ -140,19 +189,31 @@ export const FEEDS = [
       {
         sourceName: 'UN News',
         url: 'https://news.un.org/feed/subscribe/en/news/all/rss.xml',
+        licenseName: '',
+        licenseUrl: '',
+        allowPageScrape: false,
       },
       {
         sourceName: 'Global Voices',
         url: 'https://globalvoices.org/feed/',
+        licenseName: 'CC BY 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+        allowPageScrape: false,
       },
       {
         sourceName: 'UN Peace & Security',
         url: 'https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml',
+        licenseName: '',
+        licenseUrl: '',
+        allowPageScrape: false,
       },
     ],
     fallbackSource: {
       sourceName: 'UN Climate',
       url: 'https://news.un.org/feed/subscribe/en/news/topic/climate-change/feed/rss.xml',
+      licenseName: '',
+      licenseUrl: '',
+      allowPageScrape: false,
     },
   },
   {
@@ -163,19 +224,31 @@ export const FEEDS = [
       {
         sourceName: 'DD News',
         url: 'https://ddnews.gov.in/en/category/national/feed/',
+        licenseName: '',
+        licenseUrl: '',
+        allowPageScrape: false,
       },
       {
         sourceName: 'Global Voices India',
         url: 'https://globalvoices.org/-/world/south-asia/india/feed/',
+        licenseName: 'CC BY 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+        allowPageScrape: false,
       },
       {
         sourceName: 'DD News Business',
         url: 'https://ddnews.gov.in/en/category/business/feed/',
+        licenseName: '',
+        licenseUrl: '',
+        allowPageScrape: false,
       },
     ],
     fallbackSource: {
       sourceName: 'RBI Press Releases',
       url: 'https://www.rbi.org.in/pressreleases_rss.xml',
+      licenseName: '',
+      licenseUrl: '',
+      allowPageScrape: false,
     },
   },
 ];
@@ -292,6 +365,9 @@ export function isBlocked(rawUrl, blocklist = { urls: [], domains: [] }) {
   );
 }
 
+// Strip only real HTML comments and tags (never math comparisons like "< 0.05 and x > 1").
+const REAL_HTML_TAG_RE = /<!--[\s\S]*?-->|<\/?[a-zA-Z][a-zA-Z0-9:-]*(?:\s+[^<>]*)?\/?>/g;
+
 export function decodeHtml(str = '') {
   if (typeof str !== 'string') return '';
   let decoded = str.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
@@ -302,7 +378,7 @@ export function decodeHtml(str = '') {
   }
   decoded = decoded
     .replace(/^\s*<p[^>]*>\s*by\b[\s\S]*?<\/p>\s*/i, '')
-    .replace(/<[^>]+>/g, ' ');
+    .replace(REAL_HTML_TAG_RE, ' ');
   // Second pass handles double-encoded entities (e.g., &amp;rsquo; or &lt;p&gt;).
   try {
     decoded = decodeEntities(decoded);
@@ -311,7 +387,7 @@ export function decodeHtml(str = '') {
   }
   return decoded
     .replace(/^\s*<p[^>]*>\s*by\b[\s\S]*?<\/p>\s*/i, '')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(REAL_HTML_TAG_RE, ' ')
     .replace(/\u00a0/g, ' ')
     .replace(/\s+([,.;:!?])/g, '$1')
     .replace(/\s+/g, ' ')
@@ -371,7 +447,7 @@ export function extractParagraphs(rawHtml = '', { maxParagraphs = MAX_FULL_CONTE
     .replace(/^\s*<p[^>]*>\s*by\b[\s\S]*?<\/p>\s*/i, '')
     .replace(/<\/?(?:p|div|li|h[1-6]|blockquote|section|article|tr)\b[^>]*>/gi, '\n\n')
     .replace(/<br\s*\/?>/gi, '\n\n')
-    .replace(/<[^>]+>/g, ' ');
+    .replace(REAL_HTML_TAG_RE, ' ');
 
   // Second pass handles double-encoded HTML fragments.
   try {
@@ -381,7 +457,7 @@ export function extractParagraphs(rawHtml = '', { maxParagraphs = MAX_FULL_CONTE
   }
   work = work
     .replace(/<(script|style|noscript|svg|nav|header|footer|aside|form|button)\b[\s\S]*?<\/\1>/gi, '\n\n')
-    .replace(/<[^>]+>/g, ' ');
+    .replace(REAL_HTML_TAG_RE, ' ');
 
   const rawChunks = work
     .split(/\n{2,}|\r\n\r\n/)
@@ -512,7 +588,11 @@ export function extractArticlePageParagraphs(html = '') {
   return bestParagraphs;
 }
 
-async function enrichItemFullContent(item, blocklist) {
+export async function enrichItemFullContent(
+  item,
+  blocklist,
+  { allowPageScrape = false, fetchFn = fetch } = {},
+) {
   const currentParas = splitLongParagraphs(item.fullContent ?? []);
   const currentLen = currentParas.join(' ').length;
   if (currentLen >= ENRICH_MIN_CHARS) {
@@ -521,13 +601,18 @@ async function enrichItemFullContent(item, blocklist) {
       : item;
   }
 
+  // Page extraction is strictly opt-in per source.
+  if (allowPageScrape !== true) {
+    return currentParas.length > 0 ? { ...item, fullContent: currentParas } : item;
+  }
+
   const safeUrl = normalizeUrl(item.sourceUrl);
   if (!safeUrl || isBlocked(safeUrl, blocklist)) {
     return currentParas.length > 0 ? { ...item, fullContent: currentParas } : item;
   }
 
   try {
-    const res = await fetch(safeUrl, {
+    const res = await fetchFn(safeUrl, {
       headers: {
         'User-Agent': 'AxionBriefBot/1.0',
         Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8',
@@ -605,7 +690,6 @@ export function cleanDescription(text) {
     .replace(/^arXiv:\S+\s+Announce Type:\s*\S+\s+Abstract:\s*/i, '')
     .replace(/^(?:Background|Abstract|Introduction|Summary|Author summary)\s+/i, '')
     .replace(/\s*The post [\s\S]*? appeared first on [^\n.]*\.?\s*$/i, '')
-    .replace(/\s*The post [\s\S]*$/i, '')
     .replace(/\s*(?:The\s+)?\[(?:\.{2,3}|…)\]\s*$/i, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -708,6 +792,35 @@ export function computePinnedUntil(publishedAtIso) {
   return new Date(pubMs + PIN_DURATION_MS).toISOString();
 }
 
+function extractAuthor(entry) {
+  const rawNodes = [
+    ...asArray(entry?.['dc:creator']),
+    ...asArray(entry?.author),
+  ];
+  const names = [];
+  const seen = new Set();
+
+  for (const node of rawNodes) {
+    const candidate =
+      node && typeof node === 'object' && 'name' in node
+        ? getNodeText(node.name)
+        : getNodeText(node);
+    const cleaned = candidate.replace(/^by\s+/i, '').trim();
+    if (!cleaned) continue;
+    // Skip bare email-only author fields.
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)) continue;
+    const key = cleaned.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      names.push(cleaned);
+    }
+  }
+
+  if (names.length === 0) return '';
+  const joined = names.join(', ');
+  return joined.length > 120 ? truncateAtWord(joined, 120) : joined;
+}
+
 function asArray(val) {
   if (!val) return [];
   return Array.isArray(val) ? val : [val];
@@ -775,11 +888,24 @@ export function parseFeedItems(
           ? []
           : [cleanDescription(rawDesc)];
 
+    const author = extractAuthor(entry);
+    const licenseName =
+      typeof sourceConfig.licenseName === 'string' && sourceConfig.licenseName.trim()
+        ? sourceConfig.licenseName.trim()
+        : '';
+    const licenseUrl =
+      typeof sourceConfig.licenseUrl === 'string'
+        ? normalizeUrl(sourceConfig.licenseUrl)
+        : null;
+
     const item = {
       id: hashStoryId(sourceConfig.category, canonicalUrl),
       category: sourceConfig.category,
       title,
       summary,
+      ...(author ? { author } : {}),
+      ...(licenseName ? { licenseName } : {}),
+      ...(licenseUrl ? { licenseUrl } : {}),
       ...(fullContent.length > 0 ? { fullContent } : {}),
       keyTakeaways: buildTakeaways(),
       sourceName: sourceConfig.sourceName,
@@ -998,7 +1124,31 @@ export function mergeEdition({
   return { items: mergedItems, totalFreshCount, leadItem };
 }
 
-function readExistingEditionItems(existingFile, marker) {
+function readExistingEditionItems() {
+  // Prefer split JSON files under public/data/.
+  if (fs.existsSync(SLIM_EDITION_FILE)) {
+    try {
+      const slim = JSON.parse(fs.readFileSync(SLIM_EDITION_FILE, 'utf8'));
+      const fullMap = fs.existsSync(FULL_EDITION_FILE)
+        ? JSON.parse(fs.readFileSync(FULL_EDITION_FILE, 'utf8'))?.fullContents ?? {}
+        : {};
+      const hiMap = fs.existsSync(HI_EDITION_FILE)
+        ? JSON.parse(fs.readFileSync(HI_EDITION_FILE, 'utf8'))?.translations ?? {}
+        : {};
+      const items = Array.isArray(slim?.items) ? slim.items : [];
+      return items.map((item) => ({
+        ...item,
+        ...(Array.isArray(fullMap[item.id]) ? { fullContent: fullMap[item.id] } : {}),
+        ...(hiMap[item.id] ? { hi: hiMap[item.id] } : {}),
+      }));
+    } catch {
+      // Fall back to legacy inline DAILY_EDITION marker if JSON files are incomplete.
+    }
+  }
+
+  if (!fs.existsSync(OUTPUT_FILE)) return [];
+  const existingFile = fs.readFileSync(OUTPUT_FILE, 'utf8');
+  const marker = 'export const DAILY_EDITION: DailyEdition =';
   const markerIndex = existingFile.indexOf(marker);
   if (markerIndex === -1) return [];
   const rawObject = existingFile
@@ -1011,6 +1161,62 @@ function readExistingEditionItems(existingFile, marker) {
   } catch {
     return [];
   }
+}
+
+export function computeEditionId(items) {
+  const payload = (Array.isArray(items) ? items : []).map((it) => ({
+    id: it.id,
+    title: it.title,
+    summary: it.summary,
+    sourceUrl: it.sourceUrl,
+    author: it.author ?? '',
+    licenseName: it.licenseName ?? '',
+    licenseUrl: it.licenseUrl ?? '',
+    fullContent: Array.isArray(it.fullContent) ? it.fullContent : [],
+    hi: it.hi ?? null,
+  }));
+  return crypto.createHash('sha256').update(JSON.stringify(payload)).digest('hex').slice(0, 12);
+}
+
+export function escapeJsonForHtmlScript(jsonText) {
+  return String(jsonText)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
+export function buildSplitEditionFiles({ dateLabel, editionNumber, updatedAt, items }) {
+  const editionId = computeEditionId(items);
+  const slimItems = items.map((item) => {
+    const copy = { ...item };
+    delete copy.fullContent;
+    delete copy.hi;
+    return copy;
+  });
+
+  const fullContents = {};
+  const translations = {};
+  for (const item of items) {
+    if (Array.isArray(item.fullContent) && item.fullContent.length > 0) {
+      fullContents[item.id] = item.fullContent;
+    }
+    if (item.hi && item.hi.title) {
+      translations[item.id] = item.hi;
+    }
+  }
+
+  return {
+    editionId,
+    slim: {
+      editionId,
+      dateLabel,
+      editionNumber,
+      updatedAt,
+      items: slimItems,
+    },
+    full: { editionId, fullContents },
+    hi: { editionId, translations },
+  };
 }
 
 async function fetchSingleSource(sourceConfig, limit, options) {
@@ -1053,6 +1259,9 @@ async function fetchFeed(feedConfig, options) {
             impactLabel: feedConfig.impactLabel,
             sourceName: src.sourceName,
             url: src.url,
+            licenseName: src.licenseName ?? '',
+            licenseUrl: src.licenseUrl ?? '',
+            allowPageScrape: src.allowPageScrape === true,
           },
           5,
           feedOpts,
@@ -1096,6 +1305,9 @@ async function fetchFeed(feedConfig, options) {
           impactLabel: feedConfig.impactLabel,
           sourceName: feedConfig.fallbackSource.sourceName,
           url: feedConfig.fallbackSource.url,
+          licenseName: feedConfig.fallbackSource.licenseName ?? '',
+          licenseUrl: feedConfig.fallbackSource.licenseUrl ?? '',
+          allowPageScrape: feedConfig.fallbackSource.allowPageScrape === true,
         },
         5,
         feedOpts,
@@ -1125,18 +1337,275 @@ function getDayOfYear(date) {
   return Math.floor(diff / (1000 * 60 * 60 * 24));
 }
 
-async function main() {
-  const existingFile = fs.readFileSync(OUTPUT_FILE, 'utf8');
-  const marker = 'export const DAILY_EDITION: DailyEdition =';
-  const markerIndex = existingFile.indexOf(marker);
+const IMPACT_LABEL_HI = {
+  'Lead Story': 'मुख्य समाचार',
+  'AI Research': 'एआई शोध',
+  'Gov Advisory': 'सरकारी अलर्ट',
+  'Public Health': 'जन स्वास्थ्य',
+  'Space Ops': 'अंतरिक्ष अभियान',
+  Global: 'वैश्विक',
+  'India Dispatch': 'भारत समाचार',
+};
 
-  if (markerIndex === -1) {
-    throw new Error('Could not find DAILY_EDITION marker in src/data/dailyBriefing.ts');
+const DEVANAGARI_RE = /[\u0900-\u097F]/;
+const LATIN_ALPHA_RE = /[A-Za-z]/;
+
+export function computeSourceHash(item) {
+  const payload = JSON.stringify({
+    title: item?.title ?? '',
+    summary: item?.summary ?? '',
+    keyTakeaways: Array.isArray(item?.keyTakeaways) ? item.keyTakeaways : [],
+    fullContent: Array.isArray(item?.fullContent) ? item.fullContent : [],
+  });
+  return crypto.createHash('sha256').update(payload).digest('hex').slice(0, 12);
+}
+
+function isTranslatedSegmentValid(sourceText, translatedText) {
+  if (typeof translatedText !== 'string' || !translatedText.trim()) return false;
+  if (LATIN_ALPHA_RE.test(sourceText ?? '') && !DEVANAGARI_RE.test(translatedText)) {
+    return false;
+  }
+  return true;
+}
+
+export function hasValidHindiCache(item, cachedHi) {
+  if (!cachedHi || typeof cachedHi !== 'object') return false;
+  if (!cachedHi.sourceHash || cachedHi.sourceHash !== computeSourceHash(item)) {
+    return false;
+  }
+  if (!isTranslatedSegmentValid(item.title, cachedHi.title)) {
+    return false;
+  }
+  if (!isTranslatedSegmentValid(item.summary, cachedHi.summary)) {
+    return false;
   }
 
+  const srcTakeaways = Array.isArray(item.keyTakeaways) ? item.keyTakeaways : [];
+  const hiTakeaways = Array.isArray(cachedHi.keyTakeaways) ? cachedHi.keyTakeaways : [];
+  if (srcTakeaways.length > 0) {
+    if (hiTakeaways.length !== srcTakeaways.length) return false;
+    for (let i = 0; i < srcTakeaways.length; i++) {
+      if (!isTranslatedSegmentValid(srcTakeaways[i], hiTakeaways[i])) return false;
+    }
+  }
+
+  const srcParas = Array.isArray(item.fullContent) ? item.fullContent : [];
+  const hiParas = Array.isArray(cachedHi.fullContent) ? cachedHi.fullContent : [];
+  if (srcParas.length > 0) {
+    if (hiParas.length !== srcParas.length) return false;
+    for (let i = 0; i < srcParas.length; i++) {
+      if (!isTranslatedSegmentValid(srcParas[i], hiParas[i])) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Splits arbitrarily long text into bounded chunks <= maxLen without recursion.
+ * Prefers sentence boundaries, then word boundaries, then exact character slices.
+ */
+export function splitTextHard(text, maxLen = 1200) {
+  const clean = typeof text === 'string' ? text.trim() : '';
+  if (!clean) return [];
+  if (clean.length <= maxLen) return [clean];
+
+  const chunks = [];
+  let remaining = clean;
+
+  while (remaining.length > maxLen) {
+    const windowSlice = remaining.slice(0, maxLen);
+    const sentenceBreak = Math.max(
+      windowSlice.lastIndexOf('. '),
+      windowSlice.lastIndexOf('! '),
+      windowSlice.lastIndexOf('? '),
+    );
+    let cut = -1;
+    if (sentenceBreak >= Math.floor(maxLen * 0.45)) {
+      cut = sentenceBreak + 1;
+    } else {
+      const spaceBreak = windowSlice.lastIndexOf(' ');
+      if (spaceBreak > 0) {
+        cut = spaceBreak;
+      } else {
+        // Single token longer than maxLen: hard-slice at character boundary.
+        cut = maxLen;
+      }
+    }
+
+    const chunk = remaining.slice(0, cut).trim();
+    if (chunk) chunks.push(chunk);
+    remaining = remaining.slice(cut).trimStart();
+  }
+
+  if (remaining) chunks.push(remaining);
+  return chunks;
+}
+
+async function translateChunkWithGoogle(text) {
+  const url =
+    'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q=' +
+    encodeURIComponent(text);
+  const res = await fetch(url, {
+    headers: { 'User-Agent': 'AxionBrief-RSS-Bot/1.0' },
+    signal: AbortSignal.timeout(9000),
+  });
+  if (!res.ok) throw new Error(`Google translate HTTP ${res.status}`);
+  const data = await res.json();
+  if (!Array.isArray(data?.[0])) return null;
+  const joined = data[0]
+    .map((seg) => (Array.isArray(seg) && typeof seg[0] === 'string' ? seg[0] : ''))
+    .join('')
+    .trim();
+  return joined || null;
+}
+
+async function translateChunkWithMyMemory(text) {
+  if (text.length > 480) return null;
+  const url =
+    'https://api.mymemory.translated.net/get?q=' +
+    encodeURIComponent(text) +
+    '&langpair=en|hi';
+  const res = await fetch(url, {
+    headers: { 'User-Agent': 'AxionBrief-RSS-Bot/1.0' },
+    signal: AbortSignal.timeout(9000),
+  });
+  if (!res.ok) throw new Error(`MyMemory HTTP ${res.status}`);
+  const data = await res.json();
+  const translated = data?.responseData?.translatedText;
+  return typeof translated === 'string' && translated.trim() ? translated.trim() : null;
+}
+
+async function translateSingleChunkToHindi(chunk) {
+  try {
+    const google = await translateChunkWithGoogle(chunk);
+    if (google && isTranslatedSegmentValid(chunk, google)) return google;
+  } catch {
+    // Fall back to MyMemory below.
+  }
+
+  try {
+    const fallback = await translateChunkWithMyMemory(chunk);
+    if (fallback && isTranslatedSegmentValid(chunk, fallback)) return fallback;
+  } catch {
+    // Return null so caller omits failed translation and retries next run.
+  }
+
+  return null;
+}
+
+export async function translateTextToHindi(text, chunkTranslator = translateSingleChunkToHindi) {
+  const clean = typeof text === 'string' ? text.trim() : '';
+  if (!clean) return '';
+
+  const chunks = splitTextHard(clean, 1200);
+  const translatedParts = [];
+  for (const chunk of chunks) {
+    const translated = await chunkTranslator(chunk);
+    if (!translated || !isTranslatedSegmentValid(chunk, translated)) {
+      return null;
+    }
+    translatedParts.push(translated);
+  }
+  return translatedParts.join(' ');
+}
+
+export async function translateParagraphsToHindi(
+  paragraphs,
+  translateFn = translateTextToHindi,
+) {
+  if (!Array.isArray(paragraphs) || paragraphs.length === 0) return [];
+  const sep = '\n\n[[AXSEP]]\n\n';
+  const batched = paragraphs.join(sep);
+
+  if (batched.length <= 1200) {
+    const res = await translateFn(batched);
+    if (res) {
+      const split = res
+        .split(/\s*\[\[\s*AXSEP\s*\]\]\s*/i)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (
+        split.length === paragraphs.length &&
+        split.every((seg, i) => isTranslatedSegmentValid(paragraphs[i], seg))
+      ) {
+        return split;
+      }
+    }
+  }
+
+  // Translate individually; any single failure invalidates the whole field so next run retries.
+  const out = [];
+  for (const para of paragraphs) {
+    const translated = await translateFn(para);
+    if (!translated || !isTranslatedSegmentValid(para, translated)) {
+      return null;
+    }
+    out.push(translated);
+  }
+  return out;
+}
+
+async function translateItemToHindi(item, existingById) {
+  const cachedHi = existingById.get(item.id)?.hi ?? item.hi;
+  const hiImpactLabel = IMPACT_LABEL_HI[item.impactLabel] ?? item.impactLabel;
+  const sourceHash = computeSourceHash(item);
+
+  if (hasValidHindiCache(item, cachedHi)) {
+    return {
+      ...item,
+      hi: {
+        ...cachedHi,
+        impactLabel: hiImpactLabel,
+        sourceHash,
+      },
+    };
+  }
+
+  try {
+    const title = await translateTextToHindi(item.title);
+    const summary = await translateTextToHindi(item.summary);
+    if (!isTranslatedSegmentValid(item.title, title) || !isTranslatedSegmentValid(item.summary, summary)) {
+      console.warn(`! [hi] Skipped translation for: ${item.title.slice(0, 60)}`);
+      return item;
+    }
+
+    const hasTakeaways = Array.isArray(item.keyTakeaways) && item.keyTakeaways.length > 0;
+    const keyTakeaways = hasTakeaways
+      ? await translateParagraphsToHindi(item.keyTakeaways)
+      : [];
+    if (hasTakeaways && keyTakeaways === null) {
+      console.warn(`! [hi] Incomplete keyTakeaways translation; will retry: ${item.title.slice(0, 50)}`);
+    }
+
+    const hasFullContent = Array.isArray(item.fullContent) && item.fullContent.length > 0;
+    const fullContent = hasFullContent
+      ? await translateParagraphsToHindi(item.fullContent)
+      : undefined;
+    if (hasFullContent && fullContent === null) {
+      console.warn(`! [hi] Incomplete fullContent translation; will retry: ${item.title.slice(0, 50)}`);
+    }
+
+    return {
+      ...item,
+      hi: {
+        title,
+        summary,
+        keyTakeaways: keyTakeaways ?? [],
+        ...(fullContent ? { fullContent } : {}),
+        impactLabel: hiImpactLabel,
+        sourceHash,
+      },
+    };
+  } catch (err) {
+    console.warn(`! [hi] Translation failed for "${item.title.slice(0, 50)}": ${err.message}`);
+    return item;
+  }
+}
+
+async function main() {
   const now = new Date();
   const blocklist = loadBlocklist();
-  const existingItems = readExistingEditionItems(existingFile, marker);
+  const existingItems = readExistingEditionItems();
 
   console.log('Fetching latest RSS/Atom feeds for AxionBrief...');
   const results = await Promise.all(
@@ -1161,11 +1630,51 @@ async function main() {
     process.exit(1);
   }
 
-  // Enrich short RSS excerpts (< 450 chars) by extracting plain-text paragraphs from the source page.
+  // Enrich short RSS excerpts (< 450 chars) ONLY for sources opted in via allowPageScrape: true.
+  const sourceAllowScrape = new Map();
+  for (const feed of FEEDS) {
+    for (const src of feed.sources ?? []) {
+      sourceAllowScrape.set(src.sourceName, src.allowPageScrape === true);
+    }
+    if (feed.fallbackSource) {
+      sourceAllowScrape.set(
+        feed.fallbackSource.sourceName,
+        feed.fallbackSource.allowPageScrape === true,
+      );
+    }
+  }
   const enrichedItems = await Promise.all(
-    mergedItems.map((item) => enrichItemFullContent(item, blocklist)),
+    mergedItems.map((item) =>
+      enrichItemFullContent(item, blocklist, {
+        allowPageScrape: sourceAllowScrape.get(item.sourceName) === true,
+      }),
+    ),
   );
-  const finalLead = enrichedItems.find((i) => i.featured) ?? enrichedItems[0];
+
+  // Build-time Hindi translation with carry-forward cache keyed by stable story ID.
+  const existingById = new Map(existingItems.map((item) => [item.id, item]));
+  let cachedCount = 0;
+  let translatedCount = 0;
+  const localizedItems = [];
+  for (let i = 0; i < enrichedItems.length; i += 3) {
+    const batch = enrichedItems.slice(i, i + 3);
+    const resultsBatch = await Promise.all(
+      batch.map(async (item) => {
+        const hadCache = hasValidHindiCache(item, existingById.get(item.id)?.hi ?? item.hi);
+        const updated = await translateItemToHindi(item, existingById);
+        if (updated.hi) {
+          if (hadCache) cachedCount += 1;
+          else translatedCount += 1;
+        }
+        return updated;
+      }),
+    );
+    localizedItems.push(...resultsBatch);
+  }
+  console.log(
+    `✓ [hi] Hindi cache: ${cachedCount} carried forward, ${translatedCount} newly translated.`,
+  );
+  const finalLead = localizedItems.find((i) => i.featured) ?? localizedItems[0];
 
   const dateLabel = now.toLocaleDateString('en-US', {
     weekday: 'long',
@@ -1182,20 +1691,21 @@ async function main() {
   });
   const editionNumber = `Edition #${getDayOfYear(now)}`;
 
-  const headerSection = existingFile.slice(0, markerIndex);
-  const newEdition = {
+  const split = buildSplitEditionFiles({
     dateLabel,
     editionNumber,
     updatedAt: `Updated ${timeIst} IST`,
-    items: enrichedItems,
-  };
+    items: localizedItems,
+  });
 
-  const updatedFile = `${headerSection}${marker} ${JSON.stringify(newEdition, null, 2)};\n`;
-  fs.writeFileSync(OUTPUT_FILE, updatedFile, 'utf8');
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.writeFileSync(SLIM_EDITION_FILE, `${JSON.stringify(split.slim, null, 2)}\n`, 'utf8');
+  fs.writeFileSync(FULL_EDITION_FILE, `${JSON.stringify(split.full, null, 2)}\n`, 'utf8');
+  fs.writeFileSync(HI_EDITION_FILE, `${JSON.stringify(split.hi, null, 2)}\n`, 'utf8');
 
-  const highCount = enrichedItems.filter((item) => item.weightage === 'high').length;
+  const highCount = localizedItems.filter((item) => item.weightage === 'high').length;
   console.log(
-    `\n✓ Updated src/data/dailyBriefing.ts with ${enrichedItems.length} stories (${highCount} high-weightage pinned 24h from publishedAt).`,
+    `\n✓ Updated public/data/edition-{slim,full,hi}.json (editionId: ${split.editionId}) with ${localizedItems.length} stories (${highCount} high-weightage pinned 24h from publishedAt).`,
   );
   if (finalLead) {
     console.log(`★ Lead Story [${finalLead.category}]: ${finalLead.title}`);

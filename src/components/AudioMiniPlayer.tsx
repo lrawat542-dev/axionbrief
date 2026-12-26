@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { NarratorVoice, PlaybackRate, SpeechQueueItem } from '@/hooks/useSpeechBrief';
+import { UI_COPY, type Language } from '@/i18n';
 import { PauseIcon, PlayIcon, StopIcon } from '@/components/Icons';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -14,6 +15,7 @@ interface AudioMiniPlayerProps {
   rate: PlaybackRate;
   voices: NarratorVoice[];
   selectedVoiceURI: string;
+  lang: Language;
   onSelectVoice: (uri: string) => void;
   onCycleRate: () => void;
   onTogglePlayPause: () => void;
@@ -46,11 +48,13 @@ export function AudioMiniPlayer({
   rate,
   voices,
   selectedVoiceURI,
+  lang,
   onSelectVoice,
   onCycleRate,
   onTogglePlayPause,
   onStop,
 }: AudioMiniPlayerProps) {
+  const t = UI_COPY[lang];
   const prefersReducedMotion = useReducedMotion();
   const isAnimatingEq = isPlaying && !isPaused && !prefersReducedMotion;
 
@@ -60,7 +64,7 @@ export function AudioMiniPlayer({
         <motion.div
           key="audio-mini-player"
           role="region"
-          aria-label="Audio Briefing Player"
+          aria-label={t.audioPlayerLabel}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
@@ -112,7 +116,7 @@ export function AudioMiniPlayer({
                 </span>
                 {isPaused && (
                   <span className="hidden rounded bg-stone-800 px-1.5 py-0.5 text-[10px] text-stone-300 sm:inline">
-                    Paused
+                    {t.paused}
                   </span>
                 )}
               </div>
@@ -124,12 +128,12 @@ export function AudioMiniPlayer({
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               {voices.length > 1 && (
                 <select
-                  aria-label="Narrator voice"
+                  aria-label={t.narratorVoice}
                   value={selectedVoiceURI}
                   onChange={(e) => onSelectVoice(e.target.value)}
                   className="hidden max-w-[130px] cursor-pointer truncate rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-xs font-medium text-slate-200 transition hover:border-slate-600 focus-visible:ring-2 focus-visible:ring-indigo-400/70 focus-visible:outline-none sm:block"
                 >
-                  <option value="">Default voice</option>
+                  <option value="">{t.defaultVoice}</option>
                   {voices.map((voice) => (
                     <option key={voice.voiceURI} value={voice.voiceURI}>
                       {formatVoiceLabel(voice.name)}
@@ -142,8 +146,8 @@ export function AudioMiniPlayer({
                 variant="player"
                 size="sm"
                 onClick={onCycleRate}
-                aria-label={`Playback speed ${rate}x. Click to change.`}
-                title="Change playback speed"
+                aria-label={t.playbackSpeedAria(rate)}
+                title={t.playbackSpeedTitle}
                 className="font-mono-label rounded-lg px-2 sm:px-2.5"
               >
                 {rate}x
@@ -152,7 +156,7 @@ export function AudioMiniPlayer({
               <Button
                 size="icon"
                 onClick={onTogglePlayPause}
-                aria-label={isPlaying ? 'Pause audio briefing' : 'Resume audio briefing'}
+                aria-label={isPlaying ? t.pauseAudioAria : t.resumeAudioAria}
                 className="bg-indigo-600 hover:bg-indigo-500"
               >
                 {isPlaying ? (
@@ -166,7 +170,7 @@ export function AudioMiniPlayer({
                 variant="player"
                 size="icon"
                 onClick={onStop}
-                aria-label="Stop audio briefing"
+                aria-label={t.stopAudio}
               >
                 <StopIcon className="h-3.5 w-3.5" />
               </Button>

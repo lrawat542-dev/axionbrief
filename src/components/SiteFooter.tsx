@@ -1,5 +1,6 @@
 import { Mail, Scale, User } from 'lucide-react';
 import type { CategoryId, CategoryMeta } from '@/data/dailyBriefing';
+import { UI_COPY, getLocalizedCategory, type Language } from '@/i18n';
 import type { InfoModalTab } from '@/components/InfoModal';
 import { AxionLogo } from '@/components/Icons';
 import { cn } from '@/lib/utils';
@@ -7,6 +8,7 @@ import { cn } from '@/lib/utils';
 interface SiteFooterProps {
   categories: CategoryMeta[];
   extraBottomPadding: boolean;
+  lang: Language;
   onSelectCategory: (category: CategoryId) => void;
   onOpenInfo: (tab: InfoModalTab) => void;
 }
@@ -14,9 +16,11 @@ interface SiteFooterProps {
 export function SiteFooter({
   categories,
   extraBottomPadding,
+  lang,
   onSelectCategory,
   onOpenInfo,
 }: SiteFooterProps) {
+  const t = UI_COPY[lang];
   return (
     <footer
       className={cn(
@@ -35,8 +39,7 @@ export function SiteFooter({
               </span>
             </div>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-300">
-              Independent daily intelligence briefing across AI, Cyber Security, Health
-              &amp; Fitness, Space, World, and India News.
+              {t.footerDesc}
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-indigo-300/20 bg-white/5 px-3 py-1.5 text-[11px] font-medium text-slate-200">
               <span
@@ -44,7 +47,7 @@ export function SiteFooter({
                 className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)] animate-pulse motion-reduce:animate-none"
               />
               <span className="font-mono-label tracking-tight">
-                {categories.length * 3} Open Sources · 30m Auto-Sync · 100% Static
+                {t.footerStatus(categories.length * 3)}
               </span>
             </div>
           </div>
@@ -52,37 +55,40 @@ export function SiteFooter({
           {/* Column 2: News Beats */}
           <div className="md:col-span-4">
             <h2 className="font-mono-label text-[11px] font-semibold tracking-[0.14em] text-indigo-300 uppercase">
-              News Beats
+              {t.footerBeatsHeading}
             </h2>
             <ul className="mt-3.5 space-y-2">
-              {categories.map((cat) => (
-                <li key={cat.id}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onSelectCategory(cat.id);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className="group inline-flex cursor-pointer items-center gap-2.5 rounded-md py-0.5 text-sm font-medium text-slate-300 transition hover:text-white focus-visible:ring-2 focus-visible:ring-indigo-400/70 focus-visible:outline-none"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'h-1.5 w-1.5 shrink-0 rounded-full transition-transform group-hover:scale-125',
-                        cat.dotClass,
-                      )}
-                    />
-                    <span>{cat.label}</span>
-                  </button>
-                </li>
-              ))}
+              {categories.map((cat) => {
+                const localizedCat = getLocalizedCategory(cat, lang);
+                return (
+                  <li key={cat.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onSelectCategory(cat.id);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="group inline-flex cursor-pointer items-center gap-2.5 rounded-md py-0.5 text-sm font-medium text-slate-300 transition hover:text-white focus-visible:ring-2 focus-visible:ring-indigo-400/70 focus-visible:outline-none"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'h-1.5 w-1.5 shrink-0 rounded-full transition-transform group-hover:scale-125',
+                          cat.dotClass,
+                        )}
+                      />
+                      <span>{localizedCat.label}</span>
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
           {/* Column 3: Publication */}
           <div className="md:col-span-3">
             <h2 className="font-mono-label text-[11px] font-semibold tracking-[0.14em] text-indigo-300 uppercase">
-              Publication
+              {t.footerPubHeading}
             </h2>
             <ul className="mt-3.5 space-y-2">
               <li>
@@ -92,7 +98,7 @@ export function SiteFooter({
                   className="inline-flex cursor-pointer items-center gap-2 rounded-md py-0.5 text-sm font-medium text-slate-300 transition hover:text-white focus-visible:ring-2 focus-visible:ring-indigo-400/70 focus-visible:outline-none"
                 >
                   <User className="h-3.5 w-3.5 text-indigo-300" />
-                  <span>About Me</span>
+                  <span>{t.aboutMe}</span>
                 </button>
               </li>
               <li>
@@ -102,7 +108,7 @@ export function SiteFooter({
                   className="inline-flex cursor-pointer items-center gap-2 rounded-md py-0.5 text-sm font-medium text-slate-300 transition hover:text-white focus-visible:ring-2 focus-visible:ring-indigo-400/70 focus-visible:outline-none"
                 >
                   <Scale className="h-3.5 w-3.5 text-indigo-300" />
-                  <span>Copyright &amp; Open Feeds</span>
+                  <span>{t.copyrightOpenFeeds}</span>
                 </button>
               </li>
               <li>
@@ -112,7 +118,7 @@ export function SiteFooter({
                   className="inline-flex cursor-pointer items-center gap-2 rounded-md py-0.5 text-sm font-medium text-slate-300 transition hover:text-white focus-visible:ring-2 focus-visible:ring-indigo-400/70 focus-visible:outline-none"
                 >
                   <Mail className="h-3.5 w-3.5 text-indigo-300" />
-                  <span>Contact Us</span>
+                  <span>{t.contactUs}</span>
                 </button>
               </li>
             </ul>
@@ -121,9 +127,7 @@ export function SiteFooter({
 
         <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-5 text-xs text-slate-300 sm:flex-row sm:items-center">
           <div className="font-medium text-slate-200">© 2026 AxionBrief · Lokesh Rawat</div>
-          <div className="text-slate-300/90">
-            No logins · No tracking · Open-distribution sources
-          </div>
+          <div className="text-slate-300/90">{t.footerPrivacyLine}</div>
         </div>
       </div>
     </footer>

@@ -4,12 +4,19 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {
+  buildSplitEditionFiles,
   buildTakeaways,
+  cleanDescription,
+  computeEditionId,
   computePinnedUntil,
   computeReadTime,
+  computeSourceHash,
   decodeHtml,
+  enrichItemFullContent,
+  escapeJsonForHtmlScript,
   extractArticlePageParagraphs,
   extractParagraphs,
+  hasValidHindiCache,
   hashStoryId,
   isBlocked,
   isWeakSummary,
@@ -19,6 +26,8 @@ import {
   parseFeedItems,
   scoreStoryWeight,
   splitLongParagraphs,
+  splitTextHard,
+  translateParagraphsToHindi,
 } from './fetch-news.mjs';
 
 test('normalizeUrl strips tracking params, fragments, and trailing slashes while rejecting unsafe schemes', () => {
@@ -392,4 +401,247 @@ test('extractParagraphs and extractArticlePageParagraphs strip HTML/boilerplate 
   assert.ok(longSingle[0].length > 550);
   const split = splitLongParagraphs(longSingle);
   assert.ok(split.length >= 2 && split.length <= 3);
+});
+
+test('decodeHtml preserves math comparisons (< and >) while stripping real and encoded HTML tags', () => {
+  assert.equal(
+    decodeHtml('error &lt; 0.05 and accuracy &gt; 90%'),
+    'error < 0.05 and accuracy > 90%',
+  );
+  assert.equal(
+    decodeHtml('&lt;p&gt;Hello &lt;strong&gt;world&lt;/strong&gt;!&lt;/p&gt; error &lt; 0.05 and accuracy &gt; 90%'),
+    'Hello world! error < 0.05 and accuracy > 90%',
+  );
+  assert.equal(
+    decodeHtml('<div>x < 10 and y > 5</div>'),
+    'x < 10 and y > 5',
+  );
+});
+
+test('cleanDescription strips only complete "The post ... appeared first on ..." footers', () => {
+  assert.equal(cleanDescription('The post office reopened.'), 'The post office reopened.');
+  assert.equal(
+    cleanDescription('Main story text. The post Big News appeared first on Example Site.'),
+    'Main story text.',
+  );
+});
+
+test('splitTextHard strictly bounds chunks at word and char boundaries without infinite recursion', () => {
+  const longSingleSentence = 'alpha '.repeat(300).trim();
+  const chunks = splitTextHard(longSingleSentence, 1200);
+  assert.ok(chunks.length >= 2);
+  for (const chunk of chunks) {
+    assert.ok(chunk.length > 0 && chunk.length <= 1200);
+  }
+
+  const giantToken = 'x'.repeat(2500);
+  const tokenChunks = splitTextHard(giantToken, 1200);
+  assert.equal(tokenChunks.length, 3);
+  assert.equal(tokenChunks.join(''), giantToken);
+  for (const chunk of tokenChunks) {
+    assert.ok(chunk.length <= 1200);
+  }
+});
+
+test('Hindi cache rejects English-fallback paragraphs and stale sourceHash', async () => {
+  const item = {
+    title: 'Sample Science Headline',
+    summary: 'Short English summary.',
+    keyTakeaways: [],
+    fullContent: ['First English paragraph here.', 'Second English paragraph here.'],
+  };
+  const validHash = computeSourceHash(item);
+
+  assert.equal(
+    hasValidHindiCache(item, {
+      title: 'नमूना विज्ञान शीर्षक',
+      summary: 'संक्षिप्त हिंदी सारांश।',
+      keyTakeaways: [],
+      fullContent: ['पहला हिंदी अनुच्छेद।', 'दूसरा हिंदी अनुच्छेद।'],
+      sourceHash: validHash,
+    }),
+    true,
+  );
+
+  // Fails when a paragraph fell back to English (no Devanagari).
+  assert.equal(
+    hasValidHindiCache(item, {
+      title: 'नमूना विज्ञान शीर्षक',
+      summary: 'संक्षिप्त हिंदी सारांश।',
+      keyTakeaways: [],
+      fullContent: ['पहला हिंदी अनुच्छेद।', 'Second English paragraph here.'],
+      sourceHash: validHash,
+    }),
+    false,
+  );
+
+  // Fails when English source text changed (hash mismatch).
+  assert.equal(
+    hasValidHindiCache(
+      { ...item, title: 'Corrected Science Headline' },
+      {
+        title: 'नमूना विज्ञान शीर्षक',
+        summary: 'संक्षिप्त हिंदी सारांश।',
+        keyTakeaways: [],
+        fullContent: ['पहला हिंदी अनुच्छेद।', 'दूसरा हिंदी अनुच्छेद।'],
+        sourceHash: validHash,
+      },
+    ),
+    false,
+  );
+
+  // Fails when missing sourceHash (forces re-validation on upgraded items).
+  assert.equal(
+    hasValidHindiCache(item, {
+      title: 'नमूना विज्ञान शीर्षक',
+      summary: 'संक्षिप्त हिंदी सारांश।',
+      keyTakeaways: [],
+      fullContent: ['पहला हिंदी अनुच्छेद।', 'दूसरा हिंदी अनुच्छेद।'],
+    }),
+    false,
+  );
+
+  // translateParagraphsToHindi returns null if any paragraph fails to translate.
+  const failingTranslate = async (text) => (text.includes('FAIL') ? null : 'हिंदी पाठ।');
+  const partialResult = await translateParagraphsToHindi(
+    ['First paragraph.', 'Second FAIL paragraph.'],
+    failingTranslate,
+  );
+  assert.equal(partialResult, null);
+});
+
+test('parseFeedItems captures author from RSS dc:creator and Atom author tags and only sets explicit https licences', () => {
+  const now = new Date('2026-12-26T12:00:00.000Z');
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>
+    <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Test</title>
+      <item>
+        <title>RSS story with author</title>
+        <link>https://example.com/rss-author</link>
+        <dc:creator>Amy Mahn</dc:creator>
+        <description>A concise valid summary for testing author capture.</description>
+        <pubDate>Sat, 26 Dec 2026 10:00:00 GMT</pubDate>
+      </item>
+    </channel></rss>`;
+
+  const rssItems = parseFeedItems(
+    rss,
+    {
+      category: 'cyber',
+      sourceName: 'Test Sec',
+      impactLabel: 'Gov Advisory',
+      licenseName: '',
+      licenseUrl: '',
+    },
+    5,
+    { now, maxAgeMs: 72 * 60 * 60 * 1000 },
+  );
+  assert.equal(rssItems[0].author, 'Amy Mahn');
+  assert.equal(rssItems[0].licenseName, undefined);
+  assert.equal(rssItems[0].licenseUrl, undefined);
+
+  const atom = `<?xml version="1.0" encoding="UTF-8"?>
+    <feed xmlns="http://www.w3.org/2005/Atom"><title>Test Atom</title>
+      <entry>
+        <title>Atom story with authors</title>
+        <link rel="alternate" href="https://example.com/atom-author" />
+        <author><name>Jane Doe</name></author>
+        <author><name>John Smith</name></author>
+        <summary>Valid atom summary with multiple authors listed.</summary>
+        <published>2026-12-26T10:00:00Z</published>
+      </entry>
+    </feed>`;
+
+  const atomItems = parseFeedItems(
+    atom,
+    {
+      category: 'health',
+      sourceName: 'Test Health',
+      impactLabel: 'Public Health',
+      licenseName: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    },
+    5,
+    { now, maxAgeMs: 72 * 60 * 60 * 1000 },
+  );
+  assert.equal(atomItems[0].author, 'Jane Doe, John Smith');
+  assert.equal(atomItems[0].licenseName, 'CC BY 4.0');
+  assert.equal(atomItems[0].licenseUrl, 'https://creativecommons.org/licenses/by/4.0');
+});
+
+test('enrichItemFullContent is strictly opt-in via allowPageScrape === true', async () => {
+  let fetched = false;
+  const fakeFetch = async () => {
+    fetched = true;
+    throw new Error('Should not fetch when allowPageScrape is not true');
+  };
+  const shortItem = {
+    id: 'world-abc1234567',
+    category: 'world',
+    title: 'Short RSS item',
+    summary: 'Very brief summary text.',
+    fullContent: ['Very brief summary text.'],
+    keyTakeaways: [],
+    sourceName: 'Test World',
+    sourceUrl: 'https://example.com/short',
+    publishedAt: 'Dec 26, 2026',
+    readTime: '1 min read',
+    impactLabel: 'Global',
+  };
+
+  const result = await enrichItemFullContent(shortItem, { urls: [], domains: [] }, {
+    allowPageScrape: false,
+    fetchFn: fakeFetch,
+  });
+  assert.equal(fetched, false);
+  assert.deepEqual(result.fullContent, ['Very brief summary text.']);
+});
+
+test('buildSplitEditionFiles separates slim, full, and hi payloads with deterministic editionId and safe HTML escaping', () => {
+  const items = [
+    {
+      id: 'ai-1111111111',
+      category: 'ai',
+      title: 'Test <script>alert(1)</script> Headline',
+      summary: 'Short summary.',
+      fullContent: ['Paragraph one.', 'Paragraph two.'],
+      keyTakeaways: [],
+      sourceName: 'arXiv AI',
+      sourceUrl: 'https://arxiv.org/abs/2612.00001',
+      publishedAt: 'Dec 26, 2026',
+      readTime: '1 min read',
+      impactLabel: 'AI Research',
+      hi: {
+        title: 'परीक्षण शीर्षक',
+        summary: 'संक्षिप्त सारांश।',
+        keyTakeaways: [],
+        fullContent: ['अनुच्छेद एक।', 'अनुच्छेद दो।'],
+      },
+    },
+  ];
+
+  const a = buildSplitEditionFiles({
+    dateLabel: 'Saturday, December 26, 2026',
+    editionNumber: 'Edition #360',
+    updatedAt: 'Updated 6:00 PM IST',
+    items,
+  });
+  const b = buildSplitEditionFiles({
+    dateLabel: 'Sunday, December 27, 2026',
+    editionNumber: 'Edition #361',
+    updatedAt: 'Updated 7:00 PM IST',
+    items,
+  });
+
+  assert.equal(a.editionId, b.editionId);
+  assert.equal(a.editionId, computeEditionId(items));
+  assert.equal('fullContent' in a.slim.items[0], false);
+  assert.equal('hi' in a.slim.items[0], false);
+  assert.deepEqual(a.full.fullContents['ai-1111111111'], ['Paragraph one.', 'Paragraph two.']);
+  assert.equal(a.hi.translations['ai-1111111111'].title, 'परीक्षण शीर्षक');
+  assert.equal(a.full.editionId, a.editionId);
+  assert.equal(a.hi.editionId, a.editionId);
+
+  const escaped = escapeJsonForHtmlScript(JSON.stringify(a.slim));
+  assert.equal(escaped.includes('<'), false);
+  assert.ok(escaped.includes('\\u003cscript>'));
 });

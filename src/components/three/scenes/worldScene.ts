@@ -167,14 +167,17 @@ export function createWorldScene(): ProceduralSceneHandle {
     });
   });
 
+  let tiltPhase = 0;
+
   return {
     group,
-    update({ elapsed, delta, audioBoost, readProgress }) {
+    update({ delta, audioBoost, readProgress }) {
       const cadence = 1 + audioBoost * 1.15;
       const glow = 1 + readProgress * 0.32 + audioBoost * 0.25;
+      tiltPhase += delta * 0.3;
 
       globeRig.rotation.y += delta * 0.2 * cadence;
-      globeRig.rotation.x = 0.2 + Math.sin(elapsed * 0.3) * 0.08;
+      globeRig.rotation.x = 0.2 + Math.sin(tiltPhase) * 0.08;
 
       meridianMat.opacity = Math.min(0.55, 0.24 * glow);
       dotsMat.opacity = Math.min(0.92, 0.58 * glow);

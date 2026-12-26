@@ -11,6 +11,16 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { CategoryId, CategoryMeta, NewsItem } from '@/data/dailyBriefing';
+import {
+  UI_COPY,
+  getLocalizedCategory,
+  getLocalizedStory,
+  localizeFactorLabel,
+  localizeSignalTier,
+  localizeStrength,
+  localizeTrend,
+  type Language,
+} from '@/i18n';
 import { CategoryIcon } from '@/components/Icons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -27,24 +37,20 @@ import { cn, sanitizeExternalUrl } from '@/lib/utils';
 
 type TabId = 'signals' | 'cross' | 'ask' | 'trends';
 
-const TABS: Array<{ id: TabId; label: string; icon: typeof Sparkles }> = [
-  { id: 'signals', label: 'Top Signals', icon: Sparkles },
-  { id: 'cross', label: 'Cross-Domain', icon: Link2 },
-  { id: 'ask', label: 'Ask Axion', icon: MessageSquareText },
-  { id: 'trends', label: 'Trend Memory', icon: Clock },
-];
+const TAB_ICONS: Record<TabId, typeof Sparkles> = {
+  signals: Sparkles,
+  cross: Link2,
+  ask: MessageSquareText,
+  trends: Clock,
+};
 
-const QUICK_PROMPTS = [
-  'Top 5 today',
-  'What matters for India?',
-  'AI & Cyber links',
-  'Check my saved briefs',
-];
+const TAB_IDS: TabId[] = ['signals', 'cross', 'ask', 'trends'];
 
 export interface IntelligenceCenterProps {
   items: NewsItem[];
   savedItems: NewsItem[];
   categories: CategoryMeta[];
+  lang: Language;
   editionMeta: {
     dateLabel: string;
     editionNumber: string;
@@ -56,9 +62,11 @@ export function IntelligenceCenter({
   items,
   savedItems,
   categories,
+  lang,
   editionMeta,
   onOpenArticle,
 }: IntelligenceCenterProps) {
+  const t = UI_COPY[lang];
   const [activeTab, setActiveTab] = useState<TabId>('signals');
   const [query, setQuery] = useState('');
   const [history, setHistory] = useState<AskAxionAnswer[]>([]);
@@ -102,14 +110,21 @@ export function IntelligenceCenter({
   const runQuery = (rawQuery: string) => {
     const trimmed = rawQuery.trim();
     if (!trimmed) return;
+    // Map localized quick prompts to canonical English intent tokens for the local matcher.
+    let engineQuery = trimmed;
+    if (trimmed === 'आज की शीर्ष 5 खबरें') engineQuery = 'Top 5 today';
+    else if (trimmed === 'भारत के लिए क्या अहम है?') engineQuery = 'What matters for India?';
+    else if (trimmed === 'एआई और साइबर जुड़ाव') engineQuery = 'AI & Cyber links';
+    else if (trimmed === 'मेरे सहेजे गए लेख देखें') engineQuery = 'Check my saved briefs';
     const answer = askAxionLocal({
-      query: trimmed,
+      query: engineQuery,
       items,
       savedItems,
       signals,
       connections,
+      lang,
     });
-    setHistory((prev) => [answer, ...prev].slice(0, 6));
+    setHistory((prev) => [{ ...answer, query: trimmed }, ...prev].slice(0, 6));
     setQuery('');
   };
 
@@ -120,16 +135,17 @@ export function IntelligenceCenter({
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIdx: number) => {
     let nextIdx: number;
-    if (event.key === 'ArrowRight') nextIdx = (currentIdx + 1) % TABS.length;
-    else if (event.key === 'ArrowLeft') nextIdx = (currentIdx - 1 + TABS.length) % TABS.length;
+    if (event.key === 'ArrowRight') nextIdx = (currentIdx + 1) % TAB_IDS.length;
+    else if (event.key === 'ArrowLeft')
+      nextIdx = (currentIdx - 1 + TAB_IDS.length) % TAB_IDS.length;
     else if (event.key === 'Home') nextIdx = 0;
-    else if (event.key === 'End') nextIdx = TABS.length - 1;
+    else if (event.key === 'End') nextIdx = TAB_IDS.length - 1;
     else return;
 
     event.preventDefault();
-    const nextTab = TABS[nextIdx];
-    setActiveTab(nextTab.id);
-    tabRefs.current[nextTab.id]?.focus();
+    const nextTabId = TAB_IDS[nextIdx];
+    setActiveTab(nextTabId);
+    tabRefs.current[nextTabId]?.focus();
   };
 
   const handleClearTrends = async () => {
@@ -156,44 +172,44 @@ export function IntelligenceCenter({
       <div className="flex flex-col gap-3 border-b border-[var(--ax-border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono-label text-[11px] font-semibold tracking-[0.14em] text-indigo-700 uppercase dark:text-indigo-400">
-            Axion Intelligence Center
+            {t.intelEyebrow}
           </p>
           <h2
             id="intelligence-center-heading"
             className="font-editorial mt-1.5 text-2xl font-bold tracking-tight text-stone-950 sm:text-3xl dark:text-white"
           >
-            Know what matters. Understand why.
+            {t.intelHeading}
           </h2>
         </div>
 
         <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-200/90 bg-emerald-50/90 px-3 py-1 text-[11px] font-semibold text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
           <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-          <span className="font-mono-label">100% On-Device · 0 External Calls</span>
+          <span className="font-mono-label">{t.intelPrivacyBadge}</span>
         </span>
       </div>
 
       {/* Horizontally Scrollable Accessible Tab Bar */}
       <div
         role="tablist"
-        aria-label="Intelligence center views"
+        aria-label={t.intelEyebrow}
         className="no-scrollbar -mx-1 mt-4 flex gap-1.5 overflow-x-auto px-1 pb-1"
       >
-        {TABS.map((tab, idx) => {
-          const Icon = tab.icon;
-          const isSelected = activeTab === tab.id;
+        {TAB_IDS.map((tabId, idx) => {
+          const Icon = TAB_ICONS[tabId];
+          const isSelected = activeTab === tabId;
           return (
             <button
-              key={tab.id}
+              key={tabId}
               ref={(el) => {
-                tabRefs.current[tab.id] = el;
+                tabRefs.current[tabId] = el;
               }}
-              id={`intel-tab-${tab.id}`}
+              id={`intel-tab-${tabId}`}
               type="button"
               role="tab"
               aria-selected={isSelected}
-              aria-controls={`intel-panel-${tab.id}`}
+              aria-controls={`intel-panel-${tabId}`}
               tabIndex={isSelected ? 0 : -1}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => setActiveTab(tabId)}
               onKeyDown={(e) => handleTabKeyDown(e, idx)}
               className={cn(
                 'inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none sm:text-sm',
@@ -203,8 +219,8 @@ export function IntelligenceCenter({
               )}
             >
               <Icon className="h-3.5 w-3.5 shrink-0" />
-              <span>{tab.label}</span>
-              {tab.id === 'cross' && (
+              <span>{t.intelTabs[tabId]}</span>
+              {tabId === 'cross' && (
                 <span
                   className={cn(
                     'font-mono-label rounded-full px-1.5 py-0.5 text-[10px]',
@@ -232,14 +248,13 @@ export function IntelligenceCenter({
             className="space-y-4"
           >
             <p className="text-xs leading-relaxed text-stone-600 dark:text-slate-400">
-              Algorithmic signal scores (0–100) computed locally from verifiable inputs
-              (pins, urgency/policy terms, recency, cross-beat overlap, and briefing
-              depth) — a triage aid, not objective truth.
+              {t.intelSignalsDisclaimer}
             </p>
 
             <div className="grid gap-3.5 md:grid-cols-2">
               {topSignals.map((sig) => {
-                const cat = categoryMap[sig.item.category];
+                const cat = getLocalizedCategory(categoryMap[sig.item.category], lang);
+                const locStory = getLocalizedStory(sig.item, lang);
                 const safeUrl = sanitizeExternalUrl(sig.item.sourceUrl);
                 return (
                   <article
@@ -272,7 +287,7 @@ export function IntelligenceCenter({
                                   : 'bg-stone-200/80 text-stone-800 dark:bg-white/10 dark:text-slate-200',
                             )}
                           >
-                            {sig.tier}
+                            {localizeSignalTier(sig.tier, lang)}
                           </span>
                         </div>
                       </div>
@@ -288,7 +303,7 @@ export function IntelligenceCenter({
                       </div>
 
                       <h3 className="font-editorial mt-3 line-clamp-2 text-base font-bold leading-snug text-stone-950 dark:text-white">
-                        {sig.item.title}
+                        {locStory.title}
                       </h3>
 
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -297,7 +312,7 @@ export function IntelligenceCenter({
                             key={factor.label}
                             className="font-mono-label rounded-md border border-[var(--ax-border)] bg-[var(--ax-surface-solid)] px-2 py-0.5 text-[10px] font-medium text-stone-700 dark:text-slate-300"
                           >
-                            {factor.label} +{factor.points}
+                            {localizeFactorLabel(factor.label, lang)} +{factor.points}
                           </span>
                         ))}
                       </div>
@@ -305,10 +320,10 @@ export function IntelligenceCenter({
 
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ax-border)] pt-3 text-xs">
                       <span
-                        title={`Courtesy: ${sig.item.sourceName}`}
+                        title={`${t.courtesy} ${sig.item.sourceName}`}
                         className="min-w-0 truncate text-stone-600 dark:text-slate-400"
                       >
-                        Courtesy:{' '}
+                        {t.courtesy}{' '}
                         <strong className="font-semibold text-stone-900 dark:text-slate-100">
                           {sig.item.sourceName}
                         </strong>
@@ -321,7 +336,7 @@ export function IntelligenceCenter({
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-stone-700 hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none dark:text-slate-300 dark:hover:text-indigo-300"
                           >
-                            Source
+                            {t.source}
                             <ExternalLink className="h-3 w-3" />
                           </a>
                         )}
@@ -330,7 +345,7 @@ export function IntelligenceCenter({
                           size="sm"
                           onClick={() => onOpenArticle(sig.item)}
                         >
-                          Open Brief
+                          {t.openBrief}
                         </Button>
                       </div>
                     </div>
@@ -353,19 +368,21 @@ export function IntelligenceCenter({
               <div className="rounded-2xl border border-dashed border-[var(--ax-border-strong)] bg-[var(--ax-surface-muted)] p-8 text-center">
                 <Activity className="mx-auto h-6 w-6 text-stone-500 dark:text-slate-400" />
                 <p className="font-editorial mt-2 text-lg font-bold text-stone-950 dark:text-white">
-                  No strong cross-beat overlap in this edition.
+                  {t.intelCrossEmptyTitle}
                 </p>
                 <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-stone-600 dark:text-slate-400">
-                  AxionBrief never invents connections. Cross-domain links appear only when
-                  two different beats share extracted entities and meet strict lexical
-                  similarity thresholds.
+                  {t.intelCrossEmptyBody}
                 </p>
               </div>
             ) : (
               <div className="grid gap-3.5 md:grid-cols-2">
                 {connections.map((conn) => {
-                  const catA = categoryMap[conn.storyA.category];
-                  const catB = categoryMap[conn.storyB.category];
+                  const catA = getLocalizedCategory(categoryMap[conn.storyA.category], lang);
+                  const catB = getLocalizedCategory(categoryMap[conn.storyB.category], lang);
+                  const explanation =
+                    lang === 'hi'
+                      ? `${catA.shortLabel} और ${catB.shortLabel} दोनों समाचारों में ${conn.sharedEntities.join(', ')} का उल्लेख है (${Math.round(conn.similarity * 100)}% शाब्दिक समानता)।`
+                      : conn.explanation;
                   return (
                     <article
                       key={conn.id}
@@ -401,12 +418,12 @@ export function IntelligenceCenter({
                               : 'bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300',
                           )}
                         >
-                          {conn.strength}
+                          {localizeStrength(conn.strength, lang)}
                         </span>
                       </div>
 
                       <p className="mt-2.5 text-xs leading-relaxed text-stone-700 dark:text-slate-300">
-                        {conn.explanation}
+                        {explanation}
                       </p>
 
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -421,29 +438,32 @@ export function IntelligenceCenter({
                       </div>
 
                       <div className="mt-3.5 space-y-2 border-t border-[var(--ax-border)] pt-3">
-                        {[conn.storyA, conn.storyB].map((story) => (
-                          <div
-                            key={story.id}
-                            className="flex items-center justify-between gap-2 text-xs"
-                          >
-                            <div className="min-w-0 flex-1">
-                              <p className="truncate font-semibold text-stone-900 dark:text-slate-100">
-                                {story.title}
-                              </p>
-                              <p className="truncate text-[11px] text-stone-600 dark:text-slate-400">
-                                Courtesy: {story.sourceName}
-                              </p>
-                            </div>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => onOpenArticle(story)}
-                              className="shrink-0"
+                        {[conn.storyA, conn.storyB].map((story) => {
+                          const locStory = getLocalizedStory(story, lang);
+                          return (
+                            <div
+                              key={story.id}
+                              className="flex items-center justify-between gap-2 text-xs"
                             >
-                              Open Brief
-                            </Button>
-                          </div>
-                        ))}
+                              <div className="min-w-0 flex-1">
+                                <p className="truncate font-semibold text-stone-900 dark:text-slate-100">
+                                  {locStory.title}
+                                </p>
+                                <p className="truncate text-[11px] text-stone-600 dark:text-slate-400">
+                                  {t.courtesy} {story.sourceName}
+                                </p>
+                              </div>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => onOpenArticle(story)}
+                                className="shrink-0"
+                              >
+                                {t.openBrief}
+                              </Button>
+                            </div>
+                          );
+                        })}
                       </div>
                     </article>
                   );
@@ -462,13 +482,11 @@ export function IntelligenceCenter({
             className="space-y-4"
           >
             <p className="text-xs leading-relaxed text-stone-600 dark:text-slate-400">
-              Grounded local Q&amp;A over today&apos;s {items.length} briefs and your{' '}
-              {savedItems.length} saved {savedItems.length === 1 ? 'story' : 'stories'}.
-              Extracts matching lines verbatim — no generative AI or external servers.
+              {t.intelAskDesc(items.length, savedItems.length)}
             </p>
 
             <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
-              {QUICK_PROMPTS.map((prompt) => (
+              {t.intelQuickPrompts.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
@@ -484,20 +502,19 @@ export function IntelligenceCenter({
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                aria-label="Ask Axion about today's briefs"
-                placeholder="Ask e.g. 'What matters for India?' or 'CISA'"
+                aria-label={t.intelTabs.ask}
+                placeholder={t.intelAskPlaceholder}
                 className="flex-1 rounded-xl border-[var(--ax-border)] bg-[var(--ax-surface-solid)]"
               />
               <Button type="submit" variant="default" disabled={!query.trim()}>
                 <Send className="h-3.5 w-3.5" />
-                Ask
+                {t.intelAskBtn}
               </Button>
             </form>
 
             {history.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-[var(--ax-border-strong)] bg-[var(--ax-surface-muted)] p-6 text-center text-xs text-stone-600 dark:text-slate-400">
-                Tap a quick prompt above or type a question to query today&apos;s edition
-                locally.
+                {t.intelAskEmpty}
               </div>
             ) : (
               <div className="space-y-3.5">
@@ -507,7 +524,7 @@ export function IntelligenceCenter({
                     className="rounded-2xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-4"
                   >
                     <p className="font-mono-label text-[10px] font-semibold tracking-[0.08em] text-indigo-700 uppercase dark:text-indigo-300">
-                      Query: {answer.query}
+                      {t.intelQueryLabel} {answer.query}
                     </p>
                     <h3 className="font-editorial mt-1 text-lg font-bold text-stone-950 dark:text-white">
                       {answer.headline}
@@ -532,46 +549,49 @@ export function IntelligenceCenter({
 
                     {answer.citations.length > 0 && (
                       <div className="mt-3.5 space-y-2 border-t border-[var(--ax-border)] pt-3">
-                        {answer.citations.map((cit) => (
-                          <div
-                            key={cit.item.id}
-                            className="flex flex-wrap items-center justify-between gap-2 text-xs"
-                          >
-                            <div className="min-w-0 flex-1">
-                              <span className="font-semibold text-stone-900 dark:text-slate-100">
-                                Courtesy: {cit.item.sourceName}
-                              </span>
-                              {cit.isSaved && (
-                                <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900 dark:bg-amber-500/20 dark:text-amber-200">
-                                  Saved
+                        {answer.citations.map((cit) => {
+                          const locCit = getLocalizedStory(cit.item, lang);
+                          return (
+                            <div
+                              key={cit.item.id}
+                              className="flex flex-wrap items-center justify-between gap-2 text-xs"
+                            >
+                              <div className="min-w-0 flex-1">
+                                <span className="font-semibold text-stone-900 dark:text-slate-100">
+                                  {t.courtesy} {cit.item.sourceName}
                                 </span>
-                              )}
-                              <p className="truncate text-[11px] text-stone-600 dark:text-slate-400">
-                                {cit.item.title}
-                              </p>
-                            </div>
-                            <div className="flex shrink-0 items-center gap-2">
-                              {cit.safeUrl && (
-                                <a
-                                  href={cit.safeUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-stone-700 hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none dark:text-slate-300 dark:hover:text-indigo-300"
+                                {cit.isSaved && (
+                                  <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900 dark:bg-amber-500/20 dark:text-amber-200">
+                                    {t.intelSavedBadge}
+                                  </span>
+                                )}
+                                <p className="truncate text-[11px] text-stone-600 dark:text-slate-400">
+                                  {locCit.title}
+                                </p>
+                              </div>
+                              <div className="flex shrink-0 items-center gap-2">
+                                {cit.safeUrl && (
+                                  <a
+                                    href={cit.safeUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-stone-700 hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none dark:text-slate-300 dark:hover:text-indigo-300"
+                                  >
+                                    {t.original}
+                                    <ExternalLink className="h-3 w-3" />
+                                  </a>
+                                )}
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => onOpenArticle(cit.item)}
                                 >
-                                  Original
-                                  <ExternalLink className="h-3 w-3" />
-                                </a>
-                              )}
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => onOpenArticle(cit.item)}
-                              >
-                                Open Brief
-                              </Button>
+                                  {t.openBrief}
+                                </Button>
+                              </div>
                             </div>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     )}
                   </article>
@@ -592,16 +612,16 @@ export function IntelligenceCenter({
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-4">
               <div>
                 <p className="font-mono-label text-[11px] font-semibold tracking-[0.08em] text-stone-600 uppercase dark:text-slate-400">
-                  Local IndexedDB Memory
+                  {t.intelMemoryLabel}
                 </p>
                 <p className="mt-1 text-sm font-bold text-stone-950 dark:text-white">
                   {trendSummary.available
-                    ? `${trendSummary.editionCount} / ${trendSummary.maxEditions} editions stored on this device`
-                    : 'Unavailable in this browser session (private/restricted storage)'}
+                    ? t.intelMemoryCount(trendSummary.editionCount, trendSummary.maxEditions)
+                    : t.intelMemoryUnavailable}
                 </p>
                 {clearedNotice && (
                   <p className="mt-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
-                    Local intelligence history cleared.
+                    {t.intelMemoryCleared}
                   </p>
                 )}
               </div>
@@ -614,26 +634,22 @@ export function IntelligenceCenter({
                   disabled={clearingTrends || trendSummary.editionCount === 0}
                 >
                   <Trash2 className="h-3.5 w-3.5" />
-                  Clear Local Intelligence Data
+                  {t.intelMemoryClearBtn}
                 </Button>
               )}
             </div>
 
             {!trendSummary.available ? (
               <p className="text-xs leading-relaxed text-stone-600 dark:text-slate-400">
-                Top Signals, Cross-Domain links, and Ask Axion continue working in memory
-                without storing any history.
+                {t.intelMemoryUnavailableBody}
               </p>
             ) : trendSummary.editionCount <= 1 ? (
               <div className="rounded-2xl border border-dashed border-[var(--ax-border-strong)] bg-[var(--ax-surface-muted)] p-6">
                 <h3 className="font-editorial text-lg font-bold text-stone-950 dark:text-white">
-                  Day 1 baseline captured
+                  {t.intelDay1Title}
                 </h3>
                 <p className="mt-1 max-w-xl text-xs leading-relaxed text-stone-600 dark:text-slate-400">
-                  Today&apos;s edition entities have been snapshotted locally in your
-                  browser. Revisit on future editions (up to {trendSummary.maxEditions}{' '}
-                  days) to automatically spot recurring topics and rising cross-beat
-                  shifts.
+                  {t.intelDay1Body(trendSummary.maxEditions)}
                 </p>
               </div>
             ) : null}
@@ -659,12 +675,11 @@ export function IntelligenceCenter({
                               : 'bg-stone-200/80 text-stone-800 dark:bg-white/10 dark:text-slate-200',
                         )}
                       >
-                        {entry.trend}
+                        {localizeTrend(entry.trend, lang)}
                       </span>
                     </div>
                     <p className="font-mono-label mt-1 text-[11px] text-stone-600 dark:text-slate-400">
-                      {entry.totalMentions} mention{entry.totalMentions === 1 ? '' : 's'} ·{' '}
-                      {entry.editions} edition{entry.editions === 1 ? '' : 's'}
+                      {t.intelMentionsLabel(entry.totalMentions, entry.editions)}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-1">
                       {entry.beats.map((beat) => {
@@ -676,7 +691,7 @@ export function IntelligenceCenter({
                             className="inline-flex items-center gap-1 rounded bg-[var(--ax-surface-solid)] px-1.5 py-0.5 text-[10px] font-medium text-stone-700 dark:text-slate-300"
                           >
                             <span className={cn('h-1.5 w-1.5 rounded-full', cat.dotClass)} />
-                            {cat.shortLabel}
+                            {getLocalizedCategory(cat, lang).shortLabel}
                           </span>
                         );
                       })}

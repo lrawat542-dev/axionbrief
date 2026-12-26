@@ -1,5 +1,6 @@
 import { Check, Copy } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
+import { UI_COPY, type Language } from '@/i18n';
 import { HeadphonesIcon, PauseIcon, PlayIcon } from '@/components/Icons';
 import { Button } from '@/components/ui/button';
 
@@ -8,6 +9,7 @@ interface AudioBriefCtaProps {
   isDigestActive: boolean;
   isSpeechPlaying: boolean;
   copied: boolean;
+  lang: Language;
   onListenDigest: () => void;
   onCopyDigest: () => void;
 }
@@ -17,9 +19,11 @@ export function AudioBriefCta({
   isDigestActive,
   isSpeechPlaying,
   copied,
+  lang,
   onListenDigest,
   onCopyDigest,
 }: AudioBriefCtaProps) {
+  const t = UI_COPY[lang];
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -42,14 +46,13 @@ export function AudioBriefCta({
       <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="font-mono-label text-[11px] font-semibold tracking-[0.14em] text-indigo-300 uppercase">
-            Daily Audio Edition
+            {t.audioEyebrow}
           </p>
           <h2 className="font-editorial mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Short on time? Hear all 6 beats in 2 minutes.
+            {t.audioHeading}
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
-            Hands-free browser audio covering today&apos;s top signal across AI, Cyber
-            Security, Health, Space, World, and India News.
+            {t.audioSubtitle}
           </p>
         </div>
 
@@ -73,9 +76,9 @@ export function AudioBriefCta({
               )}
               {isDigestActive
                 ? isSpeechPlaying
-                  ? 'Pause Brief'
-                  : 'Resume Brief'
-                : 'Listen to 6-Beat Brief'}
+                  ? t.pauseBrief
+                  : t.resumeBrief
+                : t.listen6Beat}
             </Button>
           )}
 
@@ -88,12 +91,12 @@ export function AudioBriefCta({
             {copied ? (
               <>
                 <Check className="h-4 w-4 text-emerald-300" />
-                Copied!
+                {t.copied}
               </>
             ) : (
               <>
                 <Copy className="h-4 w-4" />
-                Copy Daily Digest
+                {t.copyDailyDigest}
               </>
             )}
           </Button>

@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { Language } from '@/i18n';
 import { readStorageValue, writeStorageValue } from '@/lib/utils';
 
 export type PlaybackRate = 1 | 1.25 | 1.5;
@@ -35,7 +36,7 @@ function checkSpeechSupport(): boolean {
  * Splits longer speech scripts into sentence-sized utterances so browser TTS
  * engines don't silently truncate or drop long paragraphs.
  */
-function splitIntoChunks(text: string, maxChunkLen = 190): string[] {
+export function splitIntoChunks(text: string, maxChunkLen = 190): string[] {
   const cleaned = text.replace(/\s+/g, ' ').trim();
   if (!cleaned) return [];
 
@@ -47,7 +48,7 @@ function splitIntoChunks(text: string, maxChunkLen = 190): string[] {
     );
 
   const sentences = protectedText
-    .split(/(?<=[.!?])\s+/)
+    .split(/(?<=[।॥])\s*|(?<=[.!?])\s+/)
     .map((s) => s.replace(/<DOT>/g, '.').trim())
     .filter(Boolean);
 
@@ -86,30 +87,38 @@ function cancelSpeechCleanly() {
   }
 }
 
-function getPreferredEnglishVoices(): NarratorVoice[] {
+function getPreferredVoices(lang: Language): NarratorVoice[] {
   if (!checkSpeechSupport()) return [];
   const raw = window.speechSynthesis.getVoices();
   if (!Array.isArray(raw) || raw.length === 0) return [];
 
   const seen = new Set<string>();
-  const english = raw.filter((voice) => {
+  const filtered = raw.filter((voice) => {
     if (!voice || !voice.voiceURI || seen.has(voice.voiceURI)) return false;
-    if (!/^en([-_]|$)/i.test(voice.lang || '')) return false;
+    const vLang = voice.lang || '';
+    const matches =
+      lang === 'hi' ? /^hi([-_]|$)/i.test(vLang) : /^en([-_]|$)/i.test(vLang);
+    if (!matches) return false;
     seen.add(voice.voiceURI);
     return true;
   });
 
   const scoreVoice = (voice: SpeechSynthesisVoice): number => {
-    const lang = (voice.lang || '').toLowerCase();
+    const vLang = (voice.lang || '').toLowerCase();
     let score = 0;
-    if (lang.startsWith('en-us')) score += 4;
-    else if (lang.startsWith('en-gb') || lang.startsWith('en-in')) score += 3;
+    if (lang === 'hi') {
+      if (vLang.startsWith('hi-in')) score += 5;
+      else if (vLang.startsWith('hi')) score += 3;
+    } else {
+      if (vLang.startsWith('en-us')) score += 4;
+      else if (vLang.startsWith('en-gb') || vLang.startsWith('en-in')) score += 3;
+    }
     if (NATURAL_VOICE_RE.test(voice.name || '')) score += 3;
     if (voice.localService) score += 1;
     return score;
   };
 
-  return english
+  return filtered
     .sort((a, b) => scoreVoice(b) - scoreVoice(a) || a.name.localeCompare(b.name))
     .slice(0, 8)
     .map((voice) => ({
@@ -120,18 +129,27 @@ function getPreferredEnglishVoices(): NarratorVoice[] {
     }));
 }
 
-export function useSpeechBrief() {
+export function useSpeechBrief(lang: Language = 'en') {
   const [isSupported] = useState<boolean>(checkSpeechSupport);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(-1);
   const [rate, setRate] = useState<PlaybackRate>(1);
-  const [voices, setVoices] = useState<NarratorVoice[]>(() => getPreferredEnglishVoices());
+  const [voicesVersion, setVoicesVersion] = useState(0);
   const [selectedVoiceURI, setSelectedVoiceURI] = useState<string>(
     () => readStorageValue(VOICE_STORAGE_KEY) ?? '',
   );
   const [queue, setQueue] = useState<SpeechQueueItem[]>([]);
   const [mode, setMode] = useState<'digest' | 'article' | null>(null);
+
+  const voices = useMemo(() => {
+    // Re-evaluate when browser fires `voiceschanged` (voicesVersion increments) or lang toggles.
+    void voicesVersion;
+    return getPreferredVoices(lang);
+  }, [lang, voicesVersion]);
+
+  const langRef = useRef<Language>(lang);
+  const prevLangRef = useRef<Language>(lang);
 
   const sessionRef = useRef(0);
   const queueRef = useRef<SpeechQueueItem[]>([]);
@@ -165,6 +183,20 @@ export function useSpeechBrief() {
     resetState();
   }, [resetState]);
 
+  useEffect(() => {
+    langRef.current = lang;
+    if (prevLangRef.current !== lang) {
+      prevLangRef.current = lang;
+      // Stop any active narration cleanly when switching languages so audio never
+      // keeps reading the previous language's queue with the wrong voice.
+      sessionRef.current += 1;
+      cancelSpeechCleanly();
+      if (isPlayingRef.current || isPausedRef.current || queueRef.current.length > 0) {
+        queueMicrotask(resetState);
+      }
+    }
+  }, [lang, resetState]);
+
   const speakChunkRef = useRef<
     (itemIndex: number, chunkIdx: number, sessionId: number, overrideRate?: PlaybackRate) => void
   >(() => {});
@@ -196,15 +228,30 @@ export function useSpeechBrief() {
       const utterance = new window.SpeechSynthesisUtterance(chunks[chunkIdx]);
       utterance.rate = overrideRate ?? rateRef.current;
 
+      const activeLang = langRef.current;
       const targetURI = selectedVoiceURIRef.current;
-      const chosenVoice = targetURI
-        ? window.speechSynthesis.getVoices().find((v) => v.voiceURI === targetURI)
+      const allVoices = window.speechSynthesis.getVoices();
+      const matchesLang = (voice: SpeechSynthesisVoice) =>
+        activeLang === 'hi'
+          ? /^hi([-_]|$)/i.test(voice.lang || '')
+          : /^en([-_]|$)/i.test(voice.lang || '');
+      const explicitVoice = targetURI
+        ? allVoices.find((v) => v.voiceURI === targetURI)
         : undefined;
-      if (chosenVoice) {
-        utterance.voice = chosenVoice;
-        utterance.lang = chosenVoice.lang || 'en-US';
+      const preferredList = getPreferredVoices(activeLang);
+      const topRankedVoice = preferredList[0]
+        ? allVoices.find((v) => v.voiceURI === preferredList[0].voiceURI)
+        : undefined;
+      const preferredVoice =
+        explicitVoice && matchesLang(explicitVoice)
+          ? explicitVoice
+          : topRankedVoice;
+
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+        utterance.lang = preferredVoice.lang || (activeLang === 'hi' ? 'hi-IN' : 'en-US');
       } else {
-        utterance.lang = 'en-US';
+        utterance.lang = activeLang === 'hi' ? 'hi-IN' : 'en-US';
       }
 
       currentIndexRef.current = itemIndex;
@@ -331,7 +378,7 @@ export function useSpeechBrief() {
     if (!checkSpeechSupport()) return;
 
     const handleVoicesChanged = () => {
-      setVoices(getPreferredEnglishVoices());
+      setVoicesVersion((v) => v + 1);
     };
 
     const handleUnload = () => {

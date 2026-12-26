@@ -130,22 +130,28 @@ export function createHealthScene(): ProceduralSceneHandle {
   bead.add(beadHalo);
 
   let scrollPhase = 0;
+  let ringWavePhase = 0;
+  let ringSpinPhase = 0;
+  let beadPhase = 0;
 
   return {
     group,
-    update({ elapsed, delta, audioBoost, readProgress }) {
+    update({ delta, audioBoost, readProgress }) {
       const cadence = 1 + audioBoost * 0.95;
       const glow = 1 + readProgress * 0.3 + audioBoost * 0.28;
       scrollPhase += delta * 0.42 * cadence;
+      ringWavePhase += delta * 2.1 * cadence;
+      ringSpinPhase += delta * 0.15 * cadence;
+      beadPhase = (beadPhase + delta * 0.36 * cadence) % 1;
 
       // Update vitality rings
       rings.forEach(({ mesh, mat, baseOpacity }, idx) => {
-        const wave = Math.sin(elapsed * 2.1 * cadence - idx * 0.85);
+        const wave = Math.sin(ringWavePhase - idx * 0.85);
         const scale = 1 + wave * (0.06 + audioBoost * 0.05);
         mesh.scale.setScalar(scale);
         mat.opacity = Math.min(0.95, baseOpacity * glow * (0.85 + 0.15 * wave));
       });
-      ringRig.rotation.z = elapsed * 0.15 * cadence;
+      ringRig.rotation.z = ringSpinPhase;
 
       // Update ECG ribbon strands in place (zero per-frame allocations)
       for (const strand of strands) {
@@ -161,7 +167,7 @@ export function createHealthScene(): ProceduralSceneHandle {
       }
 
       // Position pulse bead along the primary strand
-      const beadU = (elapsed * 0.36 * cadence) % 1;
+      const beadU = beadPhase;
       const beadEnv = Math.sin(beadU * Math.PI);
       const beadX = (beadU - 0.5) * width;
       const beadY = ecgAmplitude(beadU * 1.15 - scrollPhase) * (0.95 * beadEnv + 0.05) * 0.92;

@@ -143,6 +143,15 @@ export function readSavedItems(key: string): NewsItem[] {
           : [],
         sourceName: typeof item.sourceName === 'string' ? item.sourceName : 'Publisher',
         sourceUrl: safeUrl,
+        ...(typeof item.author === 'string' && item.author.trim()
+          ? { author: item.author.trim() }
+          : {}),
+        ...(typeof item.licenseName === 'string' && item.licenseName.trim()
+          ? { licenseName: item.licenseName.trim() }
+          : {}),
+        ...(typeof item.licenseUrl === 'string' && sanitizeExternalUrl(item.licenseUrl)
+          ? { licenseUrl: sanitizeExternalUrl(item.licenseUrl)! }
+          : {}),
         publishedAt: typeof item.publishedAt === 'string' ? item.publishedAt : '',
         ...(typeof item.publishedAtIso === 'string'
           ? { publishedAtIso: item.publishedAtIso }
@@ -153,6 +162,30 @@ export function readSavedItems(key: string): NewsItem[] {
           ? { weightage: item.weightage }
           : {}),
         ...(typeof item.pinnedUntil === 'string' ? { pinnedUntil: item.pinnedUntil } : {}),
+        ...(item.hi &&
+        typeof item.hi === 'object' &&
+        typeof item.hi.title === 'string' &&
+        typeof item.hi.summary === 'string'
+          ? {
+              hi: {
+                title: item.hi.title,
+                summary: item.hi.summary,
+                keyTakeaways: Array.isArray(item.hi.keyTakeaways)
+                  ? item.hi.keyTakeaways.filter((t): t is string => typeof t === 'string')
+                  : [],
+                ...(Array.isArray(item.hi.fullContent)
+                  ? {
+                      fullContent: item.hi.fullContent.filter(
+                        (p): p is string => typeof p === 'string',
+                      ),
+                    }
+                  : {}),
+                ...(typeof item.hi.impactLabel === 'string'
+                  ? { impactLabel: item.hi.impactLabel }
+                  : {}),
+              },
+            }
+          : {}),
       });
     }
 

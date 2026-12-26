@@ -1,4 +1,13 @@
 import type { CategoryMeta, NewsItem } from '@/data/dailyBriefing';
+import {
+  UI_COPY,
+  formatLocalizedDateLabel,
+  formatLocalizedEdition,
+  formatLocalizedUpdatedAt,
+  getLocalizedCategory,
+  getLocalizedStory,
+  type Language,
+} from '@/i18n';
 import { PauseIcon, PlayIcon } from '@/components/Icons';
 import { cn } from '@/lib/utils';
 
@@ -14,6 +23,7 @@ interface EditionTickerProps {
   totalBriefs: number;
   domainSnapshots: DomainSnapshot[];
   tickerPaused: boolean;
+  lang: Language;
   onToggleTickerPause: () => void;
   onSelectStory: (story: NewsItem) => void;
 }
@@ -25,9 +35,11 @@ export function EditionTicker({
   totalBriefs,
   domainSnapshots,
   tickerPaused,
+  lang,
   onToggleTickerPause,
   onSelectStory,
 }: EditionTickerProps) {
+  const t = UI_COPY[lang];
   return (
     <>
       {/* Top Edition Dateline Bar */}
@@ -36,15 +48,15 @@ export function EditionTicker({
           <div className="flex items-center gap-2.5">
             <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]" />
             <span className="font-mono-label font-medium tracking-[0.06em] text-white uppercase">
-              {dateLabel}
+              {formatLocalizedDateLabel(dateLabel, lang)}
             </span>
             <span className="hidden text-indigo-300/50 sm:inline">/</span>
             <span className="font-mono-label hidden tracking-wide text-slate-200/90 sm:inline">
-              {editionNumber}
+              {formatLocalizedEdition(editionNumber, lang)}
             </span>
           </div>
           <div className="font-mono-label text-[11px] text-slate-200/90">
-            {updatedAt} · {totalBriefs} Briefs
+            {formatLocalizedUpdatedAt(updatedAt, lang)} · {totalBriefs} {t.briefs}
           </div>
         </div>
       </div>
@@ -53,7 +65,7 @@ export function EditionTicker({
       <div className="overflow-hidden border-b border-[var(--ax-border)] bg-[var(--ax-surface-muted)] text-zinc-800 dark:text-zinc-200">
         <div className="mx-auto flex max-w-7xl items-center">
           <div className="font-mono-label z-10 shrink-0 border-r border-[var(--ax-border)] bg-gradient-to-b from-[#1e3a8a] to-[#172554] px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] text-white uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] sm:px-4 dark:from-indigo-600 dark:to-indigo-700">
-            Latest
+            {t.latest}
           </div>
           <div className="ticker-viewport no-scrollbar relative flex-1 overflow-hidden py-1.5">
             <div
@@ -70,38 +82,46 @@ export function EditionTicker({
                 tickerPaused && 'animate-ticker-paused',
               )}
             >
-              {domainSnapshots.map(({ category, story }) => (
-                <button
-                  key={story.id}
-                  type="button"
-                  onClick={() => onSelectStory(story)}
-                  className="inline-flex cursor-pointer items-center gap-2 text-xs text-stone-700 transition hover:text-stone-950 focus-visible:underline focus-visible:outline-none dark:text-slate-200 dark:hover:text-white"
-                >
-                  <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', category.dotClass)} />
-                  <span className="font-mono-label text-[10px] font-semibold tracking-[0.08em] text-stone-600 uppercase dark:text-indigo-300">
-                    {category.shortLabel}
-                  </span>
-                  <span className="font-medium">{story.title}</span>
-                  <span className="ml-4 text-stone-400 dark:text-slate-600">|</span>
-                </button>
-              ))}
-              <div aria-hidden="true" className="ticker-duplicate flex items-center gap-8 whitespace-nowrap">
-                {domainSnapshots.map(({ category, story }) => (
+              {domainSnapshots.map(({ category, story }) => {
+                const localizedCat = getLocalizedCategory(category, lang);
+                const localizedStory = getLocalizedStory(story, lang);
+                return (
                   <button
-                    key={`${story.id}-dup`}
+                    key={story.id}
                     type="button"
-                    tabIndex={-1}
                     onClick={() => onSelectStory(story)}
-                    className="inline-flex cursor-pointer items-center gap-2 text-xs text-stone-700 transition hover:text-stone-950 dark:text-slate-200 dark:hover:text-white"
+                    className="inline-flex cursor-pointer items-center gap-2 text-xs text-stone-700 transition hover:text-stone-950 focus-visible:underline focus-visible:outline-none dark:text-slate-200 dark:hover:text-white"
                   >
                     <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', category.dotClass)} />
                     <span className="font-mono-label text-[10px] font-semibold tracking-[0.08em] text-stone-600 uppercase dark:text-indigo-300">
-                      {category.shortLabel}
+                      {localizedCat.shortLabel}
                     </span>
-                    <span className="font-medium">{story.title}</span>
+                    <span className="font-medium">{localizedStory.title}</span>
                     <span className="ml-4 text-stone-400 dark:text-slate-600">|</span>
                   </button>
-                ))}
+                );
+              })}
+              <div aria-hidden="true" className="ticker-duplicate flex items-center gap-8 whitespace-nowrap">
+                {domainSnapshots.map(({ category, story }) => {
+                  const localizedCat = getLocalizedCategory(category, lang);
+                  const localizedStory = getLocalizedStory(story, lang);
+                  return (
+                    <button
+                      key={`${story.id}-dup`}
+                      type="button"
+                      tabIndex={-1}
+                      onClick={() => onSelectStory(story)}
+                      className="inline-flex cursor-pointer items-center gap-2 text-xs text-stone-700 transition hover:text-stone-950 dark:text-slate-200 dark:hover:text-white"
+                    >
+                      <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', category.dotClass)} />
+                      <span className="font-mono-label text-[10px] font-semibold tracking-[0.08em] text-stone-600 uppercase dark:text-indigo-300">
+                        {localizedCat.shortLabel}
+                      </span>
+                      <span className="font-medium">{localizedStory.title}</span>
+                      <span className="ml-4 text-stone-400 dark:text-slate-600">|</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -109,8 +129,8 @@ export function EditionTicker({
             type="button"
             onClick={onToggleTickerPause}
             aria-pressed={tickerPaused}
-            aria-label={tickerPaused ? 'Play headlines ticker' : 'Pause headlines ticker'}
-            title={tickerPaused ? 'Play headlines ticker' : 'Pause headlines ticker'}
+            aria-label={tickerPaused ? t.playTicker : t.pauseTicker}
+            title={tickerPaused ? t.playTicker : t.pauseTicker}
             className="z-10 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center border-l border-stone-200/90 bg-stone-100 text-stone-700 transition hover:bg-stone-200 hover:text-stone-950 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none sm:w-8 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             {tickerPaused ? (

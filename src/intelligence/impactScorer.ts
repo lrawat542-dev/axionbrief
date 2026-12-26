@@ -51,30 +51,6 @@ function scoreRecency(publishedAtIso: string | undefined, nowMs: number): Impact
   return null;
 }
 
-function scoreBriefingDepth(item: NewsItem): ImpactFactor {
-  const paragraphs = item.fullContent?.length ?? 0;
-  const fullChars = (item.fullContent ?? []).join(' ').length;
-  const hasTakeaways = (item.keyTakeaways?.length ?? 0) > 0;
-
-  let points = 2;
-  let label = 'Headline summary';
-  if (paragraphs >= 4 && fullChars >= 1400) {
-    points = 14;
-    label = 'In-depth brief';
-  } else if (paragraphs >= 2 && fullChars >= 500) {
-    points = 10;
-    label = 'Multi-paragraph brief';
-  } else if (item.summary.length >= 140) {
-    points = 6;
-    label = 'Standard summary';
-  }
-
-  if (hasTakeaways) {
-    points = Math.min(16, points + 2);
-  }
-  return { label, points };
-}
-
 export function scoreAllStories(
   items: NewsItem[],
   connections: CrossDomainConnection[],
@@ -128,11 +104,9 @@ export function scoreAllStories(
     if (crossBeatCount > 0) {
       factors.push({
         label: `Links ${crossBeatCount} other ${crossBeatCount === 1 ? 'beat' : 'beats'}`,
-        points: Math.min(16, crossBeatCount * 6),
+        points: Math.min(18, crossBeatCount * 6),
       });
     }
-
-    factors.push(scoreBriefingDepth(item));
 
     const rawSum = factors.reduce((sum, f) => sum + f.points, 0);
     const score = Math.max(0, Math.min(100, Math.round(rawSum)));

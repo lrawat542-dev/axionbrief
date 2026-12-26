@@ -1,4 +1,5 @@
 import { LayoutGrid } from 'lucide-react';
+import { UI_COPY, type Language } from '@/i18n';
 import {
   BookmarkIcon,
   HeadphonesIcon,
@@ -17,6 +18,7 @@ interface MobileBottomNavProps {
   isDigestActive: boolean;
   isSpeechPlaying: boolean;
   darkMode: boolean;
+  lang: Language;
   onSelectAll: () => void;
   onToggleSaved: () => void;
   onListenDigest: () => void;
@@ -31,11 +33,13 @@ export function MobileBottomNav({
   isDigestActive,
   isSpeechPlaying,
   darkMode,
+  lang,
   onSelectAll,
   onToggleSaved,
   onListenDigest,
   onToggleTheme,
 }: MobileBottomNavProps) {
+  const t = UI_COPY[lang];
   return (
     <nav
       aria-label="Mobile navigation"
@@ -54,7 +58,7 @@ export function MobileBottomNav({
           )}
         >
           <LayoutGrid className="h-4 w-4" />
-          <span>All</span>
+          <span>{t.navAll}</span>
         </button>
 
         <button
@@ -76,7 +80,7 @@ export function MobileBottomNav({
               </span>
             )}
           </div>
-          <span>Saved</span>
+          <span>{t.saved}</span>
         </button>
 
         <button
@@ -100,7 +104,7 @@ export function MobileBottomNav({
           ) : (
             <HeadphonesIcon className="h-4 w-4" />
           )}
-          <span>{isDigestActive && isSpeechPlaying ? 'Pause' : 'Listen'}</span>
+          <span>{isDigestActive && isSpeechPlaying ? t.pause : t.listen}</span>
         </button>
 
         <button
@@ -110,7 +114,7 @@ export function MobileBottomNav({
           className="flex cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold text-stone-600 transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none dark:text-slate-400"
         >
           {darkMode ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
-          <span>{darkMode ? 'Light' : 'Dark'}</span>
+          <span>{darkMode ? t.navLight : t.navDark}</span>
         </button>
       </div>
     </nav>

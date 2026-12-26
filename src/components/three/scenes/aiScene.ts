@@ -152,18 +152,23 @@ export function createAiScene(): ProceduralSceneHandle {
     });
   }
 
+  let breathPhase = 0;
+  let tiltPhase = 0;
+
   return {
     group,
-    update({ elapsed, delta, audioBoost, readProgress }) {
+    update({ delta, audioBoost, readProgress }) {
       const cadence = 1 + audioBoost * 1.15;
       const glow = 1 + readProgress * 0.35 + audioBoost * 0.25;
+      breathPhase += delta * 1.8 * cadence;
+      tiltPhase += delta * 0.35;
 
       constellation.rotation.y += delta * 0.18 * cadence;
-      constellation.rotation.x = Math.sin(elapsed * 0.35) * 0.12;
+      constellation.rotation.x = Math.sin(tiltPhase) * 0.12;
       outerCore.rotation.y -= delta * 0.28 * cadence;
       outerCore.rotation.z += delta * 0.14 * cadence;
       innerCore.rotation.x += delta * 0.36 * cadence;
-      const breathe = 1 + Math.sin(elapsed * 1.8 * cadence) * (0.04 + audioBoost * 0.05);
+      const breathe = 1 + Math.sin(breathPhase) * (0.04 + audioBoost * 0.05);
       innerCore.scale.setScalar(breathe);
 
       outerCoreMat.opacity = Math.min(0.85, 0.36 * glow);
