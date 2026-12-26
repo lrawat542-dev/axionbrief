@@ -105,7 +105,7 @@ export const CATEGORIES: CategoryMeta[] = [
 export const DAILY_EDITION: DailyEdition = {
   "dateLabel": "Saturday, December 26, 2026",
   "editionNumber": "Edition #360",
-  "updatedAt": "Updated 12:14 PM IST",
+  "updatedAt": "Updated 1:19 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -240,37 +240,19 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
-      "id": "health-a02b754497",
+      "id": "health-de3713dd02",
       "category": "health",
-      "title": "The effects of physical activity calorie equivalent labelling on hot beverage vending machine transactions in consumers: A stepped-wedge cluster randomised trial",
-      "summary": "Interventions to reduce overconsumption of energy are a key strategy to decrease obesity rates. Nutrition labels in out-of-home settings may be one way to achieve this. Evidence indicates that the impact of nutrition...",
+      "title": "Association between public-private mix tuberculosis nurse density and community-level tuberculosis incidence rate in South Korea: an ecological cross-sectional study",
+      "summary": "South Korea has implemented the public–private mix (PPM) tuberculosis (TB) control program centered on PPM TB nurses to reduce the TB burden; however, evidence on the association between PPM TB nurse density and...",
       "fullContent": [
-        "Interventions to reduce overconsumption of energy are a key strategy to decrease obesity rates. Nutrition labels in out-of-home settings may be one way to achieve this. Evidence indicates that the impact of nutrition labelling on kilocalories purchased is small, which may be because consumers find it difficult to understand the meaning of calorie information. Presenting calorie information in a more understandable way, specifically as a physical activity calorie equivalent (PACE), may have a greater impact on consumer choices. We assessed the effects of PACE labelling on consumers’ choice of hot beverages (e.g., cappuccino, hot chocolate, and americano) from vending machines compared to no labelling.",
-        "A stepped-wedge cluster randomised trial was conducted where PACE labelling was placed on hot beverage vending machines in public buildings on a large university campus. Buildings (clusters of vending machines) were randomly allocated to one of eight cluster sequences over 34 weeks. The sequence dictated the duration for which building clusters displayed PACE labelling on the vending machines. The total intervention period lasted up to 24 weeks. The primary outcome was the average number of calories per hot beverage transaction and mixed effects linear regression with an identity link was used to estimate the mean difference. Pre-specified subgroup analyses tested the effects of type of building, number of vending machines in a cluster, and average baseline mocha transactions per cluster (most calorific hot beverage) on the primary outcome. Trial registration: ClinicalTrials.gov Identifier: NCT06072300. Based on 377,589 transactions from 39 vending machines in 25 buildings, PACE labelling did not significantly reduce average calories per hot beverage transaction (−1.02, 95% CI: −3.75 to 1.72, P = 0.467), total number of transactions (IRR: 1.00, 95% CI: −0.87 to 1.15, P = 0.988) or total number of high calorie transactions (IRR: 0.99, 95% CI: 0.86 to 1.15, P = 0.925). Subgroup analyses showed no evidence of an interaction by number of vending machines in a cluster ( P -value for interaction test p = 0.503), or average baseline mocha transactions per cluster ( P = 0.235), but indicated effects might vary by building type ( P < 0.001). The study took place on a university campus which may limit the generalisability of the results.",
-        "In the primary analysis, there was no evidence that PACE labelling significantly reduced average number of calories per hot beverage transaction from vending machines."
+        "South Korea has implemented the public–private mix (PPM) tuberculosis (TB) control program centered on PPM TB nurses to reduce the TB burden; however, evidence on the association between PPM TB nurse density and community-level TB incidence rate remains limited. This study investigated this association and whether it differed by region type in South Korea.",
+        "In this ecological cross-sectional study, regional data from 229 administrative regions in South Korea were analyzed. Welch’s t-tests compared TB epidemiological indicators by PPM TB nurse deployment. Multiple linear regression analyses with an interaction term examined whether the association between PPM TB nurse density and TB incidence rate differed by region type. Population density, the public assistance recipient rate, and the proportion of the population aged ≥65 years were included as covariates. A sensitivity analysis used the new TB incidence rate as the outcome.",
+        "In unadjusted comparisons, regions with PPM TB nurse deployment had lower TB incidence rate, new TB incidence rate, and TB mortality rate than those without deployment. However, in the fully adjusted model, PPM TB nurse density was not significantly associated with TB incidence rate in metropolitan regions (B = −0.740, 95% CI [−3.392, 1.911]), and the interaction between PPM TB nurse density and region type was not statistically significant (B = −1.015, 95% CI [−7.462, 5.431]). The proportion of the population aged ≥65 years remained positively associated with TB incidence rate and new TB incidence rate.",
+        "PPM TB nurse density was not significantly associated with community-level TB incidence rate in either metropolitan or non-metropolitan regions after adjustment, with no evidence that this association differed by region type. The potential relevance of population age structure to PPM TB workforce planning in South Korea warrants further evaluation."
       ],
       "keyTakeaways": [],
-      "sourceName": "PLOS Medicine",
-      "sourceUrl": "https://journals.plos.org/plosmedicine/article?id=10.1371%2Fjournal.pmed.1005314",
-      "publishedAt": "Dec 18, 2026",
-      "publishedAtIso": "2026-12-18T14:00:00.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Public Health",
-      "weightage": "standard"
-    },
-    {
-      "id": "health-5750067770",
-      "category": "health",
-      "title": "'Vaccination protects against infection, just as fencing protects a mustard field from cattle': Exploring parental decision-making for participation in a phase III paediatric vaccine trial in Nepal",
-      "summary": "Paediatric vaccine trials are essential for generating age-specific evidence, but there are few studies from low-and-middle-income countries on how parents/guardians make participation decisions. Understanding these...",
-      "fullContent": [
-        "Paediatric vaccine trials are essential for generating age-specific evidence, but there are few studies from low-and-middle-income countries on how parents/guardians make participation decisions. Understanding these decision-making processes is important for improving paediatric trial acceptability.",
-        "This qualitative study explored parental decision-making regarding vaccine uptake in a phase III, paediatric typhoid vaccine trial in Lalitpur, Nepal. Ten focus group discussions (n = 60) and 23 semi-structured interviews were conducted between September 2022 and September 2023 with parents/guardians of the trial participants and adult trial participants after unblinding and crossover vaccination.",
-        "Interviews and discussions were conducted in Nepali, transcribed and translated for analysis in NVivo using a reflexive thematic approach. Partial understanding of trial procedures, particularly blinding and randomisation, contributed to uncertainty and perceptions of experimentation. Trust in community health volunteers, study team and participating institutions, together with community engagement and follow-up support, shaped how participants interpreted trial information. Participants’ decisions during the unblinding and crossover vaccination reflected an evolving understanding of the trial, shaped by earlier vaccination experiences, follow-up contact and access to trial-related healthcare services. Social networks of family members, neighbours, health professionals and media narratives also influenced continued participation and trial vaccine uptake. Practical considerations such as convenient access to vaccination, familiarity with health institutions and free vaccines together with healthcare services further shaped decision-making. Decision-making in paediatric vaccine trials is dynamic and continues to evolve after enrolment. Future trials should support this through ongoing communication about trial procedures and sustained community engagement."
-      ],
-      "keyTakeaways": [],
-      "sourceName": "PLOS Global Public Health",
-      "sourceUrl": "https://journals.plos.org/globalpublichealth/article?id=10.1371%2Fjournal.pgph.0007535",
+      "sourceName": "PLOS ONE",
+      "sourceUrl": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0364957",
       "publishedAt": "Dec 23, 2026",
       "publishedAtIso": "2026-12-23T14:00:00.000Z",
       "readTime": "1 min read",
@@ -278,19 +260,40 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
-      "id": "health-599b91bef8",
+      "id": "health-1e380b8018",
       "category": "health",
-      "title": "Re-engaging men in HIV care: Lessons from the IDEaL trial",
-      "summary": "The Identifying Efficient Linkage Strategies for Men (IDEaL) trial shows that re-engaging men in HIV care may depend less on where antiretroviral therapy is delivered and more on how men seeking care are received...",
+      "title": "Strategies to promote healthy lifestyle in faith-based organisations: A systematic review",
+      "summary": "Faith-based organisations serving ethnic minorities often integrate health promotion in their activities. However, their effectiveness remains underexplored. We aimed to assess the evidence on healthy lifestyles...",
       "fullContent": [
-        "The Identifying Efficient Linkage Strategies for Men (IDEaL) trial shows that re-engaging men in HIV care may depend less on where antiretroviral therapy is delivered and more on how men seeking care are received. Starting with counselling, escalating support only when needed, and planning transitions could help guide programs to maximise engagement as funding becomes scarce.",
-        "In this Perspective, Kombatende Sikombe and Aaloke Mody discuss how results from the IDEaL trial demonstrate that re-engaging men in HIV care may depend less on where antiretroviral therapy is delivered and more on how men seeking care are received."
+        "Faith-based organisations serving ethnic minorities often integrate health promotion in their activities. However, their effectiveness remains underexplored. We aimed to assess the evidence on healthy lifestyles strategies within faith-based organisations serving ethnic minorities.",
+        "Databases were systematically searched from January 2014 to October 2024 and updated in December 2025. Randomised controlled trials (RCTs) and non-randomised controlled trials (non-RCTs) investigating healthy lifestyle interventions for adults delivered in faith-based organisations where at least 90% of the participants identified as ethnic minorities were included. Two reviewers independently screened, selected and evaluated the quality of the studies. Only studies published in English were included, with no geographic restriction applied to the search.",
+        "Twenty-five studies (12 RCTs and 13 non-RCTs) involving 4784 participants were included. All RCTs and eleven non-RCTs reported a statistically significant change in an outcome. Intervention components were very diverse. Overall, 88% of interventions reported success in improving health screening behaviour, 69% reported increased physical activity, 67% reported increased diet quality, 64% reported success in reducing weight, 50% reported decreased blood glucose and 29% reported decreased blood pressure.",
+        "Faith-based organisations health promotion interventions incorporating educational, physical activity, self-management, and healthy eating and screening strategies can contribute to achieving health behaviour changes in ethnic minority groups and consequently reduce health disparities. Quality of evidence was low and highlights the need for high quality studies and future evaluation of specific intervention component effect."
       ],
       "keyTakeaways": [],
-      "sourceName": "PLOS Medicine",
-      "sourceUrl": "https://journals.plos.org/plosmedicine/article?id=10.1371%2Fjournal.pmed.1005294",
-      "publishedAt": "Dec 18, 2026",
-      "publishedAtIso": "2026-12-18T14:00:00.000Z",
+      "sourceName": "PLOS ONE",
+      "sourceUrl": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0364859",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T14:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Public Health",
+      "weightage": "standard"
+    },
+    {
+      "id": "health-42c4564ac2",
+      "category": "health",
+      "title": "Operationalizing the Triple Helix for agricultural-engineering integration in vocational education: An implementation case from China",
+      "summary": "Smart agriculture increasingly requires vocational graduates capable of integrating agricultural knowledge with engineering systems and digital technologies, yet vocational institutions often face fragmented...",
+      "fullContent": [
+        "Smart agriculture increasingly requires vocational graduates capable of integrating agricultural knowledge with engineering systems and digital technologies, yet vocational institutions often face fragmented curricula, uneven industry participation, and insufficient coordination among government, industry, and university.",
+        "This study examines how the Triple Helix framework was operationalized in the Intelligent Control Technology programme at Wenzhou Vocational College of Science and Technology (WZVCST), China.",
+        "A single-institution, implementation-oriented case-study design was adopted, covering two consecutive programme cohorts: the 2023 cohort (n = 120), representing the pre-reform period, and the 2024 cohort (n = 120), representing the post-reform period. Institutional indicators were derived from administrative and programme-review records, while stakeholder consultations and observations of training activities were used as contextual evidence to document implementation processes. The reform operationalized Government–Industry–University (GIU) collaboration through a “Three-Teacher, Three-Mode” mentoring mechanism, an integrated curriculum architecture, and enterprise-supported practice arrangements. Following implementation, the proportion of agriculture-contextualized course content increased from 25% to 55%, the “1 + X” certificate attainment rate from 65% to 92%, the agriculture-related employment rate from 45% to 78%, and the proportion of “dual-qualified” teachers from 60% to 100%; the number of cooperative enterprises increased from 12 to 35 and co-built training bases from 5 to 12. These findings provide preliminary evidence that the Triple Helix framework can offer a structured mechanism for coordinating curriculum reform, faculty development, and industry participation in agricultural-engineering vocational education. Because the study is based on a single institution and a before-after comparison without a contemporaneous control group, the observed changes should be interpreted as context-specific rather than as causal estimates. The study contributes an implementation-oriented reference for adapting Triple Helix collaboration to vocational education in agriculture-related fields."
+      ],
+      "keyTakeaways": [],
+      "sourceName": "PLOS ONE",
+      "sourceUrl": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0364825",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T14:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Public Health",
       "weightage": "standard"
@@ -449,27 +452,27 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
-      "id": "india-7b2609ba22",
+      "id": "india-365b10f542",
       "category": "india",
-      "title": "PM Modi to chair sixth National Conference of Chief Secretaries in Delhi Today",
-      "summary": "Prime Minister Narendra Modi will chair the sixth National Conference of Chief Secretaries in New Delhi on December 26 and 27, with discussions focusing on strengthening Centre-State cooperation and accelerating...",
+      "title": "MP: BJP chief Nitin Nabin offers prayers at Vankhandeshwar temple ahead of Jan Ashirwad Yatra launch in Jhansi",
+      "summary": "Bharatiya Janata Party (BJP) national president Nitin Nabin on Saturday offered prayers at Shri Vankhandeshwar Mahadev Temple in Datia, Madhya Pradesh, ahead of launching the party’s Kanpur-Bundelkhand Jan Ashirwad...",
       "fullContent": [
-        "Prime Minister Narendra Modi will chair the sixth National Conference of Chief Secretaries in New Delhi on December 26 and 27, with discussions focusing on strengthening Centre-State cooperation and accelerating India’s development priorities under the vision of Viksit Bharat @2047.",
-        "The two-day conference will bring together the Centre, States and Union Territories to develop a common agenda, encourage the exchange of best practices and promote inclusive and sustainable growth. The initiative is guided by the Prime Minister’s vision of cooperative federalism.",
-        "Following consultations among Central Ministries and Departments, NITI Aayog, States and Union Territories, and domain experts, four key themes have been identified for detailed deliberations.",
-        "These include Viksit Rajya for Viksit Bharat @2047; Mining for Economic Growth and Stronger State Finances; Technology in Governance; and Accelerating Linear Infrastructure Projects: Good Practices and New Ideas. Discussions will also cover specific priority objectives identified by each State and Union Territory for achieving the Viksit Bharat vision.",
-        "A special session will focus on the role of States in taking full advantage of Free Trade Agreements (FTAs). The discussions are expected to examine how States can leverage trade agreements to expand economic opportunities and strengthen their development prospects.",
-        "Other special sessions will deliberate on the promotion of piped natural gas, the PM SETU Scheme, and innovative measures to prevent the diversion of fertilisers for non-agricultural use.",
-        "The conference will also discuss reimagining incentives and promoting fair inter-State competition, the second phase of deregulation, and progress towards Aatmanirbharta. The discussions on self-reliance will particularly focus on progress in identifying 100 items for indigenisation.",
-        "In addition, focused deliberations over meals will be organised on two themes: Waste to Wealth: Scaling GOBARdhan and Nasha Mukt Bharat.",
-        "The National Conference of Chief Secretaries was initiated by Prime Minister Modi in 2022 as a platform to strengthen coordination between the Centre and States. Its first edition was held in Dharamshala in June 2022, followed by the second conference in New Delhi in January 2023. Since then, the conference has been organised annually in New Delhi in December.",
-        "Chief Secretaries and senior officials from all States and Union Territories, along with domain experts, will participate in the sixth edition."
+        "Bharatiya Janata Party (BJP) national president Nitin Nabin on Saturday offered prayers at Shri Vankhandeshwar Mahadev Temple in Datia, Madhya Pradesh, ahead of launching the party’s Kanpur-Bundelkhand Jan Ashirwad Yatra from Jhansi in Uttar Pradesh, ahead of the 2027 Assembly elections.",
+        "After offering prayers, Nabin said he had sought the blessings of Maa Datia and expressed hope that the yatra would begin with her blessings.",
+        "“I have sought the blessings of Maa Datia, and with her blessings, the Jan Ashirwad Yatra is beginning. Three yatras were flagged off yesterday, and another yatra is being launched from Jhansi today,” he said.",
+        "He said he had prayed for good health and strength to work towards the country’s development with a spirit of service.",
+        "“I prayed to Maa Datia Wali Maharani to bless us with good health and give us the strength to work towards the country’s development with a spirit of service. May Madhya Pradesh, Uttar Pradesh and all other states of the country continue to progress towards becoming developed states.",
+        "This is a highly revered spiritual shrine, and whenever we have sought Maa’s blessings here, we have received new energy and strength to move forward,” he added.",
+        "The BJP’s Kanpur-Bundelkhand Jan Ashirwad Yatra is scheduled to be launched from Mukta Kashi Manch in Jhansi on Saturday. Nabin will address a public meeting at 1:30 pm and flag off the yatra. The yatra is part of the BJP’s outreach ahead of the 2027 Uttar Pradesh Assembly elections.",
+        "The BJP launched its Jan Ashirwad Rally on Saturday with prayers at the renowned Kashi Vishwanath Temple in Uttarkashi, in the presence of BJP National President Nitin Nabin.",
+        "Passing through various assembly constituencies, this yatra will conclude in the Uttarakhand capital, Dehradun, on January 9.",
+        "Additionally, in the Kumaon division, the Jan Ashirwad Yatra will commence on December 27 from the historic Goljyu Devta Temple in Champawat, which the National President is also expected to visit."
       ],
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-to-chair-sixth-national-conference-of-chief-secretaries-in-delhi-on-december-26-27",
+      "sourceUrl": "https://ddnews.gov.in/en/mp-bjp-chief-nitin-nabin-offers-prayers-at-vankhandeshwar-temple-ahead-of-jan-ashirwad-yatra-launch-in-jhansi",
       "publishedAt": "Dec 26, 2026",
-      "publishedAtIso": "2026-12-26T05:34:45.000Z",
+      "publishedAtIso": "2026-12-26T07:21:56.000Z",
       "readTime": "2 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
@@ -501,25 +504,28 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
-      "id": "india-f0814cf4ed",
+      "id": "india-7b2609ba22",
       "category": "india",
-      "title": "Delhi’s minimum temperature climbs 6.7 degrees above normal; rain likely",
-      "summary": "Delhi’s minimum temperature saw an increase on Saturday, with mercury settling several notches above the normal at most stations, as the IMD issued a yellow alert for rain during the day. The minimum temperature at...",
+      "title": "PM Modi to chair sixth National Conference of Chief Secretaries in Delhi Today",
+      "summary": "Prime Minister Narendra Modi will chair the sixth National Conference of Chief Secretaries in New Delhi on December 26 and 27, with discussions focusing on strengthening Centre-State cooperation and accelerating...",
       "fullContent": [
-        "Delhi’s minimum temperature saw an increase on Saturday, with mercury settling several notches above the normal at most stations, as the IMD issued a yellow alert for rain during the day.",
-        "The minimum temperature at Safdarjung, which is representative of the city’s weather, was recorded at 14.2 degrees Celsius, 2.1 degrees higher than Friday and 6.7 degrees higher than the seasonal normal.",
-        "Several weather stations across the city also recorded a similar rise in the minimum temperature, amid cloudy conditions that prevent heat from escaping the earth’s surface during the night, leading to above-normal temperatures.",
-        "Palam recorded a minimum temperature of 13.4 degrees Celsius, 5.5 degrees above normal and one degree higher than Friday, while the Ridge station logged 13.1 degrees Celsius, five degrees above the seasonal average.",
-        "Ayanagar recorded a minimum temperature of 15 degrees Celsius, 8.4 degrees above normal and 2.4 degrees over Friday’s record.",
-        "The India Meteorological Department (IMD) issued a yellow alert for the day, indicating rain.",
-        "“A spell of very light to light rain, accompanied by thunderstorms and lightning, is possible at several places in the city towards evening,” an IMD official said."
+        "Prime Minister Narendra Modi will chair the sixth National Conference of Chief Secretaries in New Delhi on December 26 and 27, with discussions focusing on strengthening Centre-State cooperation and accelerating India’s development priorities under the vision of Viksit Bharat @2047.",
+        "The two-day conference will bring together the Centre, States and Union Territories to develop a common agenda, encourage the exchange of best practices and promote inclusive and sustainable growth. The initiative is guided by the Prime Minister’s vision of cooperative federalism.",
+        "Following consultations among Central Ministries and Departments, NITI Aayog, States and Union Territories, and domain experts, four key themes have been identified for detailed deliberations.",
+        "These include Viksit Rajya for Viksit Bharat @2047; Mining for Economic Growth and Stronger State Finances; Technology in Governance; and Accelerating Linear Infrastructure Projects: Good Practices and New Ideas. Discussions will also cover specific priority objectives identified by each State and Union Territory for achieving the Viksit Bharat vision.",
+        "A special session will focus on the role of States in taking full advantage of Free Trade Agreements (FTAs). The discussions are expected to examine how States can leverage trade agreements to expand economic opportunities and strengthen their development prospects.",
+        "Other special sessions will deliberate on the promotion of piped natural gas, the PM SETU Scheme, and innovative measures to prevent the diversion of fertilisers for non-agricultural use.",
+        "The conference will also discuss reimagining incentives and promoting fair inter-State competition, the second phase of deregulation, and progress towards Aatmanirbharta. The discussions on self-reliance will particularly focus on progress in identifying 100 items for indigenisation.",
+        "In addition, focused deliberations over meals will be organised on two themes: Waste to Wealth: Scaling GOBARdhan and Nasha Mukt Bharat.",
+        "The National Conference of Chief Secretaries was initiated by Prime Minister Modi in 2022 as a platform to strengthen coordination between the Centre and States. Its first edition was held in Dharamshala in June 2022, followed by the second conference in New Delhi in January 2023. Since then, the conference has been organised annually in New Delhi in December.",
+        "Chief Secretaries and senior officials from all States and Union Territories, along with domain experts, will participate in the sixth edition."
       ],
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/delhis-minimum-temperature-climbs-6-7-degrees-above-normal-rain-likely",
+      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-to-chair-sixth-national-conference-of-chief-secretaries-in-delhi-on-december-26-27",
       "publishedAt": "Dec 26, 2026",
-      "publishedAtIso": "2026-12-26T05:19:31.000Z",
-      "readTime": "1 min read",
+      "publishedAtIso": "2026-12-26T05:34:45.000Z",
+      "readTime": "2 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
     }
