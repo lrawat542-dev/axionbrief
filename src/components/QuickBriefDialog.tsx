@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Link2, Maximize2, Minimize2, Pin } from 'lucide-react';
+import { Check, ChevronDown, Link2, Maximize2, Minimize2, Pin } from 'lucide-react';
 import type { CategoryMeta, NewsItem } from '@/data/dailyBriefing';
 import {
   UI_COPY,
@@ -7,8 +7,11 @@ import {
   formatLocalizedShortDate,
   getLocalizedCategory,
   getLocalizedStory,
+  localizeSignalReason,
   type Language,
 } from '@/i18n';
+import { SignalBadge } from '@/components/SignalBadge';
+import { computeSignalScore } from '@/lib/signalScore';
 import {
   BookmarkIcon,
   CategoryIcon,
@@ -49,6 +52,7 @@ interface QuickBriefDialogProps {
   isThisArticleActive: boolean;
   isSpeechPlaying: boolean;
   readerTextSize?: ReaderTextSize;
+  referenceMs?: number;
   lang: Language;
   onClose: () => void;
   onToggleSave: (story: NewsItem) => void;
@@ -65,6 +69,7 @@ export function QuickBriefDialog({
   isThisArticleActive,
   isSpeechPlaying,
   readerTextSize = 'normal',
+  referenceMs,
   lang,
   onClose,
   onToggleSave,
@@ -74,6 +79,7 @@ export function QuickBriefDialog({
 }: QuickBriefDialogProps) {
   const t = UI_COPY[lang];
   const [focusExpanded, setFocusExpanded] = useState(false);
+  const [scoreOpen, setScoreOpen] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const copyLinkTimerRef = useRef<number | null>(null);
 
@@ -114,6 +120,7 @@ export function QuickBriefDialog({
   const isTranslated = Boolean(article && lang === 'hi' && article.hi?.title);
   const localizedArticle = article ? getLocalizedStory(article, lang) : null;
   const localizedCategory = category ? getLocalizedCategory(category, lang) : null;
+  const articleSignal = article ? computeSignalScore(article, referenceMs) : null;
   const normalizeLine = (text: string) =>
     text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const rawParagraphs = localizedArticle
@@ -132,6 +139,7 @@ export function QuickBriefDialog({
       onOpenChange={(open) => {
         if (!open) {
           setFocusExpanded(false);
+          setScoreOpen(false);
           onClose();
         }
       }}
@@ -223,6 +231,54 @@ export function QuickBriefDialog({
                     ) : null}
                     <span className="tabular-nums">{` · ${formatLocalizedReadTime(article.readTime, lang)}`}</span>
                   </DialogDescription>
+                  {articleSignal && (
+                    <div className="pt-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <SignalBadge
+                          score={articleSignal.score}
+                          labelKey={articleSignal.labelKey}
+                          lang={lang}
+                        />
+                        <button
+                          type="button"
+                          aria-expanded={scoreOpen}
+                          aria-controls="signal-score-reasons"
+                          onClick={() => setScoreOpen((v) => !v)}
+                          className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-semibold text-indigo-700 hover:underline focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none dark:text-indigo-400"
+                        >
+                          <span>{t.whyThisScore}</span>
+                          <ChevronDown
+                            className={cn(
+                              'h-3.5 w-3.5 transition-transform',
+                              scoreOpen && 'rotate-180',
+                            )}
+                          />
+                        </button>
+                      </div>
+                      {scoreOpen && (
+                        <ul
+                          id="signal-score-reasons"
+                          className="mt-2 space-y-1 rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-3 text-xs text-stone-700 dark:text-slate-200"
+                        >
+                          {articleSignal.reasons.map((reason, rIdx) => (
+                            <li
+                              key={`${reason.key}-${rIdx}`}
+                              className="flex items-center justify-between gap-2"
+                            >
+                              <span>{localizeSignalReason(reason, lang)}</span>
+                              <span className="font-mono-label shrink-0 font-semibold tabular-nums text-stone-900 dark:text-white">
+                                {reason.key === 'beatBase'
+                                  ? reason.delta.toFixed(1)
+                                  : reason.delta > 0
+                                    ? `+${reason.delta.toFixed(1)}`
+                                    : reason.delta.toFixed(1)}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
                 </DialogHeader>
 
                 {readerParagraphs.map((paragraph, idx) => {

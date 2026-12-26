@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "update-news": "node scripts/fetch-news.mjs",
     "lint": "eslint .",
+    "test": "node --test scripts/fetch-news.test.mjs scripts/intelligence.test.mjs scripts/signal-score.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

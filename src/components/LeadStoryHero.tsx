@@ -20,10 +20,12 @@ import {
   PauseIcon,
   PlayIcon,
 } from '@/components/Icons';
+import { SignalBadge } from '@/components/SignalBadge';
 import { TiltCard } from '@/components/TiltCard';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { computeSignalScore } from '@/lib/signalScore';
 import { cn, sanitizeExternalUrl, splitLeadSentence } from '@/lib/utils';
 
 interface LeadStoryHeroProps {
@@ -117,6 +119,10 @@ export function LeadStoryHero({
     typeof referenceMs === 'number' &&
     Number.isFinite(leadPublishedMs) &&
     referenceMs - leadPublishedMs > 48 * 60 * 60 * 1000;
+  const leadSignal = useMemo(
+    () => computeSignalScore(leadStory, referenceMs),
+    [leadStory, referenceMs],
+  );
 
   return (
     <motion.section
@@ -207,6 +213,14 @@ export function LeadStoryHero({
                   {leadRelativeAge}
                 </span>
               )}
+            </div>
+
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <SignalBadge
+                score={leadSignal.score}
+                labelKey={leadSignal.labelKey}
+                lang={lang}
+              />
             </div>
 
             <h1
@@ -387,6 +401,14 @@ export function LeadStoryHero({
                     <p className="font-editorial line-clamp-2 text-[15px] font-bold leading-snug text-zinc-950 group-hover:text-indigo-700 dark:text-zinc-100 dark:group-hover:text-indigo-400">
                       {localizedStory.title}
                     </p>
+                    <div className="pt-0.5">
+                      <SignalBadge
+                        {...computeSignalScore(story, referenceMs)}
+                        lang={lang}
+                        compact
+                        showMeter={false}
+                      />
+                    </div>
                   </div>
                 </motion.button>
               </li>

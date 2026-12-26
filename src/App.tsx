@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUp, RefreshCw } from 'lucide-react';
+import { ArrowRight, ArrowUp, CalendarClock, RefreshCw, Sparkles } from 'lucide-react';
 import {
   AnimatePresence,
   MotionConfig,
@@ -17,6 +17,9 @@ import {
   type DailyEdition,
   type NewsItem,
 } from '@/data/dailyBriefing';
+import { getUpcomingEvents } from '@/data/upcomingEvents';
+import { TomorrowView } from '@/components/TomorrowView';
+import { computeSignalScore, getSignalRankInt } from '@/lib/signalScore';
 import { AmbientBackdrop } from '@/components/AmbientBackdrop';
 import { AudioBriefCta } from '@/components/AudioBriefCta';
 import { AudioMiniPlayer } from '@/components/AudioMiniPlayer';
@@ -41,6 +44,7 @@ import { Card } from '@/components/ui/card';
 import { useSpeechBrief } from '@/hooks/useSpeechBrief';
 import {
   UI_COPY,
+  formatRelativeAge,
   getLocalizedCategory,
   getLocalizedStory,
   readLanguagePreference,
@@ -106,6 +110,10 @@ export function App() {
   const [activeArticle, setActiveArticle] = useState<NewsItem | null>(null);
   const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [unreadOnly, setUnreadOnly] = useState(false);
+  const [highSignalOnly, setHighSignalOnly] = useState(false);
+  const [sortMode, setSortMode] = useState<'latest' | 'signal'>('latest');
+  const [isTomorrowView, setIsTomorrowView] = useState(false);
+  const [upcomingEventCount] = useState<number>(() => getUpcomingEvents(Date.now()).length);
   const [tickerPaused, setTickerPaused] = useState(false);
   const [copiedDigest, setCopiedDigest] = useState(false);
   const [infoModalOpen, setInfoModalOpen] = useState(false);
@@ -409,13 +417,8 @@ export function App() {
     return edition.items.find((item) => item.id === activeArticle.id) ?? activeArticle;
   }, [activeArticle, edition.items]);
 
-  const leadStory = useMemo(
-    () => edition.items.find((item) => item.featured) ?? edition.items[0],
-    [edition.items],
-  );
-
   // Pure reference timestamp derived from the edition's newest story/dateLabel
-  // so 48h freshness highlighting stays deterministic and React-pure.
+  // so freshness and Signal Score calculations stay deterministic and React-pure.
   const editionReferenceMs = useMemo(() => {
     let newest = 0;
     for (const item of edition.items) {
@@ -428,12 +431,48 @@ export function App() {
     return Number.isFinite(parsedLabel) ? parsedLabel : undefined;
   }, [edition.items, edition.dateLabel]);
 
-  // Shareable GitHub-Pages-safe hash routing (#/category/<id>, #/story/<id>, #/privacy).
+  // Prefer the highest Signal Score among today's stories; otherwise keep existing fallback.
+  const leadStory = useMemo(() => {
+    if (edition.items.length === 0) return undefined;
+    const todayStories = edition.items.filter(
+      (item) => formatRelativeAge(item.publishedAtIso, editionReferenceMs, 'en') === 'Today',
+    );
+    if (todayStories.length > 0) {
+      return [...todayStories].sort(
+        (a, b) =>
+          getSignalRankInt(computeSignalScore(b, editionReferenceMs).score) -
+            getSignalRankInt(computeSignalScore(a, editionReferenceMs).score) ||
+          (Date.parse(b.publishedAtIso ?? '') || 0) -
+            (Date.parse(a.publishedAtIso ?? '') || 0),
+      )[0];
+    }
+    return edition.items.find((item) => item.featured) ?? edition.items[0];
+  }, [edition.items, editionReferenceMs]);
+
+  // Update document.title when #/tomorrow is active.
+  useEffect(() => {
+    if (isTomorrowView) {
+      document.title =
+        lang === 'hi' ? 'कल की झलक — AxionBrief' : 'Tomorrow — AxionBrief';
+    } else {
+      document.title =
+        'AxionBrief — AI, Cyber, Health, Space, World & India News';
+    }
+  }, [isTomorrowView, lang]);
+
+  // Shareable GitHub-Pages-safe hash routing (#/category/<id>, #/story/<id>, #/privacy, #/tomorrow).
   useEffect(() => {
     const validCategories = new Set<string>(CATEGORIES.map((c) => c.id));
     const applyHash = () => {
       const hash = window.location.hash || '';
+      if (hash === '#/tomorrow') {
+        setInfoModalOpen(false);
+        setActiveArticle(null);
+        setIsTomorrowView(true);
+        return;
+      }
       if (hash === '#/privacy') {
+        setIsTomorrowView(false);
         setActiveArticle(null);
         setInfoModalMounted(true);
         setInfoModalTab('privacy');
@@ -442,6 +481,7 @@ export function App() {
       }
       const catMatch = hash.match(/^#\/category\/([a-z0-9-]+)$/i);
       if (catMatch && validCategories.has(catMatch[1].toLowerCase())) {
+        setIsTomorrowView(false);
         setInfoModalOpen(false);
         setShowSavedOnly(false);
         setSelectedCategory(catMatch[1].toLowerCase() as CategoryId);
@@ -461,6 +501,7 @@ export function App() {
         return;
       }
       if (hash === '' || hash === '#' || hash === '#/') {
+        setIsTomorrowView(false);
         setActiveArticle(null);
         setInfoModalOpen(false);
       }
@@ -480,9 +521,11 @@ export function App() {
       ? '#/privacy'
       : activeArticle
         ? `#/story/${encodeURIComponent(activeArticle.id)}`
-        : selectedCategory !== 'all'
-          ? `#/category/${selectedCategory}`
-          : '#/';
+        : isTomorrowView
+          ? '#/tomorrow'
+          : selectedCategory !== 'all'
+            ? `#/category/${selectedCategory}`
+            : '#/';
     const currentHash = window.location.hash || '#/';
     if (currentHash !== desiredHash) {
       const targetUrl =
@@ -491,7 +534,7 @@ export function App() {
           : `${window.location.pathname}${window.location.search}${desiredHash}`;
       window.history.replaceState(null, '', targetUrl);
     }
-  }, [selectedCategory, activeArticle, infoModalOpen, infoModalTab]);
+  }, [selectedCategory, activeArticle, infoModalOpen, infoModalTab, isTomorrowView]);
 
   // Avoid repeating the Lead Story inside the 6-Domain Snapshot card beside it.
   const domainSnapshots = useMemo(
@@ -512,9 +555,16 @@ export function App() {
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const basePool = showSavedOnly ? savedItems : edition.items;
-    return basePool.filter((item) => {
+    const matches = basePool.filter((item) => {
       // Keep the currently open story visible while the dialog is open so focus returns cleanly.
       if (unreadOnly && readIds.includes(item.id) && activeArticle?.id !== item.id) {
+        return false;
+      }
+      if (
+        highSignalOnly &&
+        computeSignalScore(item, editionReferenceMs).score < 7.0 &&
+        activeArticle?.id !== item.id
+      ) {
         return false;
       }
       if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
@@ -532,12 +582,25 @@ export function App() {
         )
       );
     });
+    if (sortMode === 'signal') {
+      return [...matches].sort(
+        (a, b) =>
+          getSignalRankInt(computeSignalScore(b, editionReferenceMs).score) -
+            getSignalRankInt(computeSignalScore(a, editionReferenceMs).score) ||
+          (Date.parse(b.publishedAtIso ?? '') || 0) -
+            (Date.parse(a.publishedAtIso ?? '') || 0),
+      );
+    }
+    return matches;
   }, [
     edition.items,
+    editionReferenceMs,
     selectedCategory,
     searchQuery,
     showSavedOnly,
     unreadOnly,
+    highSignalOnly,
+    sortMode,
     savedItems,
     readIds,
     activeArticle,
@@ -547,10 +610,13 @@ export function App() {
     selectedCategory === 'all' ? null : categoryMap[selectedCategory];
 
   const isDefaultView =
+    !isTomorrowView &&
     selectedCategory === 'all' &&
     searchQuery.trim() === '' &&
     !showSavedOnly &&
-    !unreadOnly;
+    !unreadOnly &&
+    !highSignalOnly &&
+    sortMode === 'latest';
 
   const isDigestActive = speech.mode === 'digest' && speech.isActive;
 
@@ -702,10 +768,13 @@ export function App() {
   );
 
   const handleResetFilters = useCallback(() => {
+    setIsTomorrowView(false);
     setSelectedCategory('all');
     setSearchQuery('');
     setShowSavedOnly(false);
     setUnreadOnly(false);
+    setHighSignalOnly(false);
+    setSortMode('latest');
   }, []);
 
   const filterTabs = useMemo(
@@ -758,15 +827,27 @@ export function App() {
           showSavedOnly={showSavedOnly}
           savedCount={savedItems.length}
           darkMode={darkMode}
+          isTomorrowView={isTomorrowView}
           lang={lang}
           glassMode={glassMode}
           readerTextSize={readerTextSize}
-          onSearchChange={setSearchQuery}
+          onSearchChange={(val) => {
+            setIsTomorrowView(false);
+            setSearchQuery(val);
+          }}
           onSelectCategory={(cat) => {
+            setIsTomorrowView(false);
             setShowSavedOnly(false);
             setSelectedCategory(cat);
           }}
-          onToggleSaved={() => setShowSavedOnly((v) => !v)}
+          onOpenTomorrow={() => {
+            setIsTomorrowView(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          onToggleSaved={() => {
+            setIsTomorrowView(false);
+            setShowSavedOnly((v) => !v);
+          }}
           onToggleTheme={() => setDarkMode((d) => !d)}
           onLanguageChange={setLang}
           onGlassModeChange={setGlassMode}
@@ -795,6 +876,30 @@ export function App() {
             </div>
           )}
 
+          {isTomorrowView ? (
+            <TomorrowView
+              items={edition.items}
+              categories={CATEGORIES}
+              referenceMs={editionReferenceMs}
+              lang={lang}
+              speechSupported={speech.isSupported}
+              isDigestActive={isDigestActive}
+              isSpeechPlaying={speech.isPlaying}
+              onBackToToday={() => {
+                setIsTomorrowView(false);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onOpenStory={openArticle}
+              onSelectCategory={(cat) => {
+                setIsTomorrowView(false);
+                setShowSavedOnly(false);
+                setSelectedCategory(cat);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onListenDigest={handleListenDigest}
+            />
+          ) : (
+          <>
           <AnimatePresence initial={false}>
             {isDefaultView && leadStory && (
               <motion.div
@@ -836,6 +941,29 @@ export function App() {
               </motion.div>
             )}
           </AnimatePresence>
+
+          {/* Compact Tomorrow teaser directly below Hero/Snapshot */}
+          {isDefaultView && (
+            <a
+              href="#/tomorrow"
+              onClick={(e) => {
+                e.preventDefault();
+                setIsTomorrowView(true);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="group mb-6 flex items-center justify-between gap-3 rounded-2xl border border-[var(--ax-border)] bg-white px-4 py-3 text-sm font-semibold text-stone-900 shadow-xs transition hover:border-[var(--ax-border-strong)] hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none sm:px-5 dark:bg-[#111522] dark:text-slate-100 dark:hover:text-indigo-300"
+            >
+              <span className="inline-flex min-w-0 items-center gap-2.5">
+                <CalendarClock className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                <span className="truncate">
+                  {upcomingEventCount > 0
+                    ? t.tomorrowTeaserCount(upcomingEventCount)
+                    : t.tomorrowTeaserEmpty}
+                </span>
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-indigo-600 transition-transform group-hover:translate-x-0.5 dark:text-indigo-400" />
+            </a>
+          )}
 
           {/* News-first layout: place DashboardStrip below the Lead Story hero in default view */}
           <DashboardStrip
@@ -893,17 +1021,67 @@ export function App() {
               })}
             </div>
 
-            <div
-              ref={resultsCountRef}
-              tabIndex={-1}
-              className="font-mono-label shrink-0 text-[11px] text-stone-600 focus-visible:outline-none dark:text-slate-400"
-            >
-              <span className="font-semibold text-stone-900 dark:text-slate-100">
-                {filteredItems.length}
-              </span>{' '}
-              {filteredItems.length === 1 ? t.story : t.stories}
-              {showSavedOnly ? ` · ${t.savedTag}` : ''}
-              {unreadOnly ? ` · ${t.unreadTag}` : ''}
+            <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+              <div
+                role="group"
+                aria-label="Sort stories"
+                className="inline-flex items-center rounded-full border border-[var(--ax-border)] bg-[var(--ax-surface)] p-0.5 text-[11px] font-semibold"
+              >
+                <button
+                  type="button"
+                  aria-pressed={sortMode === 'latest'}
+                  onClick={() => setSortMode('latest')}
+                  className={cn(
+                    'cursor-pointer rounded-full px-2.5 py-1 transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none',
+                    sortMode === 'latest'
+                      ? 'bg-indigo-600 text-white'
+                      : 'text-stone-700 hover:text-stone-950 dark:text-slate-300 dark:hover:text-white',
+                  )}
+                >
+                  {t.sortLatest}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={sortMode === 'signal'}
+                  onClick={() => setSortMode('signal')}
+                  className={cn(
+                    'cursor-pointer rounded-full px-2.5 py-1 transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none',
+                    sortMode === 'signal'
+                      ? 'bg-indigo-600 text-white'
+                      : 'text-stone-700 hover:text-stone-950 dark:text-slate-300 dark:hover:text-white',
+                  )}
+                >
+                  {t.sortHighestSignal}
+                </button>
+              </div>
+
+              <button
+                type="button"
+                aria-pressed={highSignalOnly}
+                onClick={() => setHighSignalOnly((v) => !v)}
+                className={cn(
+                  'inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none',
+                  highSignalOnly
+                    ? 'border-indigo-500 bg-indigo-600 text-white'
+                    : 'border-[var(--ax-border)] bg-[var(--ax-surface)] text-stone-700 hover:border-[var(--ax-border-strong)] dark:text-slate-300',
+                )}
+              >
+                <Sparkles className="h-3 w-3" />
+                {t.highSignalOnly}
+              </button>
+
+              <div
+                ref={resultsCountRef}
+                tabIndex={-1}
+                className="font-mono-label shrink-0 text-[11px] text-stone-600 focus-visible:outline-none dark:text-slate-400"
+              >
+                <span className="font-semibold text-stone-900 dark:text-slate-100">
+                  {filteredItems.length}
+                </span>{' '}
+                {filteredItems.length === 1 ? t.story : t.stories}
+                {showSavedOnly ? ` · ${t.savedTag}` : ''}
+                {unreadOnly ? ` · ${t.unreadTag}` : ''}
+              </div>
             </div>
           </section>
 
@@ -1095,6 +1273,7 @@ export function App() {
                       dateLabel: edition.dateLabel,
                       editionNumber: edition.editionNumber,
                     }}
+                    referenceMs={editionReferenceMs}
                     onOpenArticle={openArticle}
                   />
                 </Suspense>
@@ -1118,6 +1297,8 @@ export function App() {
           />
 
           <PrivacyTrustStrip lang={lang} />
+          </>
+          )}
         </main>
 
         <SiteFooter
@@ -1125,10 +1306,15 @@ export function App() {
           extraBottomPadding={speech.isActive}
           lang={lang}
           onSelectCategory={(cat) => {
+            setIsTomorrowView(false);
             setSelectedCategory(cat);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           onOpenInfo={openInfoModal}
+          onOpenTomorrow={() => {
+            setIsTomorrowView(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
         />
 
         {infoModalMounted && (
@@ -1158,6 +1344,7 @@ export function App() {
           isThisArticleActive={isThisArticleActive}
           isSpeechPlaying={speech.isPlaying}
           readerTextSize={readerTextSize}
+          referenceMs={editionReferenceMs}
           lang={lang}
           onClose={() => setActiveArticle(null)}
           onToggleSave={toggleSave}

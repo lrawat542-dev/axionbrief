@@ -15,13 +15,13 @@ import {
   UI_COPY,
   getLocalizedCategory,
   getLocalizedStory,
-  localizeFactorLabel,
-  localizeSignalTier,
+  localizeSignalReason,
   localizeStrength,
   localizeTrend,
   type Language,
 } from '@/i18n';
 import { CategoryIcon } from '@/components/Icons';
+import { SignalBadge } from '@/components/SignalBadge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -55,6 +55,7 @@ export interface IntelligenceCenterProps {
     dateLabel: string;
     editionNumber: string;
   };
+  referenceMs?: number;
   onOpenArticle: (story: NewsItem) => void;
 }
 
@@ -64,6 +65,7 @@ export function IntelligenceCenter({
   categories,
   lang,
   editionMeta,
+  referenceMs,
   onOpenArticle,
 }: IntelligenceCenterProps) {
   const t = UI_COPY[lang];
@@ -90,7 +92,10 @@ export function IntelligenceCenter({
   );
 
   const connections = useMemo(() => analyzeCrossDomainLinks(items, 8), [items]);
-  const signals = useMemo(() => scoreAllStories(items, connections), [items, connections]);
+  const signals = useMemo(
+    () => scoreAllStories(items, connections, referenceMs),
+    [items, connections, referenceMs],
+  );
   const topSignals = useMemo(() => signals.slice(0, 6), [signals]);
 
   useEffect(() => {
@@ -270,35 +275,11 @@ export function IntelligenceCenter({
                           <CategoryIcon category={sig.item.category} className="h-3 w-3" />
                           {cat.shortLabel}
                         </Badge>
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-mono-label text-[11px] font-bold text-stone-950 dark:text-white">
-                            {sig.score}
-                            <span className="font-normal text-stone-600 dark:text-slate-400">
-                              /100
-                            </span>
-                          </span>
-                          <span
-                            className={cn(
-                              'rounded-full px-2 py-0.5 text-[10px] font-semibold',
-                              sig.tier === 'High Signal'
-                                ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-200'
-                                : sig.tier === 'Elevated'
-                                  ? 'bg-sky-100 text-sky-900 dark:bg-sky-500/20 dark:text-sky-200'
-                                  : 'bg-stone-200/80 text-stone-800 dark:bg-white/10 dark:text-slate-200',
-                            )}
-                          >
-                            {localizeSignalTier(sig.tier, lang)}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div
-                        aria-hidden="true"
-                        className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-200/90 dark:bg-white/10"
-                      >
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-sky-500"
-                          style={{ width: `${sig.score}%` }}
+                        <SignalBadge
+                          score={sig.score}
+                          labelKey={sig.labelKey}
+                          lang={lang}
+                          compact
                         />
                       </div>
 
@@ -307,12 +288,17 @@ export function IntelligenceCenter({
                       </h3>
 
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        {sig.factors.map((factor) => (
+                        {sig.signal.reasons.map((reason, rIdx) => (
                           <span
-                            key={factor.label}
+                            key={`${reason.key}-${rIdx}`}
                             className="font-mono-label rounded-md border border-[var(--ax-border)] bg-[var(--ax-surface-solid)] px-2 py-0.5 text-[10px] font-medium text-stone-700 dark:text-slate-300"
                           >
-                            {localizeFactorLabel(factor.label, lang)} +{factor.points}
+                            {localizeSignalReason(reason, lang)}{' '}
+                            {reason.key === 'beatBase'
+                              ? reason.delta.toFixed(1)
+                              : reason.delta > 0
+                                ? `+${reason.delta.toFixed(1)}`
+                                : reason.delta.toFixed(1)}
                           </span>
                         ))}
                       </div>

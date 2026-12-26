@@ -1,4 +1,5 @@
 import type { CategoryId, NewsItem } from '@/data/dailyBriefing';
+import type { SignalLabelKey, SignalScoreResult } from '@/lib/signalScore';
 
 export interface ImpactFactor {
   label: string;
@@ -9,7 +10,11 @@ export type SignalTier = 'High Signal' | 'Elevated' | 'Standard';
 
 export interface StorySignal {
   item: NewsItem;
+  /** Unified 1.0–10.0 Signal Score (matches StoryCard, Hero, Snapshot, and QuickBriefDialog). */
   score: number;
+  labelKey: SignalLabelKey;
+  label: string;
+  signal: SignalScoreResult;
   tier: SignalTier;
   factors: ImpactFactor[];
   entities: string[];

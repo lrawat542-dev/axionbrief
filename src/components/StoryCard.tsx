@@ -11,10 +11,12 @@ import {
   type Language,
 } from '@/i18n';
 import { BookmarkIcon, CategoryIcon } from '@/components/Icons';
+import { SignalBadge } from '@/components/SignalBadge';
 import { TiltCard } from '@/components/TiltCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { computeSignalScore } from '@/lib/signalScore';
 import { cn } from '@/lib/utils';
 
 interface StoryCardProps {
@@ -54,6 +56,7 @@ export function StoryCard({
     Number.isFinite(publishedMs) &&
     referenceMs - publishedMs > FORTY_EIGHT_HOURS_MS;
   const relativeAge = formatRelativeAge(item.publishedAtIso, referenceMs, lang);
+  const signal = computeSignalScore(item, referenceMs);
   return (
     <motion.div
       layout="position"
@@ -151,6 +154,15 @@ export function StoryCard({
                   <BookmarkIcon filled={isSaved} className="h-4 w-4" />
                 </Button>
               </div>
+            </div>
+
+            <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
+              <SignalBadge
+                score={signal.score}
+                labelKey={signal.labelKey}
+                lang={lang}
+                compact
+              />
             </div>
 
             <h3

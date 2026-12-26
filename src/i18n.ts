@@ -1,4 +1,5 @@
 import type { CategoryId, CategoryMeta, LocalizedNewsContent, NewsItem } from '@/data/dailyBriefing';
+import type { SignalLabelKey, SignalReason } from '@/lib/signalScore';
 import { readStorageValue, writeStorageValue } from '@/lib/utils';
 
 export type Language = 'en' | 'hi';
@@ -202,6 +203,89 @@ export function localizeStrength(
   return strength === 'Strong' ? 'मज़बूत' : 'मध्यम';
 }
 
+export function localizeSignalLabel(labelKey: SignalLabelKey, lang: Language): string {
+  if (lang === 'hi') {
+    switch (labelKey) {
+      case 'futureDefining':
+        return 'भविष्य-निर्माता';
+      case 'highSignal':
+        return 'उच्च संकेत';
+      case 'worthKnowing':
+        return 'जानने योग्य';
+      case 'routine':
+        return 'सामान्य';
+      case 'lowSignal':
+        return 'कम संकेत';
+    }
+  }
+  switch (labelKey) {
+    case 'futureDefining':
+      return 'Future-defining';
+    case 'highSignal':
+      return 'High signal';
+    case 'worthKnowing':
+      return 'Worth knowing';
+    case 'routine':
+      return 'Routine';
+    case 'lowSignal':
+      return 'Low signal';
+  }
+}
+
+const BEAT_SHORT_HI_MAP: Record<string, string> = {
+  ai: 'AI',
+  cyber: 'साइबर',
+  health: 'स्वास्थ्य',
+  space: 'अंतरिक्ष',
+  world: 'विश्व',
+  india: 'भारत',
+};
+
+export function localizeSignalReason(reason: SignalReason, lang: Language): string {
+  if (lang !== 'hi') return reason.label;
+  switch (reason.key) {
+    case 'beatBase':
+      return `${reason.beat ? BEAT_SHORT_HI_MAP[reason.beat] ?? reason.beat : ''} श्रेणी आधार`;
+    case 'breakthrough':
+      return `प्रमुख कीवर्ड (${reason.matched ?? ''})`;
+    case 'policyRisk':
+      return `नीति / जोखिम कीवर्ड (${reason.matched ?? ''})`;
+    case 'researchUpgrade':
+      return `शोध / अपडेट कीवर्ड (${reason.matched ?? ''})`;
+    case 'lowSignalTopic':
+      return `कम-प्राथमिकता संकेत (${reason.matched ?? ''})`;
+    case 'officialSource':
+      return 'आधिकारिक / प्राथमिक स्रोत';
+    case 'publishedToday':
+      return 'आज प्रकाशित';
+    case 'publishedYesterday':
+      return 'कल प्रकाशित';
+    case 'older3Days':
+      return '3+ दिन पुराना';
+    case 'older7Days':
+      return '7+ दिन पुराना';
+  }
+}
+
+export function formatCountdown(startsAt: string, nowMs: number, lang: Language): string {
+  const targetMs = Date.parse(startsAt);
+  if (!Number.isFinite(targetMs)) return '';
+  const diffMs = Math.max(0, targetMs - nowMs);
+  const totalMinutes = Math.floor(diffMs / 60000);
+  const days = Math.floor(totalMinutes / (60 * 24));
+  const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+  const minutes = totalMinutes % 60;
+
+  if (lang === 'hi') {
+    if (days > 0) return `${days} दि ${hours} घं में`;
+    if (hours > 0) return `${hours} घं ${minutes} मि में`;
+    return `${Math.max(1, minutes)} मि में`;
+  }
+  if (days > 0) return `in ${days}d ${hours}h`;
+  if (hours > 0) return `in ${hours}h ${minutes}m`;
+  return `in ${Math.max(1, minutes)}m`;
+}
+
 export function localizeTrend(
   trend: 'Recurring' | 'Rising' | 'New',
   lang: Language,
@@ -381,6 +465,31 @@ export const UI_COPY = {
     linkCopied: 'Link Copied',
     featuredAbove: 'Featured Above',
     privacy: 'Privacy',
+    signalPrefix: 'Signal',
+    whyThisScore: 'Why this score?',
+    sortLatest: 'Latest',
+    sortHighestSignal: 'Highest Signal',
+    highSignalOnly: 'High Signal only',
+    tomorrow: 'Tomorrow',
+    tomorrowBackToToday: 'Back to Today',
+    tomorrowEyebrow: 'Ahead of the Curve',
+    tomorrowTitle: 'Tomorrow',
+    tomorrowSubtitle:
+      'High-signal briefs to carry forward, upcoming scheduled milestones, and topics worth watching.',
+    tomorrowTeaserCount: (count: number) =>
+      count === 1
+        ? 'Tomorrow: 1 event to watch'
+        : `Tomorrow: ${count} things to watch`,
+    tomorrowTeaserEmpty: 'Tomorrow: Top signals & watchlist',
+    tomorrowTopSignalHeading: 'Top Signal Today',
+    tomorrowScheduledHeading: 'Scheduled Tomorrow',
+    tomorrowExpected: 'Expected',
+    tomorrowEmptyEvents:
+      "No scheduled events added yet — here's today's top signal instead.",
+    tomorrowWatchlistHeading: 'Watchlist',
+    tomorrowWatchlistSubtitle:
+      'Topics derived deterministically from today’s highest-signal briefs.',
+    tomorrowAudioCta: "Hear today's 2-minute briefing",
     dialogAttributionSuffix:
       'Use Read Original Article above for the full publication and figures.',
     audioEyebrow: 'Daily Audio Edition',
@@ -416,7 +525,7 @@ export const UI_COPY = {
       trends: 'Trend Memory',
     },
     intelSignalsDisclaimer:
-      'Algorithmic signal scores (0–100) computed locally from verifiable inputs (pins, urgency/policy terms, recency, and cross-beat overlap) — a triage aid, not objective truth.',
+      'Unified Signal Score (1–10) computed locally from beat relevance, topic keywords, official-source authority, and freshness — never inflated by article length.',
     intelCrossEmptyTitle: 'No strong cross-beat overlap in this edition.',
     intelCrossEmptyBody:
       'AxionBrief never invents connections. Cross-domain links appear only when two different beats share extracted entities and meet strict lexical similarity thresholds.',
@@ -573,6 +682,31 @@ export const UI_COPY = {
     linkCopied: 'लिंक कॉपी हुआ',
     featuredAbove: 'ऊपर प्रमुख',
     privacy: 'गोपनीयता',
+    signalPrefix: 'सिग्नल',
+    whyThisScore: 'यह स्कोर क्यों?',
+    sortLatest: 'नवीनतम',
+    sortHighestSignal: 'उच्चतम सिग्नल',
+    highSignalOnly: 'केवल उच्च सिग्नल',
+    tomorrow: 'कल',
+    tomorrowBackToToday: 'आज पर लौटें',
+    tomorrowEyebrow: 'आने वाला परिदृश्य',
+    tomorrowTitle: 'कल की झलक',
+    tomorrowSubtitle:
+      'आज के प्रमुख सिग्नल, आगामी निर्धारित कार्यक्रम और ध्यान रखने योग्य विषय।',
+    tomorrowTeaserCount: (count: number) =>
+      count === 1
+        ? 'कल: ध्यान देने योग्य 1 कार्यक्रम'
+        : `कल: ध्यान देने योग्य ${count} विषय`,
+    tomorrowTeaserEmpty: 'कल: प्रमुख सिग्नल और वॉचलिस्ट',
+    tomorrowTopSignalHeading: 'आज के शीर्ष सिग्नल',
+    tomorrowScheduledHeading: 'कल के निर्धारित कार्यक्रम',
+    tomorrowExpected: 'संभावित',
+    tomorrowEmptyEvents:
+      'अभी कोई निर्धारित कार्यक्रम नहीं जोड़ा गया है — यहाँ आज के शीर्ष सिग्नल देखें।',
+    tomorrowWatchlistHeading: 'वॉचलिस्ट',
+    tomorrowWatchlistSubtitle:
+      'आज के उच्च-सिग्नल समाचारों से स्थानीय रूप से निकाले गए विषय।',
+    tomorrowAudioCta: 'आज की 2-मिनट ऑडियो ब्रीफिंग सुनें',
     dialogAttributionSuffix: 'पूर्ण रिपोर्ट और आंकड़ों के लिए ऊपर "मूल लेख पढ़ें" खोलें।',
     audioEyebrow: 'दैनिक ऑडियो संस्करण',
     audioHeading: 'समय कम है? 2 मिनट में सभी 6 श्रेणियां सुनें।',
@@ -607,7 +741,7 @@ export const UI_COPY = {
       trends: 'ट्रेंड मेमोरी',
     },
     intelSignalsDisclaimer:
-      'सत्यापन योग्य संकेतों (पिन, तात्कालिकता/नीति शब्द, ताज़ापन और क्रॉस-बीट जुड़ाव) से स्थानीय रूप से गणना किए गए एल्गोरिदमिक स्कोर (0–100) — यह केवल सहायता है, अंतिम सत्य नहीं।',
+      'एकीकृत सिग्नल स्कोर (1–10) स्थानीय रूप से श्रेणी, विषय कीवर्ड, आधिकारिक स्रोत और ताज़ापन से निकाला जाता है — लेख की लंबाई से कभी प्रभावित नहीं होता।',
     intelCrossEmptyTitle: 'इस संस्करण में कोई मजबूत क्रॉस-बीट जुड़ाव नहीं है।',
     intelCrossEmptyBody:
       'AxionBrief कभी भी काल्पनिक संबंध नहीं बनाता। क्रॉस-डोमेन लिंक तभी दिखते हैं जब दो अलग-अलग श्रेणियों में समान संस्थाएं और पर्याप्त समानता मिले।',

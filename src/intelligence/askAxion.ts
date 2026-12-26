@@ -270,7 +270,7 @@ export function askAxionLocal({
         : 'Ranked by algorithmic signal score across recency, pins, policy/risk terms, and cross-beat links.',
       bullets: topFive.map((sig) => {
         const loc = getLocalizedStory(sig.item, lang);
-        return `[${sig.score}/100 · ${getBeatLabel(sig.item.category, lang)}] ${loc.title} — ${courtesyLabel}: ${sig.item.sourceName}`;
+        return `[${sig.score.toFixed(1)}/10 · ${getBeatLabel(sig.item.category, lang)}] ${loc.title} — ${courtesyLabel}: ${sig.item.sourceName}`;
       }),
       citations: topFive.map((sig) => toCitation(sig.item, savedIdSet, queryTokens, lang)),
       sufficient: topFive.length > 0,

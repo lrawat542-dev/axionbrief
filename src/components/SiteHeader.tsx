@@ -19,11 +19,13 @@ interface SiteHeaderProps {
   showSavedOnly: boolean;
   savedCount: number;
   darkMode: boolean;
+  isTomorrowView?: boolean;
   lang: Language;
   glassMode: GlassMode;
   readerTextSize: ReaderTextSize;
   onSearchChange: (value: string) => void;
   onSelectCategory: (category: CategoryId | 'all') => void;
+  onOpenTomorrow?: () => void;
   onToggleSaved: () => void;
   onToggleTheme: () => void;
   onLanguageChange: (lang: Language) => void;
@@ -38,11 +40,13 @@ export function SiteHeader({
   showSavedOnly,
   savedCount,
   darkMode,
+  isTomorrowView = false,
   lang,
   glassMode,
   readerTextSize,
   onSearchChange,
   onSelectCategory,
+  onOpenTomorrow,
   onToggleSaved,
   onToggleTheme,
   onLanguageChange,
@@ -142,11 +146,11 @@ export function SiteHeader({
                       )}
                       <button
                         type="button"
-                        aria-pressed={isActive}
+                        aria-pressed={isActive && !isTomorrowView}
                         onClick={() => onSelectCategory(isActive ? 'all' : cat.id)}
                         className={cn(
                           'font-mono-label cursor-pointer rounded-sm text-[10px] tracking-[0.08em] uppercase transition-colors hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none dark:hover:text-indigo-400',
-                          isActive
+                          isActive && !isTomorrowView
                             ? 'font-semibold text-indigo-700 dark:text-indigo-400'
                             : 'text-stone-600 dark:text-slate-400',
                         )}
@@ -156,6 +160,32 @@ export function SiteHeader({
                     </span>
                   );
                 })}
+                {onOpenTomorrow && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <span
+                      aria-hidden="true"
+                      className="text-[10px] text-stone-400 dark:text-zinc-600"
+                    >
+                      ·
+                    </span>
+                    <a
+                      href="#/tomorrow"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onOpenTomorrow();
+                      }}
+                      aria-current={isTomorrowView ? 'page' : undefined}
+                      className={cn(
+                        'font-mono-label cursor-pointer rounded-sm text-[10px] tracking-[0.08em] uppercase transition-colors hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none dark:hover:text-indigo-400',
+                        isTomorrowView
+                          ? 'font-semibold text-indigo-700 dark:text-indigo-400'
+                          : 'text-stone-600 dark:text-slate-400',
+                      )}
+                    >
+                      {t.tomorrow}
+                    </a>
+                  </span>
+                )}
               </nav>
             </div>
           </div>

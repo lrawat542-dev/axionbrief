@@ -1,4 +1,4 @@
-import { ArrowUp, Mail, Scale, ShieldCheck, User } from 'lucide-react';
+import { ArrowUp, CalendarClock, Mail, Scale, ShieldCheck, User } from 'lucide-react';
 import type { CategoryId, CategoryMeta } from '@/data/dailyBriefing';
 import { UI_COPY, getLocalizedCategory, type Language } from '@/i18n';
 import type { InfoModalTab } from '@/components/InfoModal';
@@ -11,6 +11,7 @@ interface SiteFooterProps {
   lang: Language;
   onSelectCategory: (category: CategoryId) => void;
   onOpenInfo: (tab: InfoModalTab) => void;
+  onOpenTomorrow: () => void;
 }
 
 export function SiteFooter({
@@ -19,6 +20,7 @@ export function SiteFooter({
   lang,
   onSelectCategory,
   onOpenInfo,
+  onOpenTomorrow,
 }: SiteFooterProps) {
   const t = UI_COPY[lang];
   return (
@@ -110,6 +112,20 @@ export function SiteFooter({
                   <Scale className="h-3.5 w-3.5 text-indigo-300" />
                   <span>{t.copyrightOpenFeeds}</span>
                 </button>
+              </li>
+              <li>
+                <a
+                  href="#/tomorrow"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenTomorrow();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-md py-0.5 text-sm font-medium text-slate-300 transition hover:text-white focus-visible:ring-2 focus-visible:ring-indigo-400/70 focus-visible:outline-none"
+                >
+                  <CalendarClock className="h-3.5 w-3.5 text-indigo-300" />
+                  <span>{t.tomorrow}</span>
+                </a>
               </li>
               <li>
                 <button
