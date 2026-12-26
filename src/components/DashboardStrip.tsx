@@ -81,8 +81,8 @@ export function DashboardStrip({
           </div>
         </div>
 
-        {/* Interactive 5-Beat Tiles */}
-        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-0.5 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0">
+        {/* Interactive 6-Beat Tiles */}
+        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-0.5 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0 lg:grid-cols-6">
           {categories.map((cat) => {
             const catItems = items.filter((item) => item.category === cat.id);
             const catRead = catItems.filter((item) => readIds.includes(item.id)).length;

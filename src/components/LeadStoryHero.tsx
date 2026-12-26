@@ -217,12 +217,12 @@ export function LeadStoryHero({
         </Card>
       </TiltCard>
 
-      {/* 5-Domain Snapshot Index */}
+      {/* 6-Domain Snapshot Index */}
       <Card className="flex flex-col p-5 sm:p-6 lg:col-span-5">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-[var(--ax-border)] pb-4">
           <div>
             <h2 className="font-editorial text-lg font-bold tracking-tight text-stone-950 dark:text-white">
-              5-Domain Snapshot
+              6-Domain Snapshot
             </h2>
             <p className="mt-0.5 text-xs text-stone-600 dark:text-slate-400">
               Top signal from each beat at a glance
@@ -249,14 +249,14 @@ export function LeadStoryHero({
                 ? isSpeechPlaying
                   ? 'Pause Brief'
                   : 'Resume Brief'
-                : 'Listen to 5-Beat Brief'}
+                : 'Listen to 6-Beat Brief'}
             </Button>
           ) : (
             <Badge
               variant="secondary"
               className="font-mono-label rounded-lg px-2 py-1 text-[10px]"
             >
-              5 Beats
+              6 Beats
             </Badge>
           )}
         </div>

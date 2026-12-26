@@ -36,7 +36,7 @@ export function SiteFooter({
             </div>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-300">
               Independent daily intelligence briefing across AI, Cyber Security, Health
-              &amp; Fitness, Space, and World News.
+              &amp; Fitness, Space, World, and India News.
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-indigo-300/20 bg-white/5 px-3 py-1.5 text-[11px] font-medium text-slate-200">
               <span
@@ -44,7 +44,7 @@ export function SiteFooter({
                 className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)] animate-pulse motion-reduce:animate-none"
               />
               <span className="font-mono-label tracking-tight">
-                15 Open Sources · 30m Auto-Sync · 100% Static
+                {categories.length * 3} Open Sources · 30m Auto-Sync · 100% Static
               </span>
             </div>
           </div>

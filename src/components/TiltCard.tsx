@@ -23,6 +23,7 @@ const ACCENT_AURA: Record<CategoryId, string> = {
   health: 'rgba(16, 185, 129, 0.22)',
   space: 'rgba(14, 165, 233, 0.24)',
   world: 'rgba(245, 158, 11, 0.22)',
+  india: 'rgba(249, 115, 22, 0.25)',
 };
 
 function getFinePointerMatch(): boolean {

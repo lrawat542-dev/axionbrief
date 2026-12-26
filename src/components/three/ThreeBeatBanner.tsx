@@ -12,6 +12,7 @@ import {
 import { createAiScene } from './scenes/aiScene';
 import { createCyberScene } from './scenes/cyberScene';
 import { createHealthScene } from './scenes/healthScene';
+import { createIndiaScene } from './scenes/indiaScene';
 import { createSpaceScene } from './scenes/spaceScene';
 import { createWorldScene } from './scenes/worldScene';
 import type { ProceduralSceneHandle } from './types';
@@ -34,6 +35,7 @@ const SURFACE_CLASS: Record<CategoryId, string> = {
   health: 'bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950',
   space: 'bg-gradient-to-br from-sky-950 via-slate-950 to-indigo-950',
   world: 'bg-gradient-to-br from-amber-950 via-stone-950 to-zinc-950',
+  india: 'bg-gradient-to-br from-orange-950 via-stone-950 to-slate-950',
 };
 
 const LABEL_TEXT: Record<CategoryId, string> = {
@@ -42,6 +44,7 @@ const LABEL_TEXT: Record<CategoryId, string> = {
   health: 'Vitality & Science',
   space: 'Orbital & Deep Space',
   world: 'Global Dispatch',
+  india: 'India Dispatch',
 };
 
 function createSceneForCategory(category: CategoryId): ProceduralSceneHandle {
@@ -56,6 +59,8 @@ function createSceneForCategory(category: CategoryId): ProceduralSceneHandle {
       return createSpaceScene();
     case 'world':
       return createWorldScene();
+    case 'india':
+      return createIndiaScene();
   }
 }
 

@@ -5,8 +5,15 @@ import type { CategoryId, NewsItem } from '@/data/dailyBriefing';
 export type GlassMode = 'clear' | 'frosted' | 'solid';
 export type ReaderTextSize = 'normal' | 'large' | 'xl';
 
-const VALID_CATEGORIES = new Set<CategoryId>(['ai', 'cyber', 'health', 'space', 'world']);
-const LEGACY_POSITIONAL_ID_RE = /^(ai|cyber|health|space|world)-\d+$/i;
+const VALID_CATEGORIES = new Set<CategoryId>([
+  'ai',
+  'cyber',
+  'health',
+  'space',
+  'world',
+  'india',
+]);
+const LEGACY_POSITIONAL_ID_RE = /^(ai|cyber|health|space|world|india)-\d+$/i;
 const ABBREV_DOT_RE =
   /\b(U\.S|U\.K|E\.U|Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|Jan|Feb|Mar|Apr|Aug|Sept|Oct|Nov|Dec)\./g;
 

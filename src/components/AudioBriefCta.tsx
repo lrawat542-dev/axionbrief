@@ -45,11 +45,11 @@ export function AudioBriefCta({
             Daily Audio Edition
           </p>
           <h2 className="font-editorial mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Short on time? Hear all 5 beats in 2 minutes.
+            Short on time? Hear all 6 beats in 2 minutes.
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
             Hands-free browser audio covering today&apos;s top signal across AI, Cyber
-            Security, Health, Space, and World News.
+            Security, Health, Space, World, and India News.
           </p>
         </div>
 
@@ -75,7 +75,7 @@ export function AudioBriefCta({
                 ? isSpeechPlaying
                   ? 'Pause Brief'
                   : 'Resume Brief'
-                : 'Listen to 5-Beat Brief'}
+                : 'Listen to 6-Beat Brief'}
             </Button>
           )}
 

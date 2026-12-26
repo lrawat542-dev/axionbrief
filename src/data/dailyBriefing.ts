@@ -1,4 +1,4 @@
-export type CategoryId = 'ai' | 'cyber' | 'health' | 'space' | 'world';
+export type CategoryId = 'ai' | 'cyber' | 'health' | 'space' | 'world' | 'india';
 
 export interface CategoryMeta {
   id: CategoryId;
@@ -86,6 +86,16 @@ export const CATEGORIES: CategoryMeta[] = [
     dotClass: 'bg-amber-500',
     borderAccentClass: 'bg-amber-500',
   },
+  {
+    id: 'india',
+    label: 'India News',
+    shortLabel: 'India',
+    tagline: 'National policy, governance & civic dispatches',
+    badgeClass:
+      'bg-orange-100 text-orange-900 dark:bg-orange-500/15 dark:text-orange-300',
+    dotClass: 'bg-orange-600 dark:bg-orange-500',
+    borderAccentClass: 'bg-orange-500',
+  },
 ];
 
 /**
@@ -95,7 +105,7 @@ export const CATEGORIES: CategoryMeta[] = [
 export const DAILY_EDITION: DailyEdition = {
   "dateLabel": "Saturday, December 26, 2026",
   "editionNumber": "Edition #360",
-  "updatedAt": "Updated 10:11 AM IST",
+  "updatedAt": "Updated 11:53 AM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -436,6 +446,82 @@ export const DAILY_EDITION: DailyEdition = {
       "publishedAtIso": "2026-12-25T12:00:00.000Z",
       "readTime": "2 min read",
       "impactLabel": "Global",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-4c6846bb59",
+      "category": "india",
+      "title": "Tirudui ped: A bamboo voice that carries a community in India",
+      "summary": "‘An instrument becomes meaningful when it is carried in the habits of a community’ Originally published on Global Voices Tirurdui ped, a traditional Sora musical instrument, Gunupur, Rayagada, Odisha, India...",
+      "fullContent": [
+        "‘An instrument becomes meaningful when it is carried in the habits of a community’",
+        "Originally published on Global Voices",
+        "Tirurdui ped, a traditional Sora musical instrument, Gunupur, Rayagada, Odisha, India. Screenshot from a video hosted on Wikimedia Commons ( CC BY-SA 4.0 ).",
+        "The Tirudui ped is a traditional bamboo musical instrument, played by the Sora, an Indigenous people who primarily live in Rayagada and Gajapati districts in southern Odisha, in eastern India. It can be mistaken for a simple bamboo stick. Listeners often confuse it with the Tarate, another instrument made of bamboo and brass, and the Sura Campet, made of horn and brass. All three are wind instruments, usually made of hollow wood with small holes, and few outsiders know them well. The Tirudui ped differs from both.",
+        "The Tirudui Ped is a wind instrument made from hollowed bamboo. It has five or more holes on one side and one on the other, and players direct air through them to produce different notes. The sound is silky and mellow, and has a lovely quality which seems to reflect that of the area in which the bamboo was sourced.",
+        "Furthermore, the sal leaf is also a key component in the making of this instrument. Sal trees grow in forests across eastern and central India, and people have long put them to practical use. Sal leaves are used to help join the bamboo sections. Plant resin can additionally be used when they can get it. As Panuel Gamango, a Sora cultural activist, explains:",
+        "When an instrument is made from the forest, its music carries the memory of the forest.",
+        "When I first heard the Tirudui ped, I thought of a “voice.” It was soft and surprisingly vivid. Unlike a drum or a trumpet, it did not seek to dominate those around it. Rather, it drifted through the air as if the forest, the open spaces and the village were talking with one another.",
+        "As a Wikimedian and cultural heritage researcher, I often find myself drawn to simple objects which are imbued with significant human importance. Tirudui ped is just such an item. Both its materials and the sounds it produces are sourced from, and then given back to, the local community.",
+        "Tirudui ped is a traditional bamboo musical instrument used by the Sora community of southern Odisha State, India. The device is small and easy to carry, and is used by farmers out in the fields. Photo via Wikimedia Commons by Abhishek Kumar Dash ( CC BY-SA 4.0 )."
+      ],
+      "keyTakeaways": [],
+      "sourceName": "Global Voices India",
+      "sourceUrl": "https://globalvoices.org/2026/12/25/tirudui-ped-a-bamboo-voice-that-carries-a-community",
+      "publishedAt": "Dec 25, 2026",
+      "publishedAtIso": "2026-12-25T00:00:00.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-4f9575f46e",
+      "category": "india",
+      "title": "Six Days, Three Deals with Eyes Fixed on Viksit Bharat",
+      "summary": "How India turned a VUCA world into negotiating tables, and why 2027 must be the year of delivery In cricket, a hat-trick is rare enough to bring a stadium to its feet. In trade diplomacy, where a single agreement...",
+      "fullContent": [
+        "How India turned a VUCA world into negotiating tables, and why 2027 must be the year of delivery",
+        "In cricket, a hat-trick is rare enough to bring a stadium to its feet. In trade diplomacy, where a single agreement takes decades to close, it is almost unknown. Yet, between 12 and 16 December 2026, India delivered this hat-trick. Negotiations on a Comprehensive Economic Partnership Agreement with Canada were concluded. The first tranche of an Interim Bilateral Trade Agreement with USA was substantially concluded on the sidelines of the G20 Summit in Florida. And in Brussels, the India-European Union Free Trade Agreement, nearly two decades in the making, was finally signed.",
+        "Six days. Three of the world’s largest markets. A combined opportunity the government pegs at US$60 trillion. That is not a lucky week. It is the dividend of a doctrine.",
+        "Ours is a textbook VUCA world: volatile, uncertain, complex and ambiguous. Tariffs have been turned into weapons, export controls into instruments of leverage, and supply chains into theatres of strategic rivalry. Wars in Europe and West Asia have rattled energy and shipping routes, while the multilateral trading system limps along without a functioning dispute settlement mechanism. In such a world, many middle powers either froze or chose sides.",
+        "India did neither. It negotiated with everyone, on its own terms and at its own pace. Barely a year ago, Indian exporters were absorbing punitive US tariffs of up to 50 per cent. Today, the interim agreement with Washington reportedly caps those duties at 17 per cent. This turnaround did not come from pleading. It came from patience, preparation and the quiet confidence of an economy the world can no longer afford to ignore.",
+        "Before 2014, India had a trade agreement with just one G7 nation: Japan, in 2011. Today, with the UK CETA in force since July 2026, the EU agreement embracing France, Germany and Italy, and the Canada and US deals now on the table, India’s trade architecture spans all seven G7 economies, a combined bloc worth US$55.47 trillion. Around this core sits a wider ring of partnerships built since 2021, with Mauritius, the UAE, Australia, the EFTA nations, Oman and New Zealand, diversifying India’s corridors across the Indo-Pacific, West Asia and Europe.",
+        "This is the same India that walked away from RCEP in 2019 because the terms did not serve its farmers and manufacturers. The lesson was clear then and is vindicated now: the ability to say no to a bad deal, is what earns you a good one.",
+        "The India-EU FTA links two economies worth over US$25 trillion and nearly two billion people. Indian goods gain preferential access across about 97 per cent of EU tariff lines, covering 99.5 per cent of India’s export value, with 90.7 per cent of exports entering duty-free from day one. For textiles, apparel, leather and footwear, where duties of 12 to 17 per cent had left Indian makers trailing Bangladesh and Vietnam, the playing field is finally level. Indian shrimp, which faced duties of up to 26 per cent, can now compete fairly in Europe’s US$64.6 billion seafood market."
+      ],
+      "keyTakeaways": [],
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/six-days-three-deals-with-eyes-fixed-on-viksit-bharat",
+      "publishedAt": "Dec 25, 2026",
+      "publishedAtIso": "2026-12-25T13:20:05.000Z",
+      "readTime": "3 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-113791d749",
+      "category": "india",
+      "title": "India-Peru Joint WTO Chairs Conference examines gender equality in international trade",
+      "summary": "The Centre for Trade and Investment Law (CTIL) and Chanakya National Law University (CNLU), Patna, have organised the first India-Peru Joint WTO Chairs Programme Academic Research Conference, focusing on gender...",
+      "fullContent": [
+        "The Centre for Trade and Investment Law (CTIL) and Chanakya National Law University (CNLU), Patna, have organised the first India-Peru Joint WTO Chairs Programme Academic Research Conference, focusing on gender equality and women’s participation in international trade.",
+        "The two-day conference, titled “Beyond the Text: Reimagining International Trade through a Gendered Lens”, was held from December 15 to 16, 2026, at CNLU, Patna, under the World Trade Organization’s (WTO) Chairs Programme. It was organised by CTIL, Indian Institute of Foreign Trade (IIFT), under the Ministry of Commerce and Industry, in collaboration with CNLU’s Centre for Research in International Trade and Investment Law (CRITIL).",
+        "The conference brought together academicians, researchers, legal and trade professionals, and students to examine structural barriers affecting women’s participation in global trade and explore ways to make international trade policies more inclusive.",
+        "The inaugural session began with a welcome address by CNLU Vice-Chancellor Prof. Dr. Faizan Mustafa. Ujal Singh Bhatia, former Member of the WTO Appellate Body (2011–2020) and former Ambassador and Permanent Representative of India to the WTO, delivered the inaugural address as the chief guest.",
+        "Judit Fabian, Founding Core Member of the Trade and Gender Research Hub at the WTO and Fellow at the Canadian Global Affairs Institute, and Satwik Shekhar, WTO India Chair-Coordinator and Legal Consultant (Assistant Professor) at CTIL, attended as guests of honour.",
+        "In his address, Prof. Mustafa stressed the need to incorporate constitutional values of equality and social justice into international trade policymaking. He also highlighted structural barriers that continue to restrict women’s participation in global trade.",
+        "Fabian underlined the importance of cross-regional academic exchanges, observing that gender-related concerns have largely remained on the margins of international trade policy discussions. Shekhar highlighted practical challenges faced by women entrepreneurs, particularly in accessing land and property, technology and finance. He also called for responsive domestic trade policies for women-centric sectors and affirmative measures in international trade agreements to support women-led businesses.",
+        "Delivering the first expert talk, Bhatia observed that international trade rules, despite appearing gender-neutral, can perpetuate structural inequalities affecting women workers, entrepreneurs and consumers, particularly in developing economies.",
+        "He advocated a pragmatic South-South approach to gender-responsive trade governance, emphasising inclusive trade facilitation, accessible trade finance, greater representation of women in policymaking and targeted cooperation under the proposed India-Peru Free Trade Agreement.",
+        "Discussions focus on women’s participation in trade and global value chains"
+      ],
+      "keyTakeaways": [],
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/india-peru-joint-wto-chairs-conference-examines-gender-equality-in-international-trade",
+      "publishedAt": "Dec 25, 2026",
+      "publishedAtIso": "2026-12-25T11:56:20.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "India Dispatch",
       "weightage": "standard"
     }
   ]

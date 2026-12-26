@@ -5,6 +5,7 @@ import {
   Globe,
   Headphones,
   HeartPulse,
+  Landmark,
   Moon,
   Pause,
   Play,
@@ -56,6 +57,8 @@ export function CategoryIcon({
       return <Rocket className={className} aria-hidden="true" />;
     case 'world':
       return <Globe className={className} aria-hidden="true" />;
+    case 'india':
+      return <Landmark className={className} aria-hidden="true" />;
   }
 }
 

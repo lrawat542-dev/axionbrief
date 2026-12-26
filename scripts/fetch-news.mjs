@@ -155,6 +155,29 @@ export const FEEDS = [
       url: 'https://news.un.org/feed/subscribe/en/news/topic/climate-change/feed/rss.xml',
     },
   },
+  {
+    category: 'india',
+    impactLabel: 'India Dispatch',
+    maxAgeMs: 7 * 24 * HOUR_MS,
+    sources: [
+      {
+        sourceName: 'DD News',
+        url: 'https://ddnews.gov.in/en/category/national/feed/',
+      },
+      {
+        sourceName: 'Global Voices India',
+        url: 'https://globalvoices.org/-/world/south-asia/india/feed/',
+      },
+      {
+        sourceName: 'DD News Business',
+        url: 'https://ddnews.gov.in/en/category/business/feed/',
+      },
+    ],
+    fallbackSource: {
+      sourceName: 'RBI Press Releases',
+      url: 'https://www.rbi.org.in/pressreleases_rss.xml',
+    },
+  },
 ];
 
 // Strong impact signals (+2 title / +1 summary)
@@ -726,6 +749,8 @@ export function parseFeedItems(
 
     const title = stripPublisherSuffix(rawTitle, sourceConfig.sourceName);
     if (!title) continue;
+    // Keep India News strictly English by skipping Devanagari/Indic-script headlines.
+    if (sourceConfig.category === 'india' && /[\u0900-\u0DFF]/.test(title)) continue;
     if (isBoilerplateItem(title, rawDesc, canonicalUrl)) continue;
 
     const publishedAtIso = parsePublishedAtIso(rawDate);

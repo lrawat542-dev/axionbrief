@@ -37,6 +37,11 @@ const SURFACE_CLASS: Record<CategoryId, [string, string, string]> = {
     'bg-gradient-to-tr from-zinc-950 via-amber-950 to-stone-950',
     'bg-gradient-to-r from-stone-950 via-amber-950 to-zinc-950',
   ],
+  india: [
+    'bg-gradient-to-br from-orange-950 via-stone-950 to-slate-950',
+    'bg-gradient-to-tr from-slate-950 via-orange-950 to-emerald-950',
+    'bg-gradient-to-r from-orange-950 via-slate-950 to-emerald-950',
+  ],
 };
 
 const SLOT_GLOW_COLOR: Record<CategoryId, string> = {
@@ -45,6 +50,7 @@ const SLOT_GLOW_COLOR: Record<CategoryId, string> = {
   health: 'rgba(52, 211, 153, 0.22)',
   space: 'rgba(56, 189, 248, 0.24)',
   world: 'rgba(251, 191, 36, 0.22)',
+  india: 'rgba(249, 115, 22, 0.26)',
 };
 
 const SLOT_GLOW_POS: [string, string, string] = [
@@ -65,6 +71,7 @@ const LABEL_TEXT: Record<CategoryId, string> = {
   health: 'Vitality & Science',
   space: 'Orbital & Deep Space',
   world: 'Global Dispatch',
+  india: 'India Dispatch',
 };
 
 function AiArtwork({ uid }: { uid: string }) {
@@ -346,6 +353,63 @@ function WorldArtwork({ uid }: { uid: string }) {
   );
 }
 
+function IndiaArtwork({ uid }: { uid: string }) {
+  const spokes = Array.from({ length: 12 }, (_, i) => i * 30);
+  return (
+    <svg viewBox="0 0 360 120" fill="none" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id={`${uid}-glow`} cx="70%" cy="50%" r="54%">
+          <stop offset="0%" stopColor="#fb923c" stopOpacity="0.46" />
+          <stop offset="52%" stopColor="#ea580c" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#0f172a" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`${uid}-green`} cx="82%" cy="80%" r="44%">
+          <stop offset="0%" stopColor="#10b981" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#022c22" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${uid}-ring`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#fdba74" stopOpacity="0.95" />
+          <stop offset="50%" stopColor="#fff7ed" stopOpacity="0.88" />
+          <stop offset="100%" stopColor="#34d399" stopOpacity="0.72" />
+        </linearGradient>
+      </defs>
+      <rect width="360" height="120" fill={`url(#${uid}-glow)`} />
+      <rect width="360" height="120" fill={`url(#${uid}-green)`} />
+      {/* Subtle architectural perspective meridian lines */}
+      <g stroke="#fed7aa" strokeOpacity="0.14" strokeWidth="1">
+        <path d="M0 98 L360 98" />
+        <path d="M40 120 L165 60" />
+        <path d="M330 120 L250 60" />
+      </g>
+      {/* 3D concentric saffron/ivory/emerald chakra emblem */}
+      <g transform="translate(248 60)">
+        <ellipse cx="0" cy="0" rx="82" ry="24" transform="rotate(-14)" stroke="#fb923c" strokeOpacity="0.34" strokeWidth="1.2" />
+        <ellipse cx="0" cy="0" rx="68" ry="20" transform="rotate(16)" stroke="#34d399" strokeOpacity="0.32" strokeWidth="1.2" />
+        <circle cx="0" cy="0" r="38" fill="#431407" fillOpacity="0.4" stroke={`url(#${uid}-ring)`} strokeWidth="2.2" />
+        <circle cx="0" cy="0" r="28" stroke="#fed7aa" strokeOpacity="0.38" strokeWidth="0.9" strokeDasharray="3 4" />
+        {spokes.map((deg) => (
+          <line
+            key={deg}
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="-36"
+            transform={`rotate(${deg})`}
+            stroke="#ffedd5"
+            strokeOpacity="0.58"
+            strokeWidth="1.1"
+          />
+        ))}
+        <circle cx="0" cy="0" r="7.5" fill="#fff7ed" fillOpacity="0.92" />
+        <circle cx="0" cy="0" r="4" fill="#ea580c" />
+        {/* Accent orbital nodes */}
+        <circle cx="-62" cy="-12" r="3" fill="#fdba74" />
+        <circle cx="64" cy="14" r="3" fill="#6ee7b7" />
+      </g>
+    </svg>
+  );
+}
+
 export function BeatGraphic({
   category,
   variant = 'card',
@@ -403,6 +467,7 @@ export function BeatGraphic({
         {category === 'health' && <HealthArtwork uid={uid} />}
         {category === 'space' && <SpaceArtwork uid={uid} />}
         {category === 'world' && <WorldArtwork uid={uid} />}
+        {category === 'india' && <IndiaArtwork uid={uid} />}
       </motion.div>
 
       {/* Laminated glass reflection & crisp inner rims */}
