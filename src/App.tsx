@@ -114,6 +114,7 @@ export function App() {
   const [infoModalTab, setInfoModalTab] = useState<InfoModalTab>('about');
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [newEditionAvailable, setNewEditionAvailable] = useState(false);
+  const hashInitializedRef = useRef(false);
   const copyTimerRef = useRef<number | null>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
   const resultsCountRef = useRef<HTMLDivElement | null>(null);
@@ -414,6 +415,73 @@ export function App() {
     [edition.items],
   );
 
+  // Pure reference timestamp derived from the edition's newest story/dateLabel
+  // so 48h freshness highlighting stays deterministic and React-pure.
+  const editionReferenceMs = useMemo(() => {
+    let newest = 0;
+    for (const item of edition.items) {
+      if (!item.publishedAtIso) continue;
+      const ms = Date.parse(item.publishedAtIso);
+      if (Number.isFinite(ms) && ms > newest) newest = ms;
+    }
+    if (newest > 0) return newest;
+    const parsedLabel = Date.parse(edition.dateLabel);
+    return Number.isFinite(parsedLabel) ? parsedLabel : undefined;
+  }, [edition.items, edition.dateLabel]);
+
+  // Shareable GitHub-Pages-safe hash routing (#/category/<id> and #/story/<id>).
+  useEffect(() => {
+    const validCategories = new Set<string>(CATEGORIES.map((c) => c.id));
+    const applyHash = () => {
+      const hash = window.location.hash || '';
+      const catMatch = hash.match(/^#\/category\/([a-z0-9-]+)$/i);
+      if (catMatch && validCategories.has(catMatch[1].toLowerCase())) {
+        setShowSavedOnly(false);
+        setSelectedCategory(catMatch[1].toLowerCase() as CategoryId);
+        return;
+      }
+      const storyMatch = hash.match(/^#\/story\/(.+)$/);
+      if (storyMatch) {
+        const storyId = decodeURIComponent(storyMatch[1]);
+        const found =
+          edition.items.find((item) => item.id === storyId) ??
+          savedItems.find((item) => item.id === storyId);
+        if (found) {
+          setActiveArticle(found);
+          setReadIds((prev) => (prev.includes(found.id) ? prev : [...prev, found.id]));
+        }
+        return;
+      }
+      if (hash === '' || hash === '#' || hash === '#/') {
+        setActiveArticle(null);
+      }
+    };
+
+    if (!hashInitializedRef.current) {
+      hashInitializedRef.current = true;
+      applyHash();
+    }
+    window.addEventListener('hashchange', applyHash);
+    return () => window.removeEventListener('hashchange', applyHash);
+  }, [edition.items, savedItems]);
+
+  useEffect(() => {
+    if (!hashInitializedRef.current) return;
+    const desiredHash = activeArticle
+      ? `#/story/${encodeURIComponent(activeArticle.id)}`
+      : selectedCategory !== 'all'
+        ? `#/category/${selectedCategory}`
+        : '#/';
+    const currentHash = window.location.hash || '#/';
+    if (currentHash !== desiredHash) {
+      const targetUrl =
+        desiredHash === '#/'
+          ? `${window.location.pathname}${window.location.search}`
+          : `${window.location.pathname}${window.location.search}${desiredHash}`;
+      window.history.replaceState(null, '', targetUrl);
+    }
+  }, [selectedCategory, activeArticle]);
+
   const domainSnapshots = useMemo(
     () =>
       CATEGORIES.map((cat) => ({
@@ -712,20 +780,6 @@ export function App() {
             </div>
           )}
 
-          <DashboardStrip
-            categories={CATEGORIES}
-            items={edition.items}
-            readIds={readIds}
-            selectedCategory={selectedCategory}
-            unreadOnly={unreadOnly}
-            copied={copiedDigest}
-            lang={lang}
-            onSelectCategory={setSelectedCategory}
-            onToggleUnreadOnly={() => setUnreadOnly((v) => !v)}
-            onResetRead={resetReadProgress}
-            onCopyDigest={handleCopyDigest}
-          />
-
           <AnimatePresence initial={false}>
             {isDefaultView && leadStory && (
               <motion.div
@@ -734,7 +788,7 @@ export function App() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.24, ease: 'easeOut' }}
-                className="relative mb-10 overflow-hidden rounded-3xl border border-[var(--ax-border)] bg-gradient-to-br from-indigo-50/60 via-white/55 to-sky-50/45 p-4 shadow-[var(--ax-shadow-card)] backdrop-blur-md sm:p-6 dark:from-indigo-950/25 dark:via-[#111118]/75 dark:to-slate-950/45"
+                className="relative mb-6 overflow-hidden rounded-3xl border border-[var(--ax-border)] bg-gradient-to-br from-indigo-50/60 via-white/55 to-sky-50/45 p-4 shadow-[var(--ax-shadow-card)] backdrop-blur-md sm:p-6 dark:from-indigo-950/25 dark:via-[#111118]/75 dark:to-slate-950/45"
               >
                 <motion.div
                   aria-hidden="true"
@@ -766,6 +820,21 @@ export function App() {
               </motion.div>
             )}
           </AnimatePresence>
+
+          {/* News-first layout: place DashboardStrip below the Lead Story hero in default view */}
+          <DashboardStrip
+            categories={CATEGORIES}
+            items={edition.items}
+            readIds={readIds}
+            selectedCategory={selectedCategory}
+            unreadOnly={unreadOnly}
+            copied={copiedDigest}
+            lang={lang}
+            onSelectCategory={setSelectedCategory}
+            onToggleUnreadOnly={() => setUnreadOnly((v) => !v)}
+            onResetRead={resetReadProgress}
+            onCopyDigest={handleCopyDigest}
+          />
 
           {/* Horizontally Scrollable Category Filter Bar with Sliding layoutId Pill */}
           <section className="mb-6 flex flex-col gap-3 border-b border-[var(--ax-border)] pb-4 sm:flex-row sm:items-center sm:justify-between">
@@ -956,6 +1025,8 @@ export function App() {
                           index={idx}
                           isSaved={savedIdSet.has(item.id)}
                           isRead={readIds.includes(item.id)}
+                          isFeatured={Boolean(leadStory && item.id === leadStory.id)}
+                          referenceMs={editionReferenceMs}
                           lang={lang}
                           onOpen={openArticle}
                           onToggleSave={toggleSave}
@@ -977,6 +1048,7 @@ export function App() {
                     index={idx}
                     isSaved={savedIdSet.has(item.id)}
                     isRead={readIds.includes(item.id)}
+                    referenceMs={editionReferenceMs}
                     lang={lang}
                     onOpen={openArticle}
                     onToggleSave={toggleSave}

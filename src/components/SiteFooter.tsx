@@ -1,4 +1,4 @@
-import { Mail, Scale, User } from 'lucide-react';
+import { Mail, Scale, ShieldCheck, User } from 'lucide-react';
 import type { CategoryId, CategoryMeta } from '@/data/dailyBriefing';
 import { UI_COPY, getLocalizedCategory, type Language } from '@/i18n';
 import type { InfoModalTab } from '@/components/InfoModal';
@@ -109,6 +109,18 @@ export function SiteFooter({
                 >
                   <Scale className="h-3.5 w-3.5 text-indigo-300" />
                   <span>{t.copyrightOpenFeeds}</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    document.getElementById('privacy')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-md py-0.5 text-sm font-medium text-slate-300 transition hover:text-white focus-visible:ring-2 focus-visible:ring-indigo-400/70 focus-visible:outline-none"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 text-indigo-300" />
+                  <span>{t.privacy}</span>
                 </button>
               </li>
               <li>

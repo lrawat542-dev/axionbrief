@@ -7,8 +7,9 @@ export function PrivacyTrustStrip({ lang }: { lang: Language }) {
   const t = UI_COPY[lang];
   return (
     <section
+      id="privacy"
       aria-labelledby="privacy-trust-heading"
-      className="ax-glass-panel mt-10 rounded-3xl border border-[var(--ax-border)] bg-[var(--ax-surface)] p-6 shadow-[var(--ax-shadow-card)] sm:p-8"
+      className="ax-glass-panel mt-10 scroll-mt-24 rounded-3xl border border-[var(--ax-border)] bg-[var(--ax-surface)] p-6 shadow-[var(--ax-shadow-card)] sm:p-8"
     >
       <div className="max-w-2xl">
         <p className="font-mono-label text-[11px] font-semibold tracking-[0.14em] text-indigo-700 uppercase dark:text-indigo-400">

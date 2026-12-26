@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Maximize2, Minimize2, Pin } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, Link2, Maximize2, Minimize2, Pin } from 'lucide-react';
 import type { CategoryMeta, NewsItem } from '@/data/dailyBriefing';
 import {
   UI_COPY,
@@ -74,6 +74,39 @@ export function QuickBriefDialog({
 }: QuickBriefDialogProps) {
   const t = UI_COPY[lang];
   const [focusExpanded, setFocusExpanded] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const copyLinkTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyLinkTimerRef.current !== null) {
+        window.clearTimeout(copyLinkTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyLink = async () => {
+    if (!article) return;
+    const shareUrl = `${window.location.origin}${window.location.pathname}#/story/${encodeURIComponent(article.id)}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = shareUrl;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setCopiedLink(true);
+    if (copyLinkTimerRef.current !== null) {
+      window.clearTimeout(copyLinkTimerRef.current);
+    }
+    copyLinkTimerRef.current = window.setTimeout(() => setCopiedLink(false), 2000);
+  };
+
   const isExpanded = Boolean(article) && focusExpanded;
   const safeArticleUrl = article ? sanitizeExternalUrl(article.sourceUrl) : null;
   const safeLicenseUrl =
@@ -81,11 +114,17 @@ export function QuickBriefDialog({
   const isTranslated = Boolean(article && lang === 'hi' && article.hi?.title);
   const localizedArticle = article ? getLocalizedStory(article, lang) : null;
   const localizedCategory = category ? getLocalizedCategory(category, lang) : null;
-  const readerParagraphs = localizedArticle
+  const normalizeLine = (text: string) =>
+    text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const rawParagraphs = localizedArticle
     ? localizedArticle.fullContent && localizedArticle.fullContent.length > 0
       ? localizedArticle.fullContent
       : [localizedArticle.summary]
     : [];
+  const normHeadline = localizedArticle ? normalizeLine(localizedArticle.title) : '';
+  const readerParagraphs = rawParagraphs.filter(
+    (p, idx) => !(idx === 0 && normHeadline && normalizeLine(p) === normHeadline),
+  );
 
   return (
     <Dialog
@@ -290,6 +329,24 @@ export function QuickBriefDialog({
                       )}
                     </div>
                   )}
+
+                  <Button
+                    variant="outline"
+                    onClick={handleCopyLink}
+                    className="font-medium"
+                  >
+                    {copiedLink ? (
+                      <>
+                        <Check className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+                        {t.linkCopied}
+                      </>
+                    ) : (
+                      <>
+                        <Link2 className="h-4 w-4" />
+                        {t.copyLink}
+                      </>
+                    )}
+                  </Button>
                 </div>
 
                 {safeArticleUrl && (

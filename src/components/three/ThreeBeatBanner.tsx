@@ -376,7 +376,7 @@ export function ThreeBeatBanner({
     syncLoopRef.current();
   }, [category, shouldRenderCanvas]);
 
-  const heightClass = variant === 'hero' ? 'h-28 sm:h-32' : 'h-20 sm:h-24';
+  const heightClass = variant === 'hero' ? 'h-24 sm:h-32' : 'h-20 sm:h-24';
   const showFallback = !shouldRenderCanvas || contextLost;
 
   return (

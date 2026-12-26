@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import type { CategoryMeta, NewsItem } from '@/data/dailyBriefing';
 import {
   UI_COPY,
+  formatLocalizedReadTime,
   formatLocalizedShortDate,
   getLocalizedCategory,
   getLocalizedStory,
@@ -22,10 +23,14 @@ interface StoryCardProps {
   index: number;
   isSaved: boolean;
   isRead: boolean;
+  isFeatured?: boolean;
+  referenceMs?: number;
   lang: Language;
   onOpen: (story: NewsItem) => void;
   onToggleSave: (story: NewsItem) => void;
 }
+
+const FORTY_EIGHT_HOURS_MS = 48 * 60 * 60 * 1000;
 
 export function StoryCard({
   item,
@@ -33,6 +38,8 @@ export function StoryCard({
   index,
   isSaved,
   isRead,
+  isFeatured = false,
+  referenceMs,
   lang,
   onOpen,
   onToggleSave,
@@ -41,6 +48,11 @@ export function StoryCard({
   const localizedCat = getLocalizedCategory(category, lang);
   const localizedStory = getLocalizedStory(item, lang);
   const isTranslated = lang === 'hi' && Boolean(item.hi?.title);
+  const publishedMs = item.publishedAtIso ? Date.parse(item.publishedAtIso) : NaN;
+  const isOlderThan48h =
+    typeof referenceMs === 'number' &&
+    Number.isFinite(publishedMs) &&
+    referenceMs - publishedMs > FORTY_EIGHT_HOURS_MS;
   return (
     <motion.div
       layout="position"
@@ -94,6 +106,11 @@ export function StoryCard({
                   <CategoryIcon category={item.category} className="h-3 w-3" />
                   {localizedCat.shortLabel}
                 </Badge>
+                {isFeatured && (
+                  <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-200">
+                    {t.featuredAbove}
+                  </span>
+                )}
                 {isRead && (
                   <span
                     className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300"
@@ -155,27 +172,41 @@ export function StoryCard({
             </p>
           </div>
 
-          <div className="mt-5 flex items-center justify-between border-t border-[var(--ax-border)] pt-3.5 text-xs">
-            <div
-              title={`${t.courtesy} ${item.sourceName}${item.author ? ` · ${t.byAuthor} ${item.author}` : ''}`}
-              className="min-w-0 truncate pr-2 text-zinc-600 dark:text-zinc-400"
-            >
-              {t.courtesy}{' '}
-              <span className="font-semibold text-zinc-800 dark:text-zinc-200">
-                {item.sourceName}
+          <div className="mt-5 flex flex-col gap-2 border-t border-[var(--ax-border)] pt-3.5 text-xs">
+            <div className="flex min-w-0 items-center justify-between gap-2 text-zinc-600 dark:text-zinc-400">
+              <span
+                title={`${t.courtesy} ${item.sourceName}${item.author ? ` · ${t.byAuthor} ${item.author}` : ''}`}
+                className="min-w-0 truncate"
+              >
+                {t.courtesy}{' '}
+                <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                  {item.sourceName}
+                </span>
+                {item.author ? ` · ${item.author}` : ''}
               </span>
-              {item.author ? ` · ${item.author}` : ''}
               {item.publishedAt ? (
-                <span className="font-mono-label text-[11px]">{` · ${formatLocalizedShortDate(item.publishedAt, lang)}`}</span>
+                <span
+                  className={cn(
+                    'font-mono-label shrink-0 text-[11px]',
+                    isOlderThan48h && 'font-semibold text-stone-800 dark:text-slate-200',
+                  )}
+                >
+                  {formatLocalizedShortDate(item.publishedAt, lang)}
+                </span>
               ) : null}
             </div>
-            <button
-              type="button"
-              onClick={() => onOpen(item)}
-              className="shrink-0 cursor-pointer text-xs font-semibold text-indigo-700 transition-transform hover:underline active:scale-[0.98] focus-visible:underline focus-visible:outline-none dark:text-indigo-400"
-            >
-              {t.briefArrow}
-            </button>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono-label text-[11px] text-stone-600 dark:text-slate-400">
+                {formatLocalizedReadTime(item.readTime, lang)}
+              </span>
+              <button
+                type="button"
+                onClick={() => onOpen(item)}
+                className="shrink-0 cursor-pointer text-xs font-semibold text-indigo-700 transition-transform hover:underline active:scale-[0.98] focus-visible:underline focus-visible:outline-none dark:text-indigo-400"
+              >
+                {t.briefArrow}
+              </button>
+            </div>
           </div>
           </div>
         </Card>

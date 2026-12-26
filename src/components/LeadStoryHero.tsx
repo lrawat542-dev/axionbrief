@@ -347,19 +347,19 @@ export function LeadStoryHero({
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-zinc-700 dark:text-zinc-300">
-                        <span className={cn('h-1.5 w-1.5 rounded-full', category.dotClass)} />
-                        {localizedCat.label}
+                    <div className="flex min-w-0 items-center justify-between gap-2">
+                      <span className="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-semibold text-zinc-700 dark:text-zinc-300">
+                        <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', category.dotClass)} />
+                        <span className="truncate">{localizedCat.label}</span>
                       </span>
                       <span
                         title={`${t.courtesy} ${story.sourceName}`}
-                        className="font-mono-label inline-flex shrink-0 items-center gap-1 text-[10px] text-zinc-600 dark:text-zinc-400"
+                        className="font-mono-label inline-flex max-w-[48%] shrink-0 items-center gap-1 text-[10px] text-zinc-600 dark:text-zinc-400"
                       >
                         {readIds.includes(story.id) && (
-                          <Check className="h-3 w-3 text-emerald-700 dark:text-emerald-400" />
+                          <Check className="h-3 w-3 shrink-0 text-emerald-700 dark:text-emerald-400" />
                         )}
-                        {story.sourceName}
+                        <span className="truncate">{story.sourceName}</span>
                       </span>
                     </div>
                     <p className="font-editorial line-clamp-2 text-[15px] font-bold leading-snug text-zinc-950 group-hover:text-indigo-700 dark:text-zinc-100 dark:group-hover:text-indigo-400">

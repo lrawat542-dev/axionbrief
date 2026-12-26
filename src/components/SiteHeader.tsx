@@ -101,12 +101,12 @@ export function SiteHeader({
   return (
     <header
       ref={headerRef}
-      className="ax-glass-panel sticky top-0 z-30 border-b border-[var(--ax-border)] bg-white/75 shadow-[0_1px_0_var(--ax-border),0_8px_24px_-16px_rgba(15,23,42,0.14)] dark:bg-[#07070a]/75"
+      className="ax-glass-panel sticky top-0 z-30 border-b border-[var(--ax-border)] bg-white/95 shadow-[0_1px_0_var(--ax-border),0_8px_24px_-16px_rgba(15,23,42,0.14)] dark:bg-[#0b1120]/95"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8">
         {/* Masthead Brand */}
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex min-w-0 items-center justify-between gap-2 sm:gap-3">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={onResetHome}
@@ -115,7 +115,7 @@ export function SiteHeader({
             >
               <AxionLogo className="h-9 w-9 shadow-xs sm:h-10 sm:w-10" />
             </button>
-            <div>
+            <div className="min-w-0">
               <button
                 type="button"
                 onClick={onResetHome}
@@ -160,7 +160,7 @@ export function SiteHeader({
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:hidden">
+          <div className="flex shrink-0 items-center gap-1.5 sm:hidden">
             <div
               role="group"
               aria-label="Language"
@@ -208,8 +208,8 @@ export function SiteHeader({
         </div>
 
         {/* Search & Controls */}
-        <div className="flex flex-1 items-center justify-end gap-2 sm:max-w-lg sm:gap-2.5">
-          <div className="relative flex-1">
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:max-w-md lg:max-w-lg sm:gap-2.5">
+          <div className="relative min-w-0 flex-1">
             <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-stone-500 dark:text-slate-400" />
             <Input
               value={searchQuery}

@@ -365,10 +365,13 @@ export function isBlocked(rawUrl, blocklist = { urls: [], domains: [] }) {
   );
 }
 
-// Strip only HTML comments and an explicit allowlist of real HTML tag names
+// Strip full non-content blocks (<svg>, <script>, <style>, <noscript>) before stripping tags.
+const NON_CONTENT_BLOCK_RE = /<(svg|script|style|noscript)\b[\s\S]*?<\/\1>/gi;
+
+// Strip only HTML comments and an explicit allowlist of real HTML + SVG tag names
 // (never math comparisons like "p<n and m>k" or generics like "List<T>").
 const REAL_HTML_TAG_RE =
-  /<!--[\s\S]*?-->|<\/?(?:p|div|span|a|br|hr|strong|b|em|i|u|ul|ol|li|h[1-6]|img|figure|figcaption|blockquote|pre|code|table|thead|tbody|tr|td|th|section|article|header|footer|nav|aside|main|small|sub|sup|mark|time|iframe|script|style|noscript|svg|path|button|input|form|label|dl|dt|dd|cite|abbr|del|ins|s|q)(?=\s|\/?>)(?:\s+[^<>]*)?\/?>/gi;
+  /<!--[\s\S]*?-->|<\/?(?:p|div|span|a|br|hr|strong|b|em|i|u|ul|ol|li|h[1-6]|img|figure|figcaption|blockquote|pre|code|table|thead|tbody|tr|td|th|section|article|header|footer|nav|aside|main|small|sub|sup|mark|time|iframe|script|style|noscript|svg|path|circle|rect|ellipse|polygon|polyline|line|g|defs|use|symbol|clipPath|linearGradient|radialGradient|stop|tspan|text|button|input|form|label|dl|dt|dd|cite|abbr|del|ins|s|q)(?=\s|\/?>)(?:\s+[^<>]*)?\/?>/gi;
 
 export function decodeHtml(str = '') {
   if (typeof str !== 'string') return '';
@@ -379,6 +382,7 @@ export function decodeHtml(str = '') {
     // Keep original string if entity decoder encounters malformed input.
   }
   decoded = decoded
+    .replace(NON_CONTENT_BLOCK_RE, ' ')
     .replace(/^\s*<p[^>]*>\s*by\b[\s\S]*?<\/p>\s*/i, '')
     .replace(REAL_HTML_TAG_RE, ' ');
   // Second pass handles double-encoded entities (e.g., &amp;rsquo; or &lt;p&gt;).
@@ -388,6 +392,7 @@ export function decodeHtml(str = '') {
     // Ignore secondary decode errors.
   }
   return decoded
+    .replace(NON_CONTENT_BLOCK_RE, ' ')
     .replace(/^\s*<p[^>]*>\s*by\b[\s\S]*?<\/p>\s*/i, '')
     .replace(REAL_HTML_TAG_RE, ' ')
     .replace(/\u00a0/g, ' ')
@@ -688,13 +693,29 @@ function stripPublisherSuffix(title, sourceName) {
 }
 
 export function cleanDescription(text) {
-  return text
+  let out = String(text ?? '')
     .replace(/^arXiv:\S+\s+Announce Type:\s*\S+\s+Abstract:\s*/i, '')
-    .replace(/^(?:Background|Abstract|Introduction|Summary|Author summary)\s+/i, '')
     .replace(/\s*The post [\s\S]*? appeared first on [^\n.]*\.?\s*$/i, '')
     .replace(/\s*(?:The\s+)?\[(?:\.{2,3}|…)\]\s*$/i, '')
     .replace(/\s+/g, ' ')
     .trim();
+
+  // Strip stacked leading feed boilerplate prefixes (reading time, promos, crumbs, "Read more...").
+  const leadingPatterns = [
+    /^\d+\s+min(?:ute)?s?\s+read\b[\s·\-–—|:]*/i,
+    /^Explore\s+Hubble\s+Science\b[\s·\-–—|:]*/i,
+    /^(?:Home|News|Science|Space|World|India)\s*[>»/›]\s*(?:[^.!?]{1,40}[>»/›]\s*)*/i,
+    /^Read\s+more(?:\s+about\s+[^.!?]+)?[.!:]?\s*/i,
+    /^(?:Background|Abstract|Introduction|Summary|Author summary)\s+/i,
+  ];
+  for (let pass = 0; pass < 3; pass++) {
+    const before = out;
+    for (const re of leadingPatterns) {
+      out = out.replace(re, '').trim();
+    }
+    if (out === before) break;
+  }
+  return out;
 }
 
 export function isWeakSummary(text) {
@@ -882,13 +903,16 @@ export function parseFeedItems(
       ? `Latest report from ${sourceConfig.sourceName}. Open the original link for full coverage.`
       : truncateAtWord(cleanedDesc, 220);
 
-    const extractedParagraphs = splitLongParagraphs(extractParagraphs(rawDescHtml));
+    const normTitle = normalizeTitleKey(title);
+    const extractedParagraphs = splitLongParagraphs(extractParagraphs(rawDescHtml)).filter(
+      (p) => normalizeTitleKey(p) !== normTitle,
+    );
     const fullContent =
       extractedParagraphs.length > 0
         ? extractedParagraphs
-        : fallbackUsed
+        : fallbackUsed || normalizeTitleKey(cleanedDesc) === normTitle
           ? []
-          : [cleanDescription(rawDesc)];
+          : [cleanedDesc];
 
     const author = extractAuthor(entry);
     const licenseName =

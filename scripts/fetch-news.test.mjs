@@ -762,3 +762,32 @@ test('DD News and unlicensed sources strip fullContent and hi.fullContent and ca
   assert.deepEqual(split.full.fullContents[licensedItem.id], licensedItem.fullContent);
   assert.deepEqual(split.hi.translations[licensedItem.id]?.fullContent, licensedItem.hi.fullContent);
 });
+
+test('decodeHtml and extractParagraphs strip full SVG/script/style blocks and SVG element tags', () => {
+  assert.equal(
+    decodeHtml('Before <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4"/></svg> <circle cx="8" r="4"/> After'),
+    'Before After',
+  );
+  assert.equal(
+    decodeHtml('Lead <script>window.x=1;</script><style>.a{color:red}</style> Body'),
+    'Lead Body',
+  );
+  // Math and generics must still survive.
+  assert.equal(decodeHtml('p&lt;n and m&gt;k List&lt;T&gt;'), 'p<n and m>k List<T>');
+  const paras = extractParagraphs(
+    '<svg><circle cx="8" r="4"/></svg><p>First real sentence about the telescope discovery in deep space.</p>',
+  );
+  assert.equal(paras.length, 1);
+  assert.ok(!paras[0].includes('circle') && !paras[0].includes('<'));
+});
+
+test('cleanDescription strips leading reading-time and feed promo boilerplate', () => {
+  assert.equal(
+    cleanDescription('5 min read Explore Hubble Science Astronomers observed a distant galaxy cluster.'),
+    'Astronomers observed a distant galaxy cluster.',
+  );
+  assert.equal(
+    cleanDescription('Read more about the launch window. Actual mission update begins here.'),
+    'Actual mission update begins here.',
+  );
+});
