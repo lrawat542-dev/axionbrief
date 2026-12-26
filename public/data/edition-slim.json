@@ -1,8 +1,8 @@
 {
-  "editionId": "6492c106dc86",
+  "editionId": "5aaac9b879c7",
   "dateLabel": "Saturday, December 26, 2026",
   "editionNumber": "Edition #360",
-  "updatedAt": "Updated 8:13 PM IST",
+  "updatedAt": "Updated 8:33 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -237,6 +237,20 @@
       "weightage": "standard"
     },
     {
+      "id": "india-68e5d77817",
+      "category": "india",
+      "title": "Vice-President urges educational institutions to prepare students for emerging opportunities in AI, technology",
+      "summary": "Vice-President C.P. Radhakrishnan on Saturday urged educational institutions to embrace artificial intelligence, technological advancements and innovation while instilling integrity, compassion, discipline and social...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/vice-president-urges-educational-institutions-to-prepare-students-for-emerging-opportunities-in-ai-technology",
+      "publishedAt": "Dec 26, 2026",
+      "publishedAtIso": "2026-12-26T13:14:36.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
       "id": "india-4c6846bb59",
       "category": "india",
       "title": "Tirudui ped: A bamboo voice that carries a community in India",
@@ -254,29 +268,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-4f9575f46e",
+      "id": "india-dae27870ea",
       "category": "india",
-      "title": "Six Days, Three Deals with Eyes Fixed on Viksit Bharat",
-      "summary": "How India turned a VUCA world into negotiating tables, and why 2027 must be the year of delivery In cricket, a hat-trick is rare enough to bring a stadium to its feet. In trade diplomacy, where a single agreement...",
+      "title": "Sheikh Hasina expresses ‘heartfelt gratitude’ to India for standing by Bangladesh during difficult times",
+      "summary": "Reaffirming her resolve to return to Dhaka in the coming days, former Bangladesh Prime Minister Sheikh Hasina on Saturday expressed gratitude to the government and people of India for standing by her country’s side...",
       "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/six-days-three-deals-with-eyes-fixed-on-viksit-bharat",
-      "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T13:20:05.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-113791d749",
-      "category": "india",
-      "title": "India-Peru Joint WTO Chairs Conference examines gender equality in international trade",
-      "summary": "The Centre for Trade and Investment Law (CTIL) and Chanakya National Law University (CNLU), Patna, have organised the first India-Peru Joint WTO Chairs Programme Academic Research Conference, focusing on gender...",
-      "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/india-peru-joint-wto-chairs-conference-examines-gender-equality-in-international-trade",
-      "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T11:56:20.000Z",
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/sheikh-hasina-expresses-heartfelt-gratitude-to-india-for-standing-by-bangladesh-during-difficult-times",
+      "publishedAt": "Dec 26, 2026",
+      "publishedAtIso": "2026-12-26T13:01:29.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
