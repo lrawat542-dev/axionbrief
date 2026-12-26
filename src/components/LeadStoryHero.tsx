@@ -1,9 +1,9 @@
-import { useMemo } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Check, Pin } from 'lucide-react';
 import { motion } from 'motion/react';
-import type { CategoryMeta, NewsItem } from '@/data/dailyBriefing';
+import type { CategoryId, CategoryMeta, NewsItem } from '@/data/dailyBriefing';
 import type { DomainSnapshot } from '@/components/EditionTicker';
-import { BeatGraphic } from '@/components/BeatGraphic';
+import { ThreeBannerSlot } from '@/components/three/ThreeBannerSlot';
 import {
   CategoryIcon,
   ExternalLinkIcon,
@@ -22,6 +22,10 @@ interface LeadStoryHeroProps {
   leadCategory: CategoryMeta;
   domainSnapshots: DomainSnapshot[];
   readIds: string[];
+  readProgress: number;
+  threeEnabled: boolean;
+  onToggleThree: () => void;
+  activeAudioCategory?: CategoryId | null;
   speechSupported: boolean;
   isDigestActive: boolean;
   isSpeechPlaying: boolean;
@@ -34,12 +38,34 @@ export function LeadStoryHero({
   leadCategory,
   domainSnapshots,
   readIds,
+  readProgress,
+  threeEnabled,
+  onToggleThree,
+  activeAudioCategory = null,
   speechSupported,
   isDigestActive,
   isSpeechPlaying,
   onOpenArticle,
   onListenDigest,
 }: LeadStoryHeroProps) {
+  const heroCardRef = useRef<HTMLDivElement | null>(null);
+  const [previewCategory, setPreviewCategory] = useState<CategoryId | null>(null);
+
+  const previewMeta = useMemo(
+    () =>
+      previewCategory
+        ? domainSnapshots.find((entry) => entry.category.id === previewCategory)?.category ??
+          null
+        : null,
+    [domainSnapshots, previewCategory],
+  );
+
+  const displayedCategory: CategoryId =
+    previewCategory ??
+    (isDigestActive && isSpeechPlaying && activeAudioCategory
+      ? activeAudioCategory
+      : leadStory.category);
+
   const leadTakeaways = useMemo(() => {
     const normalize = (s: string) => s.replace(/\s+/g, ' ').trim();
     const normSummary = normalize(leadStory.summary);
@@ -64,8 +90,8 @@ export function LeadStoryHero({
       className="mb-8 grid gap-5 sm:mb-10 lg:grid-cols-12 lg:gap-6"
     >
       {/* Lead Story Card */}
-      <TiltCard maxTilt={4.5} accentColor={leadStory.category} className="lg:col-span-7">
-        <Card className="group relative flex h-full flex-col overflow-hidden">
+      <TiltCard maxTilt={4.5} accentColor={displayedCategory} className="lg:col-span-7">
+        <Card ref={heroCardRef} className="group relative flex h-full flex-col overflow-hidden">
           <div
             aria-hidden="true"
             className={cn(
@@ -73,7 +99,16 @@ export function LeadStoryHero({
               leadCategory.borderAccentClass,
             )}
           />
-          <BeatGraphic category={leadStory.category} variant="hero" />
+          <ThreeBannerSlot
+            category={displayedCategory}
+            variant="hero"
+            enabled={threeEnabled}
+            onToggleEnabled={onToggleThree}
+            isAudioActive={isDigestActive && isSpeechPlaying}
+            readProgress={readProgress}
+            previewLabel={previewMeta?.shortLabel ?? null}
+            pointerTargetRef={heroCardRef}
+          />
           <div className="flex flex-1 flex-col justify-between p-6 pt-5 sm:p-8 sm:pt-6">
           <div>
             <div className="mb-5 flex flex-wrap items-center gap-2">
@@ -234,6 +269,14 @@ export function LeadStoryHero({
                 whileTap={{ scale: 0.985 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 28 }}
                 onClick={() => onOpenArticle(story)}
+                onMouseEnter={() => setPreviewCategory(category.id)}
+                onMouseLeave={() =>
+                  setPreviewCategory((prev) => (prev === category.id ? null : prev))
+                }
+                onFocus={() => setPreviewCategory(category.id)}
+                onBlur={() =>
+                  setPreviewCategory((prev) => (prev === category.id ? null : prev))
+                }
                 className="group flex w-full cursor-pointer items-start gap-3 py-3 text-left transition-colors focus-visible:rounded-lg focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none lg:py-2"
               >
                 <span className="font-mono-label mt-0.5 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">

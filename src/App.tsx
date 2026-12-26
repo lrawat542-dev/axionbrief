@@ -17,7 +17,6 @@ import {
 import { AmbientBackdrop } from '@/components/AmbientBackdrop';
 import { AudioBriefCta } from '@/components/AudioBriefCta';
 import { AudioMiniPlayer } from '@/components/AudioMiniPlayer';
-import { BeatGraphic } from '@/components/BeatGraphic';
 import { DashboardStrip } from '@/components/DashboardStrip';
 import { EditionTicker } from '@/components/EditionTicker';
 import { CategoryIcon } from '@/components/Icons';
@@ -29,6 +28,11 @@ import { QuickBriefDialog } from '@/components/QuickBriefDialog';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { StoryCard } from '@/components/StoryCard';
+import { ThreeBannerSlot } from '@/components/three/ThreeBannerSlot';
+import {
+  readThreePreference,
+  writeThreePreference,
+} from '@/components/three/capabilities';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useSpeechBrief } from '@/hooks/useSpeechBrief';
@@ -100,6 +104,7 @@ export function App() {
   );
   const [glassMode, setGlassMode] = useState<GlassMode>(readGlassMode);
   const [readerTextSize, setReaderTextSize] = useState<ReaderTextSize>(readReaderTextSize);
+  const [threeEnabled, setThreeEnabled] = useState<boolean>(readThreePreference);
 
   const [savedItems, setSavedItems] = useState<NewsItem[]>(() =>
     readSavedItems(SAVED_ITEMS_STORAGE_KEY),
@@ -138,6 +143,10 @@ export function App() {
   useEffect(() => {
     writeStorageValue(TEXT_SIZE_STORAGE_KEY, readerTextSize);
   }, [readerTextSize]);
+
+  useEffect(() => {
+    writeThreePreference(threeEnabled);
+  }, [threeEnabled]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -265,6 +274,24 @@ export function App() {
     !unreadOnly;
 
   const isDigestActive = speech.mode === 'digest' && speech.isActive;
+
+  const activeAudioCategory = useMemo(() => {
+    if (!isDigestActive || !speech.isPlaying || !speech.activeId) return null;
+    return (
+      DAILY_EDITION.items.find((item) => item.id === speech.activeId)?.category ?? null
+    );
+  }, [isDigestActive, speech.isPlaying, speech.activeId]);
+
+  const readProgress = useMemo(() => {
+    const total = DAILY_EDITION.items.length;
+    if (total === 0) return 0;
+    const count = DAILY_EDITION.items.filter((item) => readIds.includes(item.id)).length;
+    return Math.min(1, count / total);
+  }, [readIds]);
+
+  const toggleThreeEnabled = useCallback(() => {
+    setThreeEnabled((prev) => !prev);
+  }, []);
 
   const handleListenDigest = useCallback(() => {
     if (isDigestActive) {
@@ -471,6 +498,10 @@ export function App() {
                     leadCategory={categoryMap[leadStory.category]}
                     domainSnapshots={domainSnapshots}
                     readIds={readIds}
+                    readProgress={readProgress}
+                    threeEnabled={threeEnabled && isDefaultView}
+                    onToggleThree={toggleThreeEnabled}
+                    activeAudioCategory={activeAudioCategory}
                     speechSupported={speech.isSupported}
                     isDigestActive={isDigestActive}
                     isSpeechPlaying={speech.isPlaying}
@@ -555,7 +586,14 @@ export function App() {
                       activeCategoryMeta.borderAccentClass,
                     )}
                   />
-                  <BeatGraphic category={activeCategoryMeta.id} variant="spotlight" />
+                  <ThreeBannerSlot
+                    category={activeCategoryMeta.id}
+                    variant="spotlight"
+                    enabled={threeEnabled && !isDefaultView}
+                    onToggleEnabled={toggleThreeEnabled}
+                    isAudioActive={isDigestActive && speech.isPlaying}
+                    readProgress={readProgress}
+                  />
                   <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
                   <div className="flex items-center gap-3">
                     <div
