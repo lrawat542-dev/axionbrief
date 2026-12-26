@@ -94,8 +94,8 @@ export const CATEGORIES: CategoryMeta[] = [
  */
 export const DAILY_EDITION: DailyEdition = {
   "dateLabel": "Saturday, December 26, 2026",
-  "editionNumber": "Edition #359",
-  "updatedAt": "Updated 5:28 AM IST",
+  "editionNumber": "Edition #360",
+  "updatedAt": "Updated 6:26 AM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -286,6 +286,30 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
+      "id": "space-803ab0e095",
+      "category": "space",
+      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+      "summary": "5 min read Preparations for Next Moonwalk Simulations Underway (and Underwater) The three propulsive drones that make up NASA’s MoonFall mission scout the lunar surface in this artist’s concept. One drone is depicted...",
+      "fullContent": [
+        "Preparations for Next Moonwalk Simulations Underway (and Underwater)",
+        "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s Jet Propulsion Laboratory in Southern California. The mission, MoonFall, is part of Phase 1 of Moon Base, humanity’s first lunar outpost.",
+        "Since NASA announced MoonFall in March 2026, a team of about 140 JPL engineers and specialists has worked to refine the mission concept and drone design, construct prototypes, test systems in real and simulated environments, and plan the build-out of hardware. They’re currently field-testing flight software using a commercial drone. About a year from now, the first MoonFall drone will be complete and ready for environmental testing to ensure it can withstand the rigors of launch and landing.",
+        "“It’s been a whirlwind. We went from something that was barely a concept back in February to preliminary design to building hardware in such a short amount of time,” said Ray Baker, project manager for the MoonFall mission at JPL. “Now we’re entering a critical period, and we’re pumped to begin cutting metal.”",
+        "By the end of 2028, a trio of three-legged drones — each about 6.6 feet (2 meters) in diameter and 3.8 feet (1.2 meters) tall — will fly to the Moon (a fourth drone will stay on Earth as a spare). The mission will launch from Cape Canaveral Space Force Station in Florida aboard a Blue Origin New Glenn rocket. A customized version of Firefly Aerospace’s Elytra Dark spacecraft will separate from the rocket and transport the drones from Earth orbit to the Moon, then deploy them about 22 miles (35 kilometers) above the lunar surface. Each 550-pound (250-kilogram) drone will employ six small rocket engines to autonomously land in separate, strategically important locations.",
+        "Then, during the daylight hours of a single lunar day (about 14 Earth days), the drones will make up to four parabolic hops, with each drone aiming to cover about 3.1 miles (5 kilometers) in total. (Their total range will depend on the amount of fuel they expend on their initial descent to the surface.) The goal is to demonstrate the viability of MoonFall drones for future exploration and science endeavors while also transmitting never-before-seen images and other science data back to Earth.",
+        "“They’ll fly over and survey the terrain we can’t access with astronauts or rovers — doing reconnaissance for the Moon Base,” said Autumn Lui, deputy project manager for the mission at JPL. “We’re calling them drones because they’ll perform a similar function to terrestrial drones, but really these are small spacecraft in their own right.”",
+        "While route planning will be completed before the mission launches, the drones will rely on software and algorithms like those Ingenuity relied on to take off and land autonomously, using their navigation and hazard-avoidance cameras as well as other sensors to make adjustments in flight and pinpoint safe landing spots."
+      ],
+      "keyTakeaways": [],
+      "sourceName": "NASA JPL",
+      "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T17:00:09.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
       "id": "space-1be875c563",
       "category": "space",
       "title": "Hera’s asteroids spotlit in sunlight",
@@ -312,54 +336,28 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
-      "id": "space-5d19534502",
+      "id": "space-c7592ccca7",
       "category": "space",
-      "title": "Extended Hera mission will go to unknown asteroid",
-      "summary": "The European Space Agency’s Hera mission for planetary defence will go on to visit a third asteroid once its current exploration of the Didymos and Dimorphos binary system comes to an end next year. After an 11-month...",
+      "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+      "summary": "3 min read Preparations for Next Moonwalk Simulations Underway (and Underwater) NASA’s Curiosity Mars rover captured this selfie to celebrate the mission becoming the longest operating spacecraft on another world — a...",
       "fullContent": [
-        "The European Space Agency’s Hera mission for planetary defence will go on to visit a third asteroid once its current exploration of the Didymos and Dimorphos binary system comes to an end next year.",
-        "After an 11-month trip into the inner Asteroid Belt, on 8 May 2028 the spacecraft will perform a flyby of the 12-km-diameter asteroid Benguella, about which almost nothing is known.",
-        "Hera will then return to Didymos and Dimorphos at the end of that year to find out if the asteroids – and their surrounding cloud of boulders – have changed in the meantime.",
-        "“I am very happy to announce that ESA’s Space Safety Programme Board have agreed to a Hera mission extension well beyond our originally planned mission end next June,” comments Hera mission manager Ian Carnelli.",
-        "“Hera has been performing phenomenally well and that performance means we still have a substantial surplus of propellant, so the option to go further was open – and our scientific team had plenty of suggestions!",
-        "“What is exciting is that we are going on to an asteroid that is more than an order of magnitude bigger than our current binary system, and one that really is terra incognita for asteroid scientists!",
-        "Hera is currently undertaking a six-month exploration of 730-m-diamater Didymos and its 151-m-diamater Dimorphos moonlet, the latter the first Solar System object to have had its orbit measurably changed by human action after NASA’s DART spacecraft impacted it in 2022.",
-        "The demands of orbital mechanics mean that, after an 11-month cruise phase, Hera’s visit to Benguella will instead be a flyby lasting just a single day.",
-        "“Even such a quick flyby should teach us a ton,” explains Hera principal investigator Patrick Michel, Director of Research at CNRS / Observatoire de la Côte d'Azur. “Benguella sits in a size range we’ve barely explored, with an unknown spectral type, no observed light curves to give clues to its shape and spin as well as a mysterious origin.”",
-        "Michael Kueppers, ESA’s Hera project scientist, adds: “Every asteroid we visit brings surprises, and this one will have many for sure – then finally we will return to Didymos and Dimorphos to see how they might have evolved within a short human timeline, not an astronomical one!”"
+        "Preparations for Next Moonwalk Simulations Underway (and Underwater)",
+        "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the milestone. Since landing in Gale Crater in 2012, the rover has operated for 5,112 Martian days, or sols (a Martian day is 24 hours, 39 minutes), which is one more day than NASA’s Opportunity rover operated on Mars.",
+        "Snapped on Dec. 11 and Dec. 17, the 5,101st and 5,106th sols of Curiosity’s mission, the selfie shows the dust-covered rover in a valley nicknamed “Valle Grande,” with a butte nicknamed “Cordillera” looming behind. Curiosity recently drilled a rock sample in this location, where scientists noticed rice-grain-size flakes made from crystallized sediment.",
+        "Two years after landing, Curiosity began ascending the foothills of Mount Sharp, which rises up 3 miles (5 kilometers) from the floor of Gale Crater. Visible in the selfie’s distant background, the crater’s northern rim peeks through a dusty haze on the horizon. On Aug. 26, 2026, Curiosity set another record when its ascent reached 3,281 feet (1 kilometer).",
+        "Rover selfies are no simple affair. Curiosity’s are taken with the Mars Hand Lens Imager, or MAHLI, a camera on the end of the rover’s 7-foot-long (2.5-meter-long) robotic arm. Think of it as a selfie stick, albeit one that requires dozens of positions to capture different angles of the rover, as shown in this video taken by one of the black-and-white cameras on Curiosity’s mast, or “head.”",
+        "The new selfie consists of an initial 57 images — each requiring an arm movement — captured on Dec. 11 by MAHLI and stitched together on Earth. The rover’s Mast Camera, or Mastcam, took a second series of images on Dec. 17 to fill in scenery at the top of the selfie. The color in the images was adjusted to match lighting conditions as the human eye would see them on Earth.",
+        "The arm relies on braking mechanisms to help control its movements, and in recent years, engineers at NASA’s Jet Propulsion Laboratory in Southern California have minimized wear on those brakes by reserving arm movements primarily for science activities. It’s been five years since the rover has taken a selfie.",
+        "Joseph Carsten, the rover driver at NASA JPL who choreographed the arm motions for Curiosity’s very first selfie back in 2012, adapted that process to reduce wear on a rover arm for this latest selfie, reducing demand on the brakes to an amount similar to a day of normal science operations.",
+        "“The rover self-portrait is such an iconic and inspiring set of images. It’s a highlight of my career that I’ve been able to follow it from inception through its various iterations on Curiosity, adapt it for Perseverance, and now be part of this latest version,” Carsten said. “It’s a testament to all the people who built and operated Curiosity that it is still collecting valuable science data, now longer than any other Mars surface mission.”",
+        "Managed by Caltech in Pasadena, California, JPL built the rover and leads the mission on behalf of NASA’s Science Mission Directorate in Washington as part of the agency’s Mars Exploration Program portfolio. Malin Space Science Systems in San Diego built and operates both MAHLI and Mastcam."
       ],
       "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
-      "publishedAt": "Dec 22, 2026",
-      "publishedAtIso": "2026-12-22T09:59:14.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-989d3aa959",
-      "category": "space",
-      "title": "Artemis solar wing controller tested in Europe",
-      "summary": "The technology responsible for moving the European Service Module’s solar arrays that power NASA’s Orion spacecraft was recently tested at ESTEC, ESA’s technical centre in the Netherlands.",
-      "fullContent": [
-        "The technology responsible for moving the European Service Module’s solar arrays that power NASA’s Orion spacecraft was recently tested at ESTEC, ESA’s technical centre in the Netherlands.",
-        "A view of Orion during Artemis I. The SADM can be seen at the bottom of the solar wing, perpendicular to it and attached to the body of the European Service Module.",
-        "During Artemis missions, Orion and its crew rely on the European Service Module for propulsion, water, oxygen, thermal control and electricity. Four seven-metre-long solar wings, supplied by Airbus in the Netherlands, generate the spacecraft’s electrical power.",
-        "Keeping these wings pointed towards the Sun is the job of the European-built Solar Array Drive Assembly (SADA), which rotates and tilts each wing to maximise power generation.",
-        "The qualification model of the Solar Array Drive Mechanism up close. The cylinder in the forefront is the inner axis, with the grey cylinder and red top representing the outer axis.",
-        "“The European Service Module’s solar arrays are Orion’s sole source of electricity in space, so the SADA that pivots them towards the Sun is critical for keeping the spacecraft powered throughout the mission,” shares Yohann Roux, European Service Module avionics lead engineer at ESA.",
-        "The SADA also repositions the wings to protect them during engine firings and enables spacecraft inspections using cameras mounted at their tips.",
-        "The qualification models of two SADMs and one SADE being tested in Maxwell - these would control two of the European Service Module's four solar wings.",
-        "Supplied by Beyond Gravity in Switzerland, the SADA comprises four Solar Array Drive Mechanisms (SADM) controlled in pairs by two Solar Array Drive Electronics (SADE) units.",
-        "Each mechanism moves a solar wing around two axes: an inner axis tilts the wing forwards and backwards, while an outer axis allows continuous 360-degree rotation."
-      ],
-      "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/moon/artemis/artemis-solar-wing-controller-tested-in-europe",
-      "publishedAt": "Dec 22, 2026",
-      "publishedAtIso": "2026-12-22T08:58:32.000Z",
-      "readTime": "1 min read",
+      "sourceName": "NASA JPL",
+      "sourceUrl": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T16:02:41.000Z",
+      "readTime": "3 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
