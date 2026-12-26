@@ -7,6 +7,10 @@ const PRELOAD_RELOAD_KEY = 'axionbrief-preload-reload-at';
 const PRELOAD_RELOAD_COOLDOWN_MS = 60_000;
 
 window.addEventListener('vite:preloadError', (event) => {
+  if (navigator.onLine === false) {
+    event.preventDefault();
+    return;
+  }
   try {
     const rawLast = sessionStorage.getItem(PRELOAD_RELOAD_KEY);
     const lastAttempt = rawLast ? Number(rawLast) : 0;
