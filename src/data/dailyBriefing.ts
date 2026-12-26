@@ -95,7 +95,7 @@ export const CATEGORIES: CategoryMeta[] = [
 export const DAILY_EDITION: DailyEdition = {
   "dateLabel": "Saturday, December 26, 2026",
   "editionNumber": "Edition #360",
-  "updatedAt": "Updated 7:22 AM IST",
+  "updatedAt": "Updated 8:11 AM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -387,6 +387,32 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
+      "id": "world-4c6846bb59",
+      "category": "world",
+      "title": "Tirudui ped: A bamboo voice that carries a community in India",
+      "summary": "‘An instrument becomes meaningful when it is carried in the habits of a community’ Originally published on Global Voices Tirurdui ped, a traditional Sora musical instrument, Gunupur, Rayagada, Odisha, India...",
+      "fullContent": [
+        "‘An instrument becomes meaningful when it is carried in the habits of a community’",
+        "Originally published on Global Voices",
+        "Tirurdui ped, a traditional Sora musical instrument, Gunupur, Rayagada, Odisha, India. Screenshot from a video hosted on Wikimedia Commons ( CC BY-SA 4.0 ).",
+        "The Tirudui ped is a traditional bamboo musical instrument, played by the Sora, an Indigenous people who primarily live in Rayagada and Gajapati districts in southern Odisha, in eastern India. It can be mistaken for a simple bamboo stick. Listeners often confuse it with the Tarate, another instrument made of bamboo and brass, and the Sura Campet, made of horn and brass. All three are wind instruments, usually made of hollow wood with small holes, and few outsiders know them well. The Tirudui ped differs from both.",
+        "The Tirudui Ped is a wind instrument made from hollowed bamboo. It has five or more holes on one side and one on the other, and players direct air through them to produce different notes. The sound is silky and mellow, and has a lovely quality which seems to reflect that of the area in which the bamboo was sourced.",
+        "Furthermore, the sal leaf is also a key component in the making of this instrument. Sal trees grow in forests across eastern and central India, and people have long put them to practical use. Sal leaves are used to help join the bamboo sections. Plant resin can additionally be used when they can get it. As Panuel Gamango, a Sora cultural activist, explains:",
+        "When an instrument is made from the forest, its music carries the memory of the forest.",
+        "When I first heard the Tirudui ped, I thought of a “voice.” It was soft and surprisingly vivid. Unlike a drum or a trumpet, it did not seek to dominate those around it. Rather, it drifted through the air as if the forest, the open spaces and the village were talking with one another.",
+        "As a Wikimedian and cultural heritage researcher, I often find myself drawn to simple objects which are imbued with significant human importance. Tirudui ped is just such an item. Both its materials and the sounds it produces are sourced from, and then given back to, the local community.",
+        "Tirudui ped is a traditional bamboo musical instrument used by the Sora community of southern Odisha State, India. The device is small and easy to carry, and is used by farmers out in the fields. Photo via Wikimedia Commons by Abhishek Kumar Dash ( CC BY-SA 4.0 )."
+      ],
+      "keyTakeaways": [],
+      "sourceName": "Global Voices",
+      "sourceUrl": "https://globalvoices.org/2026/12/25/tirudui-ped-a-bamboo-voice-that-carries-a-community",
+      "publishedAt": "Dec 25, 2026",
+      "publishedAtIso": "2026-12-25T00:00:00.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "Global",
+      "weightage": "standard"
+    },
+    {
       "id": "world-77304bc37a",
       "category": "world",
       "title": "Yemen: Women forced into roadside births amid funding cuts",
@@ -409,32 +435,6 @@ export const DAILY_EDITION: DailyEdition = {
       "publishedAt": "Dec 25, 2026",
       "publishedAtIso": "2026-12-25T12:00:00.000Z",
       "readTime": "2 min read",
-      "impactLabel": "Global",
-      "weightage": "standard"
-    },
-    {
-      "id": "world-bf97a929b2",
-      "category": "world",
-      "title": "UN rights chief ‘appalled’ by US plan to deport Somali refugees",
-      "summary": "UN human rights chief Volker Türk said on Thursday he was “appalled” by a United States decision to remove Somali refugees who have not obtained permanent resident status, urging the US Administration to drop the plan.",
-      "fullContent": [
-        "UN human rights chief Volker Türk said on Thursday he was “appalled” by a United States decision to remove Somali refugees who have not obtained permanent resident status, urging the US Administration to drop the plan.",
-        "The Department of Homeland Security mandated that all Somali nationals with refugee status who have not obtained permanent residency must leave the country by 15 February 2027 or face deportation.",
-        "The plans rest on the “asserted grounds that this whole group of people poses harm to the United States,” Mr. Türk said in a statement issued in Geneva.",
-        "A federal judge temporarily suspended the measure on Wednesday, granting the roughly 4,400 people affected a reprieve until 8 January to allow both sides to present their arguments and to prevent irreparable harm.",
-        "The UN says that Somalia faces a severe humanitarian crisis with some 5.4 million people facing food insecurity.",
-        "Heavy fighting also recently erupted in the southwestern city of Baidoa.",
-        "In 2024, about 98,000 people born in Somalia were living in the United States, according to US Census Bureau estimates.",
-        "Under international human rights and refugee law, states are bound not to return people to places where they would be at risk of persecution, torture or other serious irreparable harm – a fundamental principle known as non-refoulement, the High Commissioner said.",
-        "“This principle of non-refoulement is a cornerstone of international law and must be assessed on an individual basis, case by case,” he said.",
-        "“It cannot be swept aside on a simple claim that an entire group of people poses a generalized threat.”"
-      ],
-      "keyTakeaways": [],
-      "sourceName": "UN News",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169073",
-      "publishedAt": "Dec 24, 2026",
-      "publishedAtIso": "2026-12-24T12:00:00.000Z",
-      "readTime": "1 min read",
       "impactLabel": "Global",
       "weightage": "standard"
     }
