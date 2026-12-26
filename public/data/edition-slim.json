@@ -1,8 +1,8 @@
 {
-  "editionId": "38bb1d6c3c21",
+  "editionId": "7314868aaf89",
   "dateLabel": "Sunday, December 27, 2026",
   "editionNumber": "Edition #360",
-  "updatedAt": "Updated 12:10 AM IST",
+  "updatedAt": "Updated 1:01 AM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -147,6 +147,37 @@
       "weightage": "standard"
     },
     {
+      "id": "space-964fec8065",
+      "category": "space",
+      "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+      "summary": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "NASA",
+      "sourceUrl": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere",
+      "publishedAt": "Dec 24, 2026",
+      "publishedAtIso": "2026-12-24T10:00:00.000Z",
+      "readTime": "3 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-803ab0e095",
+      "category": "space",
+      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+      "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s...",
+      "author": "Jet Propulsion Laboratory",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "NASA JPL",
+      "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T17:00:09.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
       "id": "space-1be875c563",
       "category": "space",
       "title": "Hera’s asteroids spotlit in sunlight",
@@ -156,34 +187,6 @@
       "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
       "publishedAt": "Dec 23, 2026",
       "publishedAtIso": "2026-12-23T13:56:16.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-5d19534502",
-      "category": "space",
-      "title": "Extended Hera mission will go to unknown asteroid",
-      "summary": "The European Space Agency’s Hera mission for planetary defence will go on to visit a third asteroid once its current exploration of the Didymos and Dimorphos binary system comes to an end next year. After an 11-month...",
-      "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
-      "publishedAt": "Dec 22, 2026",
-      "publishedAtIso": "2026-12-22T09:59:14.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-989d3aa959",
-      "category": "space",
-      "title": "Artemis solar wing controller tested in Europe",
-      "summary": "The technology responsible for moving the European Service Module’s solar arrays that power NASA’s Orion spacecraft was recently tested at ESTEC, ESA’s technical centre in the Netherlands.",
-      "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/moon/artemis/artemis-solar-wing-controller-tested-in-europe",
-      "publishedAt": "Dec 22, 2026",
-      "publishedAtIso": "2026-12-22T08:58:32.000Z",
       "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
