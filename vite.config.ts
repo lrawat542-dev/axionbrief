@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,10 +36,49 @@ function embedSlimEditionPlugin(): Plugin {
     };
 }
 
+function precacheBuildPlugin(): Plugin {
+    return {
+        name: 'axionbrief-precache-sw',
+        apply: 'build',
+        closeBundle() {
+            const distDir = path.resolve(__dirname, './dist');
+            const assetsDir = path.join(distDir, 'assets');
+            const swPath = path.join(distDir, 'sw.js');
+            if (!fs.existsSync(assetsDir) || !fs.existsSync(swPath)) return;
+
+            const assets = fs
+                .readdirSync(assetsDir)
+                .filter(
+                    (name) =>
+                        !name.startsWith('three-vendor') &&
+                        !name.startsWith('ThreeBeatBanner'),
+                )
+                .sort()
+                .map((name) => `./assets/${name}`);
+
+            const version = crypto
+                .createHash('sha256')
+                .update(assets.join('\n'))
+                .digest('hex')
+                .slice(0, 8);
+
+            const precacheList = ['./', './favicon.svg?v=2', ...assets];
+            const rawSw = fs.readFileSync(swPath, 'utf8');
+            const stampedSw = rawSw
+                .replace("'axionbrief-v2'", `'axionbrief-${version}'`)
+                .replace(
+                    "['./', './favicon.svg?v=2']",
+                    JSON.stringify(precacheList),
+                );
+            fs.writeFileSync(swPath, stampedSw, 'utf8');
+        },
+    };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
     base: './',
-    plugins: [plugin(), tailwindcss(), embedSlimEditionPlugin()],
+    plugins: [plugin(), tailwindcss(), embedSlimEditionPlugin(), precacheBuildPlugin()],
     resolve: {
         alias: {
             '@': path.resolve(__dirname, './src'),

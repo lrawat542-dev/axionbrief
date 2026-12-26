@@ -607,6 +607,8 @@ test('buildSplitEditionFiles separates slim, full, and hi payloads with determin
       keyTakeaways: [],
       sourceName: 'arXiv AI',
       sourceUrl: 'https://arxiv.org/abs/2612.00001',
+      licenseName: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
       publishedAt: 'Dec 26, 2026',
       readTime: '1 min read',
       impactLabel: 'AI Research',
@@ -644,4 +646,119 @@ test('buildSplitEditionFiles separates slim, full, and hi payloads with determin
   const escaped = escapeJsonForHtmlScript(JSON.stringify(a.slim));
   assert.equal(escaped.includes('<'), false);
   assert.ok(escaped.includes('\\u003cscript>'));
+});
+
+test('decodeHtml uses explicit HTML tag allowlist so math and generics survive', () => {
+  assert.equal(decodeHtml('p&lt;n and m&gt;k'), 'p<n and m>k');
+  assert.equal(decodeHtml('List&lt;T&gt;'), 'List<T>');
+  assert.equal(decodeHtml('&lt;p&gt;text&lt;/p&gt;'), 'text');
+  assert.equal(decodeHtml('before <!-- hidden note --> after'), 'before after');
+});
+
+test('computeEditionId rotates when featured, weightage, pinnedUntil, or impactLabel changes', () => {
+  const base = [
+    {
+      id: 'cyber-1234567890',
+      category: 'cyber',
+      title: 'Advisory update',
+      summary: 'Short excerpt.',
+      sourceUrl: 'https://www.cisa.gov/advisory/1',
+      licenseName: 'US Public Domain',
+      impactLabel: 'Threat Alert',
+      weightage: 'standard',
+      featured: false,
+    },
+  ];
+  const baseId = computeEditionId(base);
+  assert.notEqual(
+    computeEditionId([{ ...base[0], featured: true }]),
+    baseId,
+  );
+  assert.notEqual(
+    computeEditionId([{ ...base[0], weightage: 'high' }]),
+    baseId,
+  );
+  assert.notEqual(
+    computeEditionId([{ ...base[0], pinnedUntil: '2026-12-27T12:00:00.000Z' }]),
+    baseId,
+  );
+  assert.notEqual(
+    computeEditionId([{ ...base[0], impactLabel: 'Lead Story' }]),
+    baseId,
+  );
+});
+
+test('DD News and unlicensed sources strip fullContent and hi.fullContent and cap summary at 280 chars', () => {
+  const longSummary = 'National policy update details. '.repeat(14).trim();
+  assert.ok(longSummary.length > 280);
+
+  const ddItem = {
+    id: 'india-dd00000001',
+    category: 'india',
+    title: 'DD News policy update',
+    summary: longSummary,
+    fullContent: ['Full paragraph one from DD News.', 'Full paragraph two from DD News.'],
+    keyTakeaways: [],
+    sourceName: 'DD News',
+    sourceUrl: 'https://ddnews.gov.in/en/sample-story-1',
+    publishedAt: 'Dec 26, 2026',
+    publishedAtIso: '2026-12-26T10:00:00.000Z',
+    readTime: '3 min read',
+    impactLabel: 'India News',
+    licenseName: '',
+    hi: {
+      title: 'डीडी न्यूज़ नीति अद्यतन',
+      summary: 'संक्षिप्त सारांश।',
+      keyTakeaways: [],
+      fullContent: ['पूर्ण हिंदी अनुच्छेद एक।', 'पूर्ण हिंदी अनुच्छेद दो।'],
+    },
+  };
+
+  const licensedItem = {
+    id: 'health-cc00000001',
+    category: 'health',
+    title: 'Open licensed medical study',
+    summary: 'Concise study summary.',
+    fullContent: ['Licensed paragraph one.', 'Licensed paragraph two.'],
+    keyTakeaways: [],
+    sourceName: 'PLOS Medicine',
+    sourceUrl: 'https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1000001',
+    publishedAt: 'Dec 26, 2026',
+    publishedAtIso: '2026-12-26T10:00:00.000Z',
+    readTime: '2 min read',
+    impactLabel: 'Health & Research',
+    licenseName: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    hi: {
+      title: 'ओपन लाइसेंस चिकित्सा अध्ययन',
+      summary: 'संक्षिप्त अध्ययन सारांश।',
+      keyTakeaways: [],
+      fullContent: ['लाइसेंसयुक्त हिंदी अनुच्छेद।'],
+    },
+  };
+
+  const merged = mergeEdition({
+    existingItems: [ddItem],
+    fetchedByCategory: new Map([['health', [licensedItem]]]),
+    now: new Date('2026-12-26T12:00:00.000Z'),
+  });
+
+  const mergedDd = merged.items.find((i) => i.sourceUrl === ddItem.sourceUrl);
+  assert.ok(mergedDd);
+  assert.equal(mergedDd.fullContent, undefined);
+  assert.equal(mergedDd.hi?.fullContent, undefined);
+  assert.ok(mergedDd.summary.length <= 280);
+
+  const split = buildSplitEditionFiles({
+    dateLabel: 'Saturday, December 26, 2026',
+    editionNumber: 'Edition #360',
+    updatedAt: 'Updated 6:00 PM IST',
+    items: [ddItem, licensedItem],
+  });
+
+  assert.equal(split.full.fullContents[ddItem.id], undefined);
+  assert.equal(split.hi.translations[ddItem.id]?.fullContent, undefined);
+  assert.ok(split.slim.items.find((i) => i.id === ddItem.id).summary.length <= 280);
+  assert.deepEqual(split.full.fullContents[licensedItem.id], licensedItem.fullContent);
+  assert.deepEqual(split.hi.translations[licensedItem.id]?.fullContent, licensedItem.hi.fullContent);
 });

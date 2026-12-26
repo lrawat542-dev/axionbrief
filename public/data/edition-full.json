@@ -1,21 +1,6 @@
 {
-  "editionId": "e1b67daad614",
+  "editionId": "008415d4e8fc",
   "fullContents": {
-    "ai-ebf483e09d": [
-      "Recent work reports that language-model agents can infer properties of neural networks directly from their weights. For biological sequence models, we are often interested in what a model learned from its training data, including which organisms contributed sequences, which task it learned and which motifs it recognises.",
-      "We tested five large language models (LLMs), two frontier and three open-weight, in a Python sandbox that prohibited forward passes and Internet access. We scrambled each target's weights without changing its function and varied the information available to the agent. From weights alone, Opus 5.5 correctly ordered checkpoints in all 54 attempts and identified the type of edit in 69 of 72.",
-      "Given eight unlabelled references, Opus 5.5 and Fable 5.2 always found both DNA models from the target's training clade but named the clade correctly in only 13 of 36 and 7 of 12 attempts, respectively. Across the five LLMs, clade accuracy rose from 6-50% with transformer blocks alone to 92-100% with one labelled reference per clade. Fable 5.2 recovered the sequence period of all ten models trained with period 5 or 7, and when provided with attention measurements, Fable 5.2 and Opus 5.5 answered correctly on every attempt under both prompts. Across four ESM-2 model sizes, Opus 5.5 recovered 99.6% of the scrambled amino-acid assignments and identified 85% of the top attention heads for residue contacts in the largest model. In this study, we show how to disentangle the contributions of model weights, reference labels and prior knowledge to an agent's interpretation. By linking features such as residue contacts to individual components of biological foundation models, we can turn observations about what these models have learned into measurable hypotheses about how they make predictions."
-    ],
-    "ai-9a5f53fba6": [
-      "Linear attention replaces the softmax of a transformer with a dot product, so the whole past fits in a fixed-size state matrix. Recent production models use it in most of their layers. We ask whether such a model can carry out any computation, and prove in Lean 4 that it can.",
-      "For every partial recursive function f, there is one fixed transformer with a single layer that, given the prompt bos a^n and greedy chain-of-thought decoding over exact rational numbers, halts exactly when f(n) is defined and then outputs f(n) in unary. This holds for vanilla linear attention, normalized linear attention and the delta rule, and halting is undecidable for all three.",
-      "The proof simulates counter machines one token per step: the last token carries the machine's label, and the attention state holds its counters. A Lean proof of Minsky's theorem links counter machines to the partial recursive functions, and all proofs use only Lean's standard axioms. With fixed precision the same models accept only regular languages, so precision is the resource that must grow. Our constructions need O(log t) bits after t tokens for vanilla and normalized attention, and O(t) bits for the delta rule. We compare the model part by part with deployed linear-attention models and with earlier proofs, and we read unbounded precision as an idealization of competence rather than a defect of the result."
-    ],
-    "ai-1e12594fb3": [
-      "Large language models (LLMs) are increasingly evaluated by other LLMs, but a single judge brings its own preferences into the ranking, including a strong preference for its own answers.",
-      "We present PeerEval, an open toolkit and public leaderboard that ranks LLMs by peer review: every model answers the same questions, every model judges anonymous pairs of answers in both display orders, and the verdicts are aggregated with PRD Peer Rank, which weights each judge by how well its own answers are rated by its peers.",
-      "PeerEval reports bootstrap confidence intervals, rank upper bounds and Elo-scale ratings, and diagnoses judge self-preference and position bias. It is available as a pip-installable package with a command-line interface for generating answers, judging and scoring, and as an interactive leaderboard. In a case study with seven models, three benchmarks and 40,156 pairwise judgments, every judge favors its own answers, by up to 36 percentage points, and peer weighting removes the influence of a judge that mostly follows display order. Against human votes from LMArena, the peer-weighted panel agrees with people more often than single judges and an unweighted panel."
-    ],
     "cyber-c231f62fa3": [
       "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
       "CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability",
@@ -83,14 +68,8 @@
       "“They’ll fly over and survey the terrain we can’t access with astronauts or rovers — doing reconnaissance for the Moon Base,” said Autumn Lui, deputy project manager for the mission at JPL. “We’re calling them drones because they’ll perform a similar function to terrestrial drones, but really these are small spacecraft in their own right.”",
       "While route planning will be completed before the mission launches, the drones will rely on software and algorithms like those Ingenuity relied on to take off and land autonomously, using their navigation and hazard-avoidance cameras as well as other sensors to make adjustments in flight and pinpoint safe landing spots."
     ],
-    "space-1be875c563": [
-      "An alternative view from the European Space Agency’s Hera mission for planetary defence of the Didymos and Dimorphos asteroids, seen here bathed in direct sunlight from just 13.8 km away. Most previous images seen so far include angled shadows that highlight surface textures and relief; this is more like looking at the full Moon from Earth."
-    ],
-    "world-20b3b42717": [
-      "At the Church of the Holy Family in the Old City of Gaza, Palestinians gathered to celebrate Christmas Eve mass on Thursday under difficult humanitarian conditions, carrying wishes for peace and for their children to be able to live in safety and security."
-    ],
     "world-1164a171ba": [
-      "African Languages Digital Activism: Onyekachi Ogbu on Making Igbo More Visible in the Digital World",
+      "<big class='tagline'> African Languages Digital Activism: Onyekachi Ogbu on Making Igbo More Visible in the Digital World </big>",
       "Originally published on Global Voices",
       "Photo of Onyekachi Ogbu. Used with permission.",
       "This interview is part of the African Languages Digital Activism series by Rising Voices, highlighting the personal journeys of activists working to preserve, promote, and revitalise African languages. Through their stories, the series explores the role of digital platforms, community initiatives, and local knowledge in strengthening the presence of African languages both online and offline.",
@@ -101,11 +80,8 @@
       "Onyekachi Ogbu (OO): My name is Onyekachi, and I am a native Igbo speaker. I developed a passion for preserving my language after working on my first translation project. Since then, I have dedicated most of my time to working as a language service provider.",
       "RV: How is your language seen and talked about within and outside your community, and what would you like to strengthen or change?"
     ],
-    "world-77304bc37a": [
-      "As fighting displaces hundreds of thousands and humanitarian access becomes increasingly restricted in Yemen, pregnant women are delivering babies without medical care while funding shortages threaten vital services for survivors of gender-based violence."
-    ],
     "india-4c6846bb59": [
-      "‘An instrument becomes meaningful when it is carried in the habits of a community’",
+      "<big class='tagline'> ‘An instrument becomes meaningful when it is carried in the habits of a community’ </big>",
       "Originally published on Global Voices",
       "Tirurdui ped, a traditional Sora musical instrument, Gunupur, Rayagada, Odisha, India. Screenshot from a video hosted on Wikimedia Commons ( CC BY-SA 4.0 ).",
       "The Tirudui ped is a traditional bamboo musical instrument, played by the Sora, an Indigenous people who primarily live in Rayagada and Gajapati districts in southern Odisha, in eastern India. It can be mistaken for a simple bamboo stick. Listeners often confuse it with the Tarate, another instrument made of bamboo and brass, and the Sura Campet, made of horn and brass. All three are wind instruments, usually made of hollow wood with small holes, and few outsiders know them well. The Tirudui ped differs from both.",
@@ -115,28 +91,6 @@
       "When I first heard the Tirudui ped, I thought of a “voice.” It was soft and surprisingly vivid. Unlike a drum or a trumpet, it did not seek to dominate those around it. Rather, it drifted through the air as if the forest, the open spaces and the village were talking with one another.",
       "As a Wikimedian and cultural heritage researcher, I often find myself drawn to simple objects which are imbued with significant human importance. Tirudui ped is just such an item. Both its materials and the sounds it produces are sourced from, and then given back to, the local community.",
       "Tirudui ped is a traditional bamboo musical instrument used by the Sora community of southern Odisha State, India. The device is small and easy to carry, and is used by farmers out in the fields. Photo via Wikimedia Commons by Abhishek Kumar Dash ( CC BY-SA 4.0 )."
-    ],
-    "india-4f9575f46e": [
-      "How India turned a VUCA world into negotiating tables, and why 2027 must be the year of delivery",
-      "In cricket, a hat-trick is rare enough to bring a stadium to its feet. In trade diplomacy, where a single agreement takes decades to close, it is almost unknown. Yet, between 12 and 16 December 2026, India delivered this hat-trick. Negotiations on a Comprehensive Economic Partnership Agreement with Canada were concluded. The first tranche of an Interim Bilateral Trade Agreement with USA was substantially concluded on the sidelines of the G20 Summit in Florida. And in Brussels, the India-European Union Free Trade Agreement, nearly two decades in the making, was finally signed.",
-      "Six days. Three of the world’s largest markets. A combined opportunity the government pegs at US$60 trillion. That is not a lucky week. It is the dividend of a doctrine.",
-      "Ours is a textbook VUCA world: volatile, uncertain, complex and ambiguous. Tariffs have been turned into weapons, export controls into instruments of leverage, and supply chains into theatres of strategic rivalry. Wars in Europe and West Asia have rattled energy and shipping routes, while the multilateral trading system limps along without a functioning dispute settlement mechanism. In such a world, many middle powers either froze or chose sides.",
-      "India did neither. It negotiated with everyone, on its own terms and at its own pace. Barely a year ago, Indian exporters were absorbing punitive US tariffs of up to 50 per cent. Today, the interim agreement with Washington reportedly caps those duties at 17 per cent. This turnaround did not come from pleading. It came from patience, preparation and the quiet confidence of an economy the world can no longer afford to ignore.",
-      "Before 2014, India had a trade agreement with just one G7 nation: Japan, in 2011. Today, with the UK CETA in force since July 2026, the EU agreement embracing France, Germany and Italy, and the Canada and US deals now on the table, India’s trade architecture spans all seven G7 economies, a combined bloc worth US$55.47 trillion. Around this core sits a wider ring of partnerships built since 2021, with Mauritius, the UAE, Australia, the EFTA nations, Oman and New Zealand, diversifying India’s corridors across the Indo-Pacific, West Asia and Europe.",
-      "This is the same India that walked away from RCEP in 2019 because the terms did not serve its farmers and manufacturers. The lesson was clear then and is vindicated now: the ability to say no to a bad deal, is what earns you a good one.",
-      "The India-EU FTA links two economies worth over US$25 trillion and nearly two billion people. Indian goods gain preferential access across about 97 per cent of EU tariff lines, covering 99.5 per cent of India’s export value, with 90.7 per cent of exports entering duty-free from day one. For textiles, apparel, leather and footwear, where duties of 12 to 17 per cent had left Indian makers trailing Bangladesh and Vietnam, the playing field is finally level. Indian shrimp, which faced duties of up to 26 per cent, can now compete fairly in Europe’s US$64.6 billion seafood market."
-    ],
-    "india-113791d749": [
-      "The Centre for Trade and Investment Law (CTIL) and Chanakya National Law University (CNLU), Patna, have organised the first India-Peru Joint WTO Chairs Programme Academic Research Conference, focusing on gender equality and women’s participation in international trade.",
-      "The two-day conference, titled “Beyond the Text: Reimagining International Trade through a Gendered Lens”, was held from December 15 to 16, 2026, at CNLU, Patna, under the World Trade Organization’s (WTO) Chairs Programme. It was organised by CTIL, Indian Institute of Foreign Trade (IIFT), under the Ministry of Commerce and Industry, in collaboration with CNLU’s Centre for Research in International Trade and Investment Law (CRITIL).",
-      "The conference brought together academicians, researchers, legal and trade professionals, and students to examine structural barriers affecting women’s participation in global trade and explore ways to make international trade policies more inclusive.",
-      "The inaugural session began with a welcome address by CNLU Vice-Chancellor Prof. Dr. Faizan Mustafa. Ujal Singh Bhatia, former Member of the WTO Appellate Body (2011–2020) and former Ambassador and Permanent Representative of India to the WTO, delivered the inaugural address as the chief guest.",
-      "Judit Fabian, Founding Core Member of the Trade and Gender Research Hub at the WTO and Fellow at the Canadian Global Affairs Institute, and Satwik Shekhar, WTO India Chair-Coordinator and Legal Consultant (Assistant Professor) at CTIL, attended as guests of honour.",
-      "In his address, Prof. Mustafa stressed the need to incorporate constitutional values of equality and social justice into international trade policymaking. He also highlighted structural barriers that continue to restrict women’s participation in global trade.",
-      "Fabian underlined the importance of cross-regional academic exchanges, observing that gender-related concerns have largely remained on the margins of international trade policy discussions. Shekhar highlighted practical challenges faced by women entrepreneurs, particularly in accessing land and property, technology and finance. He also called for responsive domestic trade policies for women-centric sectors and affirmative measures in international trade agreements to support women-led businesses.",
-      "Delivering the first expert talk, Bhatia observed that international trade rules, despite appearing gender-neutral, can perpetuate structural inequalities affecting women workers, entrepreneurs and consumers, particularly in developing economies.",
-      "He advocated a pragmatic South-South approach to gender-responsive trade governance, emphasising inclusive trade facilitation, accessible trade finance, greater representation of women in policymaking and targeted cooperation under the proposed India-Peru Free Trade Agreement.",
-      "Discussions focus on women’s participation in trade and global value chains"
     ]
   }
 }

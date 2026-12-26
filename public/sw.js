@@ -2,12 +2,14 @@
  * AxionBrief Offline Service Worker
  * Uses strictly relative './' paths and scope-relative matching so GitHub Pages
  * subpath hosting (/axionbrief/) never collides with sibling github.io apps.
+ * `vite.config.ts` stamps `CACHE_NAME` and `CORE_PRECACHE_URLS` at build time.
  */
 
 const CACHE_NAME = 'axionbrief-v2';
 const CORE_PRECACHE_URLS = ['./', './favicon.svg?v=2'];
 const OPTIONAL_PRECACHE_URLS = [
   './data/edition-full.json',
+  './data/edition-hi.json',
   './fonts/noto-sans-devanagari-var.woff2',
 ];
 
@@ -16,15 +18,22 @@ function getScopePath() {
   return scopePathname.endsWith('/') ? scopePathname : `${scopePathname}/`;
 }
 
+async function precacheReload(cache, url) {
+  const response = await fetch(new Request(url, { cache: 'reload' }));
+  if (response && response.ok) {
+    await cache.put(url, response);
+  }
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
       .then(async (cache) => {
-        await cache.addAll(CORE_PRECACHE_URLS);
+        await Promise.all(CORE_PRECACHE_URLS.map((url) => precacheReload(cache, url)));
         await Promise.allSettled(
           OPTIONAL_PRECACHE_URLS.map((url) =>
-            cache.add(url).catch(() => {
+            precacheReload(cache, url).catch(() => {
               // Optional secondary asset unavailable; never fail SW install.
             }),
           ),
@@ -79,9 +88,9 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(request).then((cached) => {
+          caches.match(request, { ignoreVary: true }).then((cached) => {
             if (cached) return cached;
-            if (isHtmlNav) return caches.match('./');
+            if (isHtmlNav) return caches.match('./', { ignoreVary: true });
             return new Response('', { status: 503, statusText: 'Offline' });
           }),
         ),
@@ -92,7 +101,7 @@ self.addEventListener('fetch', (event) => {
   // Cache-first for hashed build assets and self-hosted fonts.
   if (isStaticAsset) {
     event.respondWith(
-      caches.match(request).then((cached) => {
+      caches.match(request, { ignoreVary: true }).then((cached) => {
         if (cached) return cached;
         return fetch(request).then((response) => {
           if (response && response.ok && response.type === 'basic') {

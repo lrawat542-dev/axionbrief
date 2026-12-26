@@ -227,11 +227,18 @@ export function App() {
     };
   }, [edition.editionId, activeArticle, intelInView]);
 
-  // Lazily fetch Hindi translations (relative ./data/edition-hi.json) ONLY when lang === 'hi'.
+  // Lazily fetch Hindi translations (relative ./data/edition-hi.json) when lang === 'hi',
+  // OR quietly once in the background when a saved bookmark belongs to this edition and
+  // is missing `hi` (zero overhead for English-only visitors with no bookmarks).
   useEffect(() => {
     const editionId = edition.editionId ?? '';
+    const hasSavedMissingHi =
+      savedItems.length > 0 &&
+      savedItems.some(
+        (saved) => !saved.hi && edition.items.some((item) => item.id === saved.id),
+      );
     if (
-      lang !== 'hi' ||
+      (lang !== 'hi' && !hasSavedMissingHi) ||
       !editionId ||
       hiLoadedForRef.current === editionId ||
       hiInFlightRef.current === editionId
@@ -272,7 +279,7 @@ export function App() {
         return changed ? next : prev;
       });
     });
-  }, [lang, edition.editionId]);
+  }, [lang, edition.editionId, edition.items, savedItems]);
 
   // Load IntelligenceCenter chunk only when scrolled near the viewport.
   useEffect(() => {

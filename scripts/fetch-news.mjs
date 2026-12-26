@@ -365,8 +365,10 @@ export function isBlocked(rawUrl, blocklist = { urls: [], domains: [] }) {
   );
 }
 
-// Strip only real HTML comments and tags (never math comparisons like "< 0.05 and x > 1").
-const REAL_HTML_TAG_RE = /<!--[\s\S]*?-->|<\/?[a-zA-Z][a-zA-Z0-9:-]*(?:\s+[^<>]*)?\/?>/g;
+// Strip only HTML comments and an explicit allowlist of real HTML tag names
+// (never math comparisons like "p<n and m>k" or generics like "List<T>").
+const REAL_HTML_TAG_RE =
+  /<!--[\s\S]*?-->|<\/?(?:p|div|span|a|br|hr|strong|b|em|i|u|ul|ol|li|h[1-6]|img|figure|figcaption|blockquote|pre|code|table|thead|tbody|tr|td|th|section|article|header|footer|nav|aside|main|small|sub|sup|mark|time|iframe|script|style|noscript|svg|path|button|input|form|label|dl|dt|dd|cite|abbr|del|ins|s|q)(?=\s|\/?>)(?:\s+[^<>]*)?\/?>/gi;
 
 export function decodeHtml(str = '') {
   if (typeof str !== 'string') return '';
@@ -898,7 +900,7 @@ export function parseFeedItems(
         ? normalizeUrl(sourceConfig.licenseUrl)
         : null;
 
-    const item = {
+    const rawItem = {
       id: hashStoryId(sourceConfig.category, canonicalUrl),
       category: sourceConfig.category,
       title,
@@ -916,7 +918,7 @@ export function parseFeedItems(
       impactLabel: sourceConfig.impactLabel,
     };
 
-    candidates.push(item);
+    candidates.push(stripUnlicensedContent(rawItem));
   }
 
   // Sort newest-first; undated items appear after dated items.
@@ -1121,7 +1123,9 @@ export function mergeEdition({
   leadItem.featured = true;
   leadItem.impactLabel = 'Lead Story';
 
-  return { items: mergedItems, totalFreshCount, leadItem };
+  const sanitizedItems = mergedItems.map((item) => stripUnlicensedContent(item));
+  const sanitizedLead = sanitizedItems.find((i) => i.featured) ?? sanitizedItems[0];
+  return { items: sanitizedItems, totalFreshCount, leadItem: sanitizedLead };
 }
 
 function readExistingEditionItems() {
@@ -1163,6 +1167,30 @@ function readExistingEditionItems() {
   }
 }
 
+export function hasConfirmedLicense(item) {
+  if (!item || typeof item !== 'object') return false;
+  if (item.sourceName === 'DD News' || item.sourceName === 'DD News Business') {
+    return false;
+  }
+  return typeof item.licenseName === 'string' && item.licenseName.trim().length > 0;
+}
+
+export function stripUnlicensedContent(item) {
+  if (!item || hasConfirmedLicense(item)) return item;
+  const copy = { ...item };
+  if (typeof copy.summary === 'string' && copy.summary.length > 280) {
+    copy.summary = truncateAtWord(copy.summary, 280);
+  }
+  delete copy.fullContent;
+  if (copy.hi && typeof copy.hi === 'object') {
+    const hiCopy = { ...copy.hi };
+    delete hiCopy.fullContent;
+    copy.hi = hiCopy;
+  }
+  copy.readTime = computeReadTime([], copy.summary ?? '');
+  return copy;
+}
+
 export function computeEditionId(items) {
   const payload = (Array.isArray(items) ? items : []).map((it) => ({
     id: it.id,
@@ -1172,6 +1200,10 @@ export function computeEditionId(items) {
     author: it.author ?? '',
     licenseName: it.licenseName ?? '',
     licenseUrl: it.licenseUrl ?? '',
+    featured: Boolean(it.featured),
+    weightage: it.weightage ?? 'standard',
+    pinnedUntil: it.pinnedUntil ?? '',
+    impactLabel: it.impactLabel ?? '',
     fullContent: Array.isArray(it.fullContent) ? it.fullContent : [],
     hi: it.hi ?? null,
   }));
@@ -1186,8 +1218,11 @@ export function escapeJsonForHtmlScript(jsonText) {
 }
 
 export function buildSplitEditionFiles({ dateLabel, editionNumber, updatedAt, items }) {
-  const editionId = computeEditionId(items);
-  const slimItems = items.map((item) => {
+  const normalizedItems = (Array.isArray(items) ? items : []).map((item) =>
+    stripUnlicensedContent(item),
+  );
+  const editionId = computeEditionId(normalizedItems);
+  const slimItems = normalizedItems.map((item) => {
     const copy = { ...item };
     delete copy.fullContent;
     delete copy.hi;
@@ -1196,7 +1231,7 @@ export function buildSplitEditionFiles({ dateLabel, editionNumber, updatedAt, it
 
   const fullContents = {};
   const translations = {};
-  for (const item of items) {
+  for (const item of normalizedItems) {
     if (Array.isArray(item.fullContent) && item.fullContent.length > 0) {
       fullContents[item.id] = item.fullContent;
     }
@@ -1646,7 +1681,8 @@ async function main() {
   const enrichedItems = await Promise.all(
     mergedItems.map((item) =>
       enrichItemFullContent(item, blocklist, {
-        allowPageScrape: sourceAllowScrape.get(item.sourceName) === true,
+        allowPageScrape:
+          hasConfirmedLicense(item) && sourceAllowScrape.get(item.sourceName) === true,
       }),
     ),
   );
