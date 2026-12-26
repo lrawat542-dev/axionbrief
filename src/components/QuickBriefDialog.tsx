@@ -149,6 +149,7 @@ export function QuickBriefDialog({
                     {article.title}
                   </DialogTitle>
                   <DialogDescription className="pt-1 text-xs text-stone-600 dark:text-slate-400">
+                    Courtesy:{' '}
                     <span className="font-semibold text-stone-800 dark:text-slate-200">
                       {article.sourceName}
                     </span>
@@ -279,7 +280,7 @@ export function QuickBriefDialog({
               </div>
 
               <p className="text-[11px] text-stone-600 dark:text-slate-400">
-                Excerpt sourced from{' '}
+                Courtesy:{' '}
                 <span className="font-semibold text-stone-800 dark:text-slate-200">
                   {article.sourceName}
                 </span>

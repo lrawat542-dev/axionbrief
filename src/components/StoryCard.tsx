@@ -137,7 +137,11 @@ export function StoryCard({
           </div>
 
           <div className="mt-5 flex items-center justify-between border-t border-[var(--ax-border)] pt-3.5 text-xs">
-            <div className="min-w-0 truncate pr-2 text-zinc-600 dark:text-zinc-400">
+            <div
+              title={`Courtesy: ${item.sourceName}`}
+              className="min-w-0 truncate pr-2 text-zinc-600 dark:text-zinc-400"
+            >
+              Courtesy:{' '}
               <span className="font-semibold text-zinc-800 dark:text-zinc-200">
                 {item.sourceName}
               </span>

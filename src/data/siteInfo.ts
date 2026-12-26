@@ -19,11 +19,11 @@ export const SITE_INFO = {
     copyrightLine:
       '© 2026 AxionBrief · Lokesh Rawat. Original design and code reserved.',
     attributionNotice:
-      'AxionBrief is an independent, non-commercial daily briefing and link aggregator. Headlines and short excerpts are sourced from public-domain government agencies and institutions (CISA, NIST, NASA, RBI), Open Government Licence feeds (UK NCSC), public-service broadcasters (DD News / Prasar Bharati), and Creative Commons or open-distribution publishers (arXiv, WHO, PLOS, ESA, UN News, Global Voices & Global Voices India). Each entry is credited with a direct link to the original article, and all third-party content and trademarks remain the property of their respective owners.',
+      'AxionBrief is an independent, non-commercial daily briefing and link aggregator. Headlines and short excerpts are sourced from public-domain government agencies and institutions (CISA, NIST, NASA, RBI), Open Government Licence feeds (UK NCSC), public-service broadcasters (DD News / Prasar Bharati), and Creative Commons or open-distribution publishers (arXiv, WHO, PLOS, ESA, UN News, Global Voices & Global Voices India). Every brief credits its originating agency with "Courtesy: <Source Name>" and links directly to the original publication, and all third-party content and trademarks remain the property of their respective owners.',
     noAffiliationNotice:
       'AxionBrief is not affiliated with, sponsored by, or endorsed by any listed agency, research institution, or publisher.',
     takedownNotice:
-      'If you are a copyright owner or publisher and want a headline, excerpt, or RSS feed removed or adjusted, please email lrawat542@gmail.com and it will be addressed promptly.',
+      'If you are a copyright owner or publisher and want an attribution updated, a headline or excerpt adjusted, or an RSS feed removed, please email lrawat542@gmail.com and it will be addressed promptly.',
     infoDisclaimer:
       'Briefings across AI, Cyber Security, Health & Fitness, Space, World News, and India News are for general informational purposes only and do not constitute medical, legal, financial, or professional security advice.',
   },

@@ -54,6 +54,12 @@ const LazyInfoModal = lazy(() =>
   import('@/components/InfoModal').then((mod) => ({ default: mod.InfoModal })),
 );
 
+const LazyIntelligenceCenter = lazy(() =>
+  import('@/components/IntelligenceCenter').then((mod) => ({
+    default: mod.IntelligenceCenter,
+  })),
+);
+
 const categoryMap = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
 const READ_STORAGE_KEY = `axionbrief-read-${DAILY_EDITION.dateLabel}`;
 const SAVED_ITEMS_STORAGE_KEY = 'axionbrief-saved-items';
@@ -351,8 +357,8 @@ export function App() {
           `[${category.label}] ${story.title}`,
           story.summary,
           safeUrl
-            ? `Source (${story.sourceName}): ${safeUrl}`
-            : `Source: ${story.sourceName}`,
+            ? `Courtesy: ${story.sourceName} (${safeUrl})`
+            : `Courtesy: ${story.sourceName}`,
           '',
         ];
       }),
@@ -729,6 +735,26 @@ export function App() {
               </AnimatePresence>
             </motion.section>
           )}
+
+          <Suspense
+            fallback={
+              <div
+                aria-hidden="true"
+                className="ax-glass-panel mt-14 h-44 rounded-3xl border border-[var(--ax-border)] bg-[var(--ax-surface)]"
+              />
+            }
+          >
+            <LazyIntelligenceCenter
+              items={DAILY_EDITION.items}
+              savedItems={savedItems}
+              categories={CATEGORIES}
+              editionMeta={{
+                dateLabel: DAILY_EDITION.dateLabel,
+                editionNumber: DAILY_EDITION.editionNumber,
+              }}
+              onOpenArticle={openArticle}
+            />
+          </Suspense>
 
           <AudioBriefCta
             speechSupported={speech.isSupported}

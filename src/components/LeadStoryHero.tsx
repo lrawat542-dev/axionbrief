@@ -187,7 +187,7 @@ export function LeadStoryHero({
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ax-border)] pt-4">
             <div className="text-xs text-zinc-600 dark:text-zinc-400">
-              Source:{' '}
+              Courtesy:{' '}
               <span className="font-semibold text-zinc-900 dark:text-zinc-100">
                 {leadStory.sourceName}
               </span>{' '}
@@ -288,7 +288,10 @@ export function LeadStoryHero({
                       <span className={cn('h-1.5 w-1.5 rounded-full', category.dotClass)} />
                       {category.label}
                     </span>
-                    <span className="font-mono-label inline-flex shrink-0 items-center gap-1 text-[10px] text-zinc-600 dark:text-zinc-400">
+                    <span
+                      title={`Courtesy: ${story.sourceName}`}
+                      className="font-mono-label inline-flex shrink-0 items-center gap-1 text-[10px] text-zinc-600 dark:text-zinc-400"
+                    >
                       {readIds.includes(story.id) && (
                         <Check className="h-3 w-3 text-emerald-700 dark:text-emerald-400" />
                       )}
