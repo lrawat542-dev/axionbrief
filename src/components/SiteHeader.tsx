@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { CalendarClock } from 'lucide-react';
 import { CATEGORIES, type CategoryId } from '@/data/dailyBriefing';
 import { UI_COPY, getLocalizedCategory, type Language } from '@/i18n';
 import {
@@ -259,6 +260,26 @@ export function SiteHeader({
               </button>
             )}
           </div>
+
+          {onOpenTomorrow && (
+            <a
+              href="#/tomorrow"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenTomorrow();
+              }}
+              aria-current={isTomorrowView ? 'page' : undefined}
+              className={cn(
+                'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none sm:hidden',
+                isTomorrowView
+                  ? 'border-indigo-500 bg-indigo-600 text-white'
+                  : 'border-[var(--ax-border)] bg-[var(--ax-surface-muted)] text-stone-800 hover:border-[var(--ax-border-strong)] dark:text-slate-200',
+              )}
+            >
+              <CalendarClock className="h-3.5 w-3.5" />
+              <span>{t.tomorrow}</span>
+            </a>
+          )}
 
           <Button
             variant={showSavedOnly ? 'dark' : 'outline'}

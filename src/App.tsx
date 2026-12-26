@@ -908,17 +908,8 @@ export function App() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.24, ease: 'easeOut' }}
-                className="relative mb-6 overflow-hidden rounded-3xl border border-[var(--ax-border)] bg-gradient-to-br from-indigo-50/60 via-white/55 to-sky-50/45 p-4 shadow-[var(--ax-shadow-card)] backdrop-blur-md sm:p-6 dark:from-indigo-950/25 dark:via-[#111118]/75 dark:to-slate-950/45"
+                className="relative mb-6 overflow-hidden rounded-3xl border border-[var(--ax-border)] bg-[#eef0f8] p-4 shadow-xs sm:p-6 dark:bg-[#0d0e15]"
               >
-                <motion.div
-                  aria-hidden="true"
-                  initial={false}
-                  animate={
-                    prefersReducedMotion ? undefined : { opacity: [0.55, 0.9, 0.55] }
-                  }
-                  transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-                  className="pointer-events-none absolute -top-16 -right-12 h-72 w-96 rounded-full bg-[radial-gradient(ellipse_at_top_right,rgba(99,102,241,0.22),rgba(168,85,247,0.14)_40%,rgba(34,211,238,0.14)_70%,transparent_85%)] blur-2xl"
-                />
                 <div className="relative z-10 [&>section]:mb-0 sm:[&>section]:mb-0">
                   <LeadStoryHero
                     leadStory={leadStory}

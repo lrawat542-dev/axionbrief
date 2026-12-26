@@ -12,12 +12,16 @@ export type SignalReasonKey =
   | 'breakthrough'
   | 'policyRisk'
   | 'researchUpgrade'
+  | 'keywordCap'
   | 'lowSignalTopic'
   | 'officialSource'
+  | 'establishedSource'
+  | 'crossBeat'
   | 'publishedToday'
   | 'publishedYesterday'
   | 'older3Days'
-  | 'older7Days';
+  | 'older7Days'
+  | 'scaleClamp';
 
 export interface SignalReason {
   key: SignalReasonKey;
@@ -35,30 +39,71 @@ export interface SignalScoreResult {
 }
 
 const BEAT_BASE_SCORE: Record<CategoryId, { score: number; label: string }> = {
-  ai: { score: 6.5, label: 'AI beat' },
-  cyber: { score: 6.0, label: 'Cyber beat' },
-  space: { score: 5.5, label: 'Space beat' },
-  health: { score: 5.5, label: 'Health beat' },
-  world: { score: 5.0, label: 'World beat' },
-  india: { score: 5.0, label: 'India beat' },
+  ai: { score: 5.5, label: 'AI beat' },
+  cyber: { score: 5.2, label: 'Cyber beat' },
+  space: { score: 4.8, label: 'Space beat' },
+  health: { score: 4.8, label: 'Health beat' },
+  world: { score: 4.5, label: 'World beat' },
+  india: { score: 4.5, label: 'India beat' },
 };
 
 const BREAKTHROUGH_RE =
-  /\b(breakthrough|first[- ]ever|record|launch of new model|agi|quantum|cure|vaccine approval|(?:moon|mars)\s+mission)\b/i;
+  /\b(breakthrough|first[- ]ever|record|frontier model|agi|quantum|cure|(?:moon|mars)\s+landing)\b/i;
 
 const POLICY_RISK_RE =
-  /\b(regulation|law|ban|policy|election|war|treaty|vulnerability actively exploited|actively exploited|zero[- ]day|ransomware)\b/i;
+  /\b(launch(?:es|ed)?|release(?:s|d)?|approval|law|ban|treaty|zero[- ]day|actively exploited)\b/i;
 
 const RESEARCH_UPGRADE_RE =
-  /\b(research|study|trial|funding|partnership|upgrade)\b/i;
+  /\b(study|trial|funding|partnership)\b/i;
 
 const LOW_SIGNAL_RE =
-  /\b(opinion|review|rumor|speculation|celebrity|sports entertainment|routine update)\b/i;
+  /\b(opinion|rumor|speculation|celebrity|routine update)\b/i;
 
 const OFFICIAL_SOURCE_RE =
   /\b(nasa|esa|cisa|uk ncsc|ncsc|nist|who|un\b|united nations|rbi|government|gov|plos|arxiv|peer[- ]reviewed)\b/i;
 
+const ESTABLISHED_SOURCE_RE =
+  /\b(global voices|dd news|reuters|ap news|bbc|guardian|bloomberg|prasar bharati)\b/i;
+
+const CROSS_BEAT_PATTERNS: Array<{ beat: CategoryId; label: string; re: RegExp }> = [
+  {
+    beat: 'ai',
+    label: 'AI',
+    re: /\b(ai|artificial intelligence|machine learning|llm|language model|neural)\b/i,
+  },
+  {
+    beat: 'cyber',
+    label: 'Cyber',
+    re: /\b(cyber|cybersecurity|ransomware|zero[- ]day|malware|vulnerability|encryption|cisa|ncsc)\b/i,
+  },
+  {
+    beat: 'space',
+    label: 'Space',
+    re: /\b(spacecraft|orbit(?:al)?|satellite|rocket|moon|mars|asteroid|telescope|nasa|esa|isro)\b/i,
+  },
+  {
+    beat: 'health',
+    label: 'Health',
+    re: /\b(health|medical|vaccine|clinical|disease|cancer|diabetes|protein|dna|hospital|who|plos)\b/i,
+  },
+  {
+    beat: 'world',
+    label: 'World',
+    re: /\b(treaty|ceasefire|diplomacy|climate|sanctions|united nations|humanitarian|global)\b/i,
+  },
+  {
+    beat: 'india',
+    label: 'India',
+    re: /\b(india|indian|isro|rbi|new delhi|viksit bharat|lok sabha|parliament)\b/i,
+  },
+];
+
+const POSITIVE_KEYWORD_CAP = 3.0;
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+function round1(value: number): number {
+  return Math.round(value * 10) / 10;
+}
 
 export function getSignalLabel(labelKey: SignalLabelKey): string {
   switch (labelKey) {
@@ -113,13 +158,13 @@ function formatMatchedTerm(raw: string): string {
 /**
  * Pure, deterministic, explainable 1.0–10.0 Signal Score.
  * Never inflates scores from text length or briefing depth.
+ * Displayed signed deltas in `reasons[]` always sum strictly to `score`.
  */
 export function computeSignalScore(
   story: NewsItem,
   referenceMs?: number,
 ): SignalScoreResult {
   const base = BEAT_BASE_SCORE[story.category];
-  let total = base.score;
   const reasons: SignalReason[] = [
     {
       key: 'beatBase',
@@ -130,13 +175,14 @@ export function computeSignalScore(
   ];
 
   const text = `${story.title} ${story.summary}`;
+  let positiveKeywords = 0;
 
   const breakthroughMatch = BREAKTHROUGH_RE.exec(text);
   if (breakthroughMatch) {
-    total += 1.5;
+    positiveKeywords = round1(positiveKeywords + 2.0);
     reasons.push({
       key: 'breakthrough',
-      delta: 1.5,
+      delta: 2.0,
       label: `${formatMatchedTerm(breakthroughMatch[0])} keyword`,
       matched: breakthroughMatch[0].toLowerCase(),
     });
@@ -144,10 +190,10 @@ export function computeSignalScore(
 
   const policyMatch = POLICY_RISK_RE.exec(text);
   if (policyMatch) {
-    total += 1.0;
+    positiveKeywords = round1(positiveKeywords + 1.2);
     reasons.push({
       key: 'policyRisk',
-      delta: 1.0,
+      delta: 1.2,
       label: `${formatMatchedTerm(policyMatch[0])} keyword`,
       matched: policyMatch[0].toLowerCase(),
     });
@@ -155,21 +201,29 @@ export function computeSignalScore(
 
   const researchMatch = RESEARCH_UPGRADE_RE.exec(text);
   if (researchMatch) {
-    total += 0.5;
+    positiveKeywords = round1(positiveKeywords + 0.6);
     reasons.push({
       key: 'researchUpgrade',
-      delta: 0.5,
+      delta: 0.6,
       label: `${formatMatchedTerm(researchMatch[0])} keyword`,
       matched: researchMatch[0].toLowerCase(),
     });
   }
 
+  if (positiveKeywords > POSITIVE_KEYWORD_CAP) {
+    const capAdjustment = round1(POSITIVE_KEYWORD_CAP - positiveKeywords);
+    reasons.push({
+      key: 'keywordCap',
+      delta: capAdjustment,
+      label: 'Positive keyword cap (+3.0 max)',
+    });
+  }
+
   const lowMatch = LOW_SIGNAL_RE.exec(text);
   if (lowMatch) {
-    total -= 1.0;
     reasons.push({
       key: 'lowSignalTopic',
-      delta: -1.0,
+      delta: -1.2,
       label: `${formatMatchedTerm(lowMatch[0])} indicator`,
       matched: lowMatch[0].toLowerCase(),
     });
@@ -177,11 +231,32 @@ export function computeSignalScore(
 
   const authorityText = `${story.sourceName} ${story.licenseName ?? ''}`;
   if (OFFICIAL_SOURCE_RE.test(authorityText)) {
-    total += 0.5;
     reasons.push({
       key: 'officialSource',
+      delta: 0.7,
+      label: 'Official / primary source',
+    });
+  } else if (ESTABLISHED_SOURCE_RE.test(authorityText)) {
+    reasons.push({
+      key: 'establishedSource',
+      delta: 0.3,
+      label: 'Established publisher',
+    });
+  }
+
+  // Cross-beat bonus: award +0.5 when story text clearly spans >= 2 distinct beats.
+  const matchedOtherBeat = CROSS_BEAT_PATTERNS.find(
+    (entry) => entry.beat !== story.category && entry.re.test(text),
+  );
+  if (matchedOtherBeat) {
+    const ownLabel =
+      CROSS_BEAT_PATTERNS.find((entry) => entry.beat === story.category)?.label ??
+      story.category;
+    reasons.push({
+      key: 'crossBeat',
       delta: 0.5,
-      label: 'Official source',
+      label: `Cross-beat (${ownLabel} + ${matchedOtherBeat.label})`,
+      matched: `${ownLabel} + ${matchedOtherBeat.label}`,
     });
   }
 
@@ -190,38 +265,43 @@ export function computeSignalScore(
     if (Number.isFinite(pubMs)) {
       const diffDays = getUtcDayDiff(pubMs, referenceMs);
       if (diffDays === 0) {
-        total += 0.5;
         reasons.push({
           key: 'publishedToday',
-          delta: 0.5,
+          delta: 0.6,
           label: 'Published today',
         });
       } else if (diffDays === 1) {
         reasons.push({
           key: 'publishedYesterday',
-          delta: 0,
+          delta: 0.2,
           label: 'Published yesterday',
         });
       } else if (diffDays >= 7) {
-        total -= 1.0;
         reasons.push({
           key: 'older7Days',
-          delta: -1.0,
+          delta: -0.8,
           label: '7+ days old',
         });
       } else if (diffDays >= 3) {
-        total -= 0.5;
         reasons.push({
           key: 'older3Days',
-          delta: -0.5,
+          delta: -0.4,
           label: '3+ days old',
         });
       }
     }
   }
 
-  const clamped = Math.max(1.0, Math.min(10.0, total));
-  const score = Math.round(clamped * 10) / 10;
+  const rawTotal = round1(reasons.reduce((sum, r) => sum + r.delta, 0));
+  const score = round1(Math.max(1.0, Math.min(10.0, rawTotal)));
+  if (score !== rawTotal) {
+    reasons.push({
+      key: 'scaleClamp',
+      delta: round1(score - rawTotal),
+      label: score === 10.0 ? 'Capped at 10.0 max' : 'Floored at 1.0 min',
+    });
+  }
+
   const labelKey = getSignalLabelKey(score);
 
   return {

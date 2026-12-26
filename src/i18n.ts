@@ -254,8 +254,14 @@ export function localizeSignalReason(reason: SignalReason, lang: Language): stri
       return `शोध / अपडेट कीवर्ड (${reason.matched ?? ''})`;
     case 'lowSignalTopic':
       return `कम-प्राथमिकता संकेत (${reason.matched ?? ''})`;
+    case 'keywordCap':
+      return 'कीवर्ड बोनस सीमा (+3.0 अधिकतम)';
     case 'officialSource':
       return 'आधिकारिक / प्राथमिक स्रोत';
+    case 'establishedSource':
+      return 'प्रतिष्ठित प्रकाशक';
+    case 'crossBeat':
+      return `क्रॉस-बीट जुड़ाव (${reason.matched ?? ''})`;
     case 'publishedToday':
       return 'आज प्रकाशित';
     case 'publishedYesterday':
@@ -264,6 +270,8 @@ export function localizeSignalReason(reason: SignalReason, lang: Language): stri
       return '3+ दिन पुराना';
     case 'older7Days':
       return '7+ दिन पुराना';
+    case 'scaleClamp':
+      return reason.delta < 0 ? 'अधिकतम 10.0 सीमा समायोजन' : 'न्यूनतम 1.0 सीमा समायोजन';
   }
 }
 
@@ -483,6 +491,7 @@ export const UI_COPY = {
     tomorrowTeaserEmpty: 'Tomorrow: Top signals & watchlist',
     tomorrowTopSignalHeading: 'Top Signal Today',
     tomorrowScheduledHeading: 'Scheduled Tomorrow',
+    tomorrowComingUpHeading: 'Coming Up',
     tomorrowExpected: 'Expected',
     tomorrowEmptyEvents:
       "No scheduled events added yet — here's today's top signal instead.",
@@ -700,6 +709,7 @@ export const UI_COPY = {
     tomorrowTeaserEmpty: 'कल: प्रमुख सिग्नल और वॉचलिस्ट',
     tomorrowTopSignalHeading: 'आज के शीर्ष सिग्नल',
     tomorrowScheduledHeading: 'कल के निर्धारित कार्यक्रम',
+    tomorrowComingUpHeading: 'आने वाले कार्यक्रम',
     tomorrowExpected: 'संभावित',
     tomorrowEmptyEvents:
       'अभी कोई निर्धारित कार्यक्रम नहीं जोड़ा गया है — यहाँ आज के शीर्ष सिग्नल देखें।',

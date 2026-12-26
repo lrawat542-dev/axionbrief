@@ -135,11 +135,11 @@ export function LeadStoryHero({
     >
       {/* Lead Story Card */}
       <TiltCard maxTilt={4.5} accentColor={displayedCategory} className="lg:col-span-7">
-        <Card ref={heroCardRef} className="group relative flex h-full flex-col overflow-hidden">
+        <Card ref={heroCardRef} className="group relative flex h-full flex-col overflow-hidden border-t-0">
           <div
             aria-hidden="true"
             className={cn(
-              'pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px]',
+              'pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px]',
               leadCategory.borderAccentClass,
             )}
           />

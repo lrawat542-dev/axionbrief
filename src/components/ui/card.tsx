@@ -6,7 +6,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
     <div
       ref={ref}
       className={cn(
-        'ax-glass-panel min-w-0 max-w-full rounded-2xl border border-[var(--ax-border)] bg-[var(--ax-surface)] text-zinc-950 shadow-[var(--ax-shadow-card)] transition-[border-color,box-shadow,transform] duration-200 hover:shadow-[var(--ax-shadow-card-hover)] dark:text-zinc-100',
+        'min-w-0 max-w-full rounded-2xl border border-[var(--ax-border)] bg-[#ffffff] text-zinc-950 shadow-[var(--ax-shadow-card)] transition-[border-color,box-shadow,transform] duration-200 hover:shadow-[var(--ax-shadow-card-hover)] dark:bg-[#121218] dark:text-zinc-100',
         className,
       )}
       {...props}

@@ -63,12 +63,12 @@ export function SignalBadge({
       )}
     >
       <span className="font-mono-label whitespace-nowrap font-bold tabular-nums">
-        {compact ? formattedScore : `${t.signalPrefix} ${formattedScore}`}
+        {`${t.signalPrefix} ${formattedScore}`}
       </span>
       {showMeter && (
         <span
           aria-hidden="true"
-          className="inline-flex shrink-0 items-center gap-[2px]"
+          className="hidden shrink-0 items-center gap-[2px] sm:inline-flex"
         >
           {Array.from({ length: 10 }, (_, idx) => (
             <span
@@ -85,7 +85,7 @@ export function SignalBadge({
       )}
       {showLabel && (
         <span className="whitespace-nowrap font-semibold">
-          {compact ? localizedLabel : `· ${localizedLabel}`}
+          {`· ${localizedLabel}`}
         </span>
       )}
     </span>

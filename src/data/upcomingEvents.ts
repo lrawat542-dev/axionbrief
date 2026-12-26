@@ -10,7 +10,9 @@ import type { CategoryId } from '@/data/dailyBriefing';
  *    for tentative windows (displayed with an "Expected" badge).
  * 4. Always use a real `https://` `sourceUrl`. Invalid or unsafe URLs are ignored.
  * 5. Events whose `startsAt` is in the past are automatically hidden.
- * 6. Replace or delete the `Sample:` placeholder entries below before publishing real dates.
+ * 6. Events occurring strictly on tomorrow's IST calendar date appear under
+ *    "Scheduled Tomorrow"; events beyond tomorrow appear under "Coming Up".
+ * 7. Replace or delete the `Sample:` placeholder entries below before publishing real dates.
  */
 export interface UpcomingEvent {
   id: string;
@@ -71,6 +73,19 @@ export const UPCOMING_EVENTS: UpcomingEvent[] = [
   },
 ];
 
+const IST_DATE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Kolkata',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function getIstDateKey(ms: number): string {
+  return IST_DATE_FORMATTER.format(new Date(ms));
+}
+
 /**
  * Returns non-past upcoming events sorted chronologically (`startsAt` ascending).
  */
@@ -84,4 +99,33 @@ export function getUpcomingEvents(
       return Number.isFinite(startsMs) && startsMs > nowMs;
     })
     .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+}
+
+/**
+ * Splits future events strictly by IST calendar date (Asia/Kolkata):
+ * - `tomorrowEvents`: events occurring on tomorrow's IST calendar date ONLY.
+ * - `comingUpEvents`: all other future non-past events (e.g. beyond tomorrow).
+ */
+export function partitionUpcomingEvents(
+  nowMs: number,
+  events: readonly UpcomingEvent[] = UPCOMING_EVENTS,
+): {
+  tomorrowEvents: UpcomingEvent[];
+  comingUpEvents: UpcomingEvent[];
+} {
+  const upcoming = getUpcomingEvents(nowMs, events);
+  const tomorrowKey = getIstDateKey(nowMs + DAY_MS);
+  const tomorrowEvents: UpcomingEvent[] = [];
+  const comingUpEvents: UpcomingEvent[] = [];
+
+  for (const ev of upcoming) {
+    const evKey = getIstDateKey(Date.parse(ev.startsAt));
+    if (evKey === tomorrowKey) {
+      tomorrowEvents.push(ev);
+    } else {
+      comingUpEvents.push(ev);
+    }
+  }
+
+  return { tomorrowEvents, comingUpEvents };
 }

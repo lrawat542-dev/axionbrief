@@ -53,9 +53,18 @@ registerHooks({
 
 const { computeSignalScore } = await import('../src/lib/signalScore.ts');
 const { scoreAllStories } = await import('../src/intelligence/impactScorer.ts');
+const { partitionUpcomingEvents } = await import('../src/data/upcomingEvents.ts');
 
 const REF_ISO = '2026-12-26T12:00:00.000Z';
 const REF_MS = Date.parse(REF_ISO);
+
+function round1(val) {
+  return Math.round(val * 10) / 10;
+}
+
+function sumReasons(result) {
+  return round1(result.reasons.reduce((sum, r) => sum + r.delta, 0));
+}
 
 function makeStory(overrides = {}) {
   return {
@@ -65,8 +74,8 @@ function makeStory(overrides = {}) {
     summary: overrides.summary ?? 'Delegations exchanged procedural notes.',
     fullContent: overrides.fullContent ?? [],
     keyTakeaways: overrides.keyTakeaways ?? [],
-    sourceName: overrides.sourceName ?? 'Global Voices',
-    sourceUrl: overrides.sourceUrl ?? 'https://globalvoices.org/story-1',
+    sourceName: overrides.sourceName ?? 'Local Dispatch',
+    sourceUrl: overrides.sourceUrl ?? 'https://example.org/story-1',
     licenseName: overrides.licenseName ?? '',
     publishedAt: overrides.publishedAt ?? 'Dec 26, 2026',
     publishedAtIso: overrides.publishedAtIso ?? REF_ISO,
@@ -75,90 +84,68 @@ function makeStory(overrides = {}) {
   };
 }
 
-test('high-signal AI breakthrough scores Future-defining with clear reasons', () => {
+test('genuine breakthrough story scores >= 8.5 (Future-defining) and reasons sum exactly', () => {
   const story = makeStory({
     category: 'ai',
-    title: 'Breakthrough quantum research model announced',
-    summary: 'New regulation debate follows peer-reviewed study.',
+    title: 'Breakthrough frontier model launch for medical diagnostics',
+    summary: 'New study published with funding partnership.',
     sourceName: 'arXiv AI',
     publishedAtIso: REF_ISO,
   });
   const res = computeSignalScore(story, REF_MS);
-  // 6.5 (AI) + 1.5 (breakthrough) + 1.0 (regulation) + 0.5 (research) + 0.5 (arXiv) + 0.5 (today) = 10.5 -> clamped 10.0
+  // 5.5 (AI) + 3.0 (keywords capped from 2.0+1.2+0.6=3.8) + 0.7 (arXiv) + 0.5 (cross-beat AI+Health) + 0.6 (today) = 10.3 -> clamped 10.0
+  assert.ok(res.score >= 8.5, `expected >= 8.5, got ${res.score}`);
   assert.equal(res.score, 10.0);
   assert.equal(res.labelKey, 'futureDefining');
-  assert.equal(res.label, 'Future-defining');
-  assert.ok(res.reasons.some((r) => r.key === 'beatBase'));
-  assert.ok(res.reasons.some((r) => r.key === 'breakthrough'));
-  assert.ok(res.reasons.some((r) => r.key === 'officialSource'));
-  assert.ok(res.reasons.some((r) => r.key === 'publishedToday'));
+  assert.ok(res.reasons.some((r) => r.key === 'keywordCap'));
+  assert.ok(res.reasons.some((r) => r.key === 'scaleClamp'));
+  assert.equal(sumReasons(res), res.score);
 });
 
-test('routine story stays in Routine band without arbitrary boosts', () => {
+test('routine old story scores <= 5.0 and reasons sum exactly', () => {
   const story = makeStory({
     category: 'world',
     title: 'City committee meets on Friday',
     summary: 'Members reviewed standard agenda items.',
     sourceName: 'Local Dispatch',
-    publishedAtIso: '2026-12-25T12:00:00.000Z', // yesterday -> 0
+    publishedAtIso: '2026-12-23T12:00:00.000Z', // 3+ days -> -0.4
   });
   const res = computeSignalScore(story, REF_MS);
-  assert.equal(res.score, 5.0);
+  // 4.5 - 0.4 = 4.1 (Routine)
+  assert.ok(res.score <= 5.0, `expected <= 5.0, got ${res.score}`);
+  assert.equal(res.score, 4.1);
   assert.equal(res.labelKey, 'routine');
-  assert.equal(res.label, 'Routine');
+  assert.equal(sumReasons(res), res.score);
 });
 
-test('freshness penalizes 3+ days (-0.5) and 7+ days (-1.0) accurately', () => {
-  const base = {
-    category: 'india',
-    title: 'Committee shares quarterly memo',
-    summary: 'Brief procedural notice.',
-    sourceName: 'Local Dispatch',
-  };
-  const yesterday = computeSignalScore(
-    makeStory({ ...base, publishedAtIso: '2026-12-25T12:00:00.000Z' }),
-    REF_MS,
-  );
-  const threeDays = computeSignalScore(
-    makeStory({ ...base, publishedAtIso: '2026-12-23T12:00:00.000Z' }),
-    REF_MS,
-  );
-  const sevenDays = computeSignalScore(
-    makeStory({ ...base, publishedAtIso: '2026-12-19T12:00:00.000Z' }),
-    REF_MS,
-  );
-  assert.equal(yesterday.score, 5.0);
-  assert.equal(threeDays.score, 4.5);
-  assert.equal(sevenDays.score, 4.0);
-  assert.ok(threeDays.reasons.some((r) => r.key === 'older3Days'));
-  assert.ok(sevenDays.reasons.some((r) => r.key === 'older7Days'));
-});
-
-test('score clamps cleanly at 1.0 minimum and 10.0 maximum', () => {
-  const maxStory = makeStory({
-    category: 'ai',
-    title: 'AGI breakthrough with new regulation and funding',
-    summary: 'First-ever quantum study published.',
-    sourceName: 'NASA',
-    publishedAtIso: REF_ISO,
-  });
-  assert.equal(computeSignalScore(maxStory, REF_MS).score, 10.0);
-
+test('score clamps cleanly at 1.0 min and 10.0 max while keeping exact reason sums', () => {
   const minStory = makeStory({
     category: 'world',
-    title: 'Opinion: celebrity rumor speculation',
-    summary: 'Routine update about sports entertainment.',
-    sourceName: 'Blog',
+    title: 'Opinion rumor speculation celebrity routine update',
+    summary: 'Nothing confirmed.',
+    sourceName: 'Unknown Blog',
     publishedAtIso: '2026-12-01T12:00:00.000Z',
   });
-  // 5.0 - 1.0 (opinion/lowSignal) - 1.0 (7+ days) = 3.0 -> lowSignal
+  // 4.5 - 1.2 - 0.8 = 2.5 (Low signal)
   const low = computeSignalScore(minStory, REF_MS);
-  assert.equal(low.score, 3.0);
+  assert.equal(low.score, 2.5);
   assert.equal(low.labelKey, 'lowSignal');
-  assert.ok(low.score >= 1.0);
+  assert.equal(sumReasons(low), low.score);
+
+  const maxStory = makeStory({
+    category: 'ai',
+    title: 'AGI quantum breakthrough launch approval law study trial',
+    summary: 'Clinical medical research funded by NASA.',
+    sourceName: 'arXiv AI',
+    publishedAtIso: REF_ISO,
+  });
+  const high = computeSignalScore(maxStory, REF_MS);
+  assert.equal(high.score, 10.0);
+  assert.equal(high.labelKey, 'futureDefining');
+  assert.equal(sumReasons(high), high.score);
 });
 
-test('impactScorer delegates to computeSignalScore and matches exactly without depth inflation', () => {
+test('computeSignalScore is deterministic and matches impactScorer without depth inflation', () => {
   const shortStory = makeStory({
     id: 's1',
     category: 'cyber',
@@ -179,9 +166,59 @@ test('impactScorer delegates to computeSignalScore and matches exactly without d
     publishedAtIso: REF_ISO,
   });
 
-  const direct = computeSignalScore(shortStory, REF_MS);
+  const a = computeSignalScore(shortStory, REF_MS);
+  const b = computeSignalScore(shortStory, REF_MS);
+  assert.deepEqual(a, b);
+  assert.equal(sumReasons(a), a.score);
+
   const scored = scoreAllStories([shortStory, longStory], [], REF_MS);
-  assert.equal(scored[0].score, direct.score);
-  assert.equal(scored[1].score, direct.score);
-  assert.equal(scored[0].labelKey, direct.labelKey);
+  assert.equal(scored[0].score, a.score);
+  assert.equal(scored[1].score, a.score);
+  assert.equal(scored[0].labelKey, a.labelKey);
+});
+
+test('partitionUpcomingEvents puts only tomorrow IST events in Scheduled Tomorrow and later ones in Coming Up', () => {
+  // 2026-12-26 12:00 IST (Saturday) -> Tomorrow in IST is 2026-12-27
+  const nowMs = Date.parse('2026-12-26T12:00:00+05:30');
+  const events = [
+    {
+      id: 'past',
+      title: 'Past',
+      beat: 'ai',
+      startsAt: '2026-12-26T09:00:00+05:30',
+      whyItMatters: 'Past',
+      sourceName: 'Test',
+      sourceUrl: 'https://example.org',
+      status: 'scheduled',
+    },
+    {
+      id: 'tmrw',
+      title: 'Tomorrow IST',
+      beat: 'space',
+      startsAt: '2026-12-27T10:30:00+05:30',
+      whyItMatters: 'Tomorrow',
+      sourceName: 'Test',
+      sourceUrl: 'https://example.org',
+      status: 'scheduled',
+    },
+    {
+      id: 'monday',
+      title: 'Monday IST',
+      beat: 'india',
+      startsAt: '2026-12-28T11:00:00+05:30',
+      whyItMatters: 'Coming up',
+      sourceName: 'Test',
+      sourceUrl: 'https://example.org',
+      status: 'expected',
+    },
+  ];
+  const { tomorrowEvents, comingUpEvents } = partitionUpcomingEvents(nowMs, events);
+  assert.deepEqual(
+    tomorrowEvents.map((e) => e.id),
+    ['tmrw'],
+  );
+  assert.deepEqual(
+    comingUpEvents.map((e) => e.id),
+    ['monday'],
+  );
 });
