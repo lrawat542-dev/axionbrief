@@ -105,7 +105,7 @@ export const CATEGORIES: CategoryMeta[] = [
 export const DAILY_EDITION: DailyEdition = {
   "dateLabel": "Saturday, December 26, 2026",
   "editionNumber": "Edition #360",
-  "updatedAt": "Updated 3:00 PM IST",
+  "updatedAt": "Updated 3:59 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -449,6 +449,32 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
+      "id": "india-58e42b3c71",
+      "category": "india",
+      "title": "President Murmu confers Pradhan Mantri Rashtriya Bal Puraskar 2026 on 22 children, praising their bravery, talent",
+      "summary": "President Droupadi Murmu on Saturday conferred the Pradhan Mantri Rashtriya Bal Puraskar 2026 on 22 children from 16 states and union territories at Vigyan Bhawan in New Delhi, praising their courage, talent, and...",
+      "fullContent": [
+        "President Droupadi Murmu on Saturday conferred the Pradhan Mantri Rashtriya Bal Puraskar 2026 on 22 children from 16 states and union territories at Vigyan Bhawan in New Delhi, praising their courage, talent, and achievements across multiple fields, stating that our ancient texts are filled with stories about the sensitivity and talent of children.",
+        "Addressing the ceremony, President Murmu highlighted young recipients who have broken world records, excelled as speakers, or risked their lives to help others.",
+        "“Some children have set world records at a very young age. Some have established themselves as extraordinary orators, making their mark on society through their exceptional talent. Others have even sacrificed their own lives while protecting children in distress around them,” President Murmu said.",
+        "President noted that children received posthumous honours for giving their lives to save others, stating, “This year, three children have been honoured posthumously for their indomitable courage and for sacrificing their own lives to save others. Eleven-year-old Lakshmi from Kanpur and 14-year-old Rohit from Darbhanga lost their lives while trying to save children younger than themselves. Lolo Biakthora from Mizoram did not even know how to swim, yet he jumped into a river to save a younger student from his school. While he succeeded in saving the student, he himself was swept away by the strong current.”",
+        "President Murmu extended condolences to the bereaved families, calling the children’s courage, sensitivity, and sacrifice vital human strengths.",
+        "“Expressing my heartfelt condolences to the families of these children, I would like to say that their fearlessness, sensitivity, and sacrifice represent the finest assets of humanity. Saurav from Dholpur, who is present here with us, also made a courageous attempt to save eight children who were drowning in a river. He managed to rescue five of them. Sadly, his own younger sister was among the three he could not save,” the President added.",
+        "Drawing on ancient texts, Murmu cited the story of seven-year-old Shravan and a Buddhist teaching comparing disciplined self-shaping to a farmer guiding irrigation water and an arrow-maker straightening an arrow.",
+        "She said, “Our ancient texts are filled with stories about the sensitivity and talent of children. They share the inspiring tale of a seven-year-old boy named Shravan and offer profound teachings. The essence of these verses is that just as one who irrigates land carefully directs water where it is needed, and an arrow-maker works diligently to straighten an arrow, so too do wise individuals shape themselves through disciplined action. Through the example of a young child, Lord Buddha conveys this message to everyone.”",
+        "The President welcomed IIT Madras’s special admission provisions for art and culture awardees into specialised academic programs, urging other top institutions to adopt a whole-of-government approach and calling on all stakeholders to ensure equal access to quality education and personality development.",
+        "She added, “I am particularly pleased to learn that IIT Madras has made special provisions to grant admission to students who have received the Pradhan Mantri Rashtriya Bal Puraskar in the category of Art and Culture into its specialised academic programs. Similar proactive measures could be encouraged across other premier institutions in the country through a ‘whole-of-government’ approach."
+      ],
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/president-murmu-confers-pradhan-mantri-rashtriya-bal-puraskar-2026-on-22-children-praising-their-bravery-talent",
+      "publishedAt": "Dec 26, 2026",
+      "publishedAtIso": "2026-12-26T09:34:50.000Z",
+      "readTime": "3 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
       "id": "india-4c6846bb59",
       "category": "india",
       "title": "Tirudui ped: A bamboo voice that carries a community in India",
@@ -475,54 +501,28 @@ export const DAILY_EDITION: DailyEdition = {
       "weightage": "standard"
     },
     {
-      "id": "india-9d53c16cd5",
+      "id": "india-13881d658a",
       "category": "india",
-      "title": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract",
-      "summary": "1. Reserve Bank of India - Liabilities and Assets* (₹ Crore) Item 2025 2026 Variation Dec. 19 Dec. 11 Dec. 18 Week Year 1 2 3 4 5 4 Loans and Advances 4.1 Central Government 0 0 0 0 0 4.2 State Governments 32271...",
+      "title": "HM Amit Shah releases 12-volume Gujarati translation of four Vedas at Chaturved Yuva Conclave",
+      "summary": "Union Home and Cooperation Minister Amit Shah on Saturday released a 12-volume Gujarati translation and commentary on the four Vedas at the ‘Chaturved Yuva Conclave’, organised by the Gujarat Sanskrit Sahitya Akademi...",
       "fullContent": [
-        "1. Reserve Bank of India - Liabilities and Assets*",
-        "4.2 State Governments 32271 24075 21238 -2837 -11032",
-        "* Data are provisional; difference, if any, is due to rounding off.",
-        "Item As on December 18, 2026 Variation over",
-        "₹ Cr. US$ Mn. ₹ Cr. US$ Mn. ₹ Cr. US$ Mn. ₹ Cr. US$ Mn.",
-        "1 Total Reserves 6471516 700869 -18716 -1173 -82345 9762 275161 7551",
-        "1.1 Foreign Currency Assets # 5398198 584629 2025 920 160831 32347 398769 25202",
-        "1.2 Gold 861390 93289 -20350 -2089 -232919 -22106 -124902 -17075",
-        "1.3 SDRs 168275 18224 -1432 -133 -8315 -397 770 -519",
-        "1.4 Reserve Position in the IMF 43653 4726 1041 129 -1942 -82 524 -56"
+        "Union Home and Cooperation Minister Amit Shah on Saturday released a 12-volume Gujarati translation and commentary on the four Vedas at the ‘Chaturved Yuva Conclave’, organised by the Gujarat Sanskrit Sahitya Akademi in Gandhinagar.",
+        "The 12-volume publication, the result of years of scholarly work by Vishnudev Sankadeshwar Pandit, aims to make the knowledge contained in the Rigveda, Yajurveda, Samaveda and Atharvaveda accessible to Gujarati-speaking families and younger generations.",
+        "The publication was among the key events at the conclave, which brought together students of Sanskrit and other disciplines from across the country to explore the relevance of India’s Vedic knowledge tradition.",
+        "Addressing the gathering, Chief Minister Bhupendra Patel said the event represented a meeting of India’s ancient knowledge tradition and its youth.",
+        "He said the initiative reflected Prime Minister Narendra Modi’s vision of preserving cultural heritage alongside development, encapsulated in the slogan ‘Vikas Bhi, Virasat Bhi’.",
+        "Describing the Vedas as a source of knowledge that had guided human life for centuries, Patel said: “Their teachings remained relevant in addressing contemporary challenges, including environmental degradation, mental unrest and social concerns.”",
+        "Referring to the Prithvi Sukta of the Atharvaveda, he quoted, “Mata bhumih putro aham prithivyah” (The Earth is my mother and I am her son), saying it conveyed a fundamental message of environmental protection.",
+        "He also linked the principle to the Prime Minister’s ‘Mission LiFE’ initiative, which promotes environmentally conscious lifestyles. “The release of the Gujarati translations and commentaries would help make Vedic knowledge accessible to ordinary readers,” he added.",
+        "He also referred to the release of a book on the 16 Hindu samskaras, covering the traditional rites from conception to the last rites, which explain the importance of character, restraint and social responsibility at different stages of life.",
+        "Congratulating the Gujarat Sanskrit Sahitya Akademi for its work, Patel highlighted its initiatives, including 575 programmes under the mother tongue campaign, recognition of scholars of the Vedas and Shastras, publication of ancient texts and efforts to attract new readers to Sanskrit literature."
       ],
       "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64256",
-      "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T17:00:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-ba2d3bff82",
-      "category": "india",
-      "title": "Auction of State Government Securities",
-      "summary": "The following State Governments have offered to sell stock by way of auction, for an aggregate amount of ₹24,800 Crore (Face Value). Sr No State/UT Amount to be raised (₹ Crore) Additional Borrowing (Greenshoe)...",
-      "fullContent": [
-        "The following State Governments have offered to sell stock by way of auction, for an aggregate amount of ₹24,800 Crore (Face Value).",
-        "(₹ Crore) Additional Borrowing (Greenshoe) Option",
-        "1. Delhi 500 - Re-issue of 7.95% Delhi SGS 2035, issued on December 02, 2026 Price",
-        "1000 - Re-issue of 8.12% Delhi SGS 2041, issued on November 04, 2026 Price",
-        "2. Goa 100 - Re-issue of 7.63% Goa SGS 2036, issued on September 09, 2026 Price",
-        "4. Madhya Pradesh 1000 - Re-issue of 7.91% Madhya Pradesh SGS 2036, issued on October 07, 2026 Price",
-        "5. Maharashtra 1000 - Re-issue of 7.09% Maharashtra SGS 2031, issued on August 27, 2026 Price",
-        "2000 - Re-issue of 7.63% Maharashtra SGS 2039, issued on August 27, 2026 Price",
-        "2000 - Re-issue of 8.01% Maharashtra SGS 2043, issued on October 07, 2026 Price",
-        "2200 - Re-issue of 7.70% Maharashtra SGS 2049, issued on August 27, 2026 Price"
-      ],
-      "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64255",
-      "publishedAt": "Dec 24, 2026",
-      "publishedAtIso": "2026-12-24T18:45:00.000Z",
-      "readTime": "1 min read",
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/hm-amit-shah-releases-12-volume-gujarati-translation-of-four-vedas-at-chaturved-yuva-conclave",
+      "publishedAt": "Dec 26, 2026",
+      "publishedAtIso": "2026-12-26T08:55:52.000Z",
+      "readTime": "2 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
     }
