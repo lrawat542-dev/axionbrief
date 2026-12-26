@@ -1,4 +1,4 @@
-import { Mail, Scale, ShieldCheck, User } from 'lucide-react';
+import { ArrowUp, Mail, Scale, ShieldCheck, User } from 'lucide-react';
 import type { CategoryId, CategoryMeta } from '@/data/dailyBriefing';
 import { UI_COPY, getLocalizedCategory, type Language } from '@/i18n';
 import type { InfoModalTab } from '@/components/InfoModal';
@@ -135,8 +135,24 @@ export function SiteFooter({
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-5 text-xs text-slate-300 sm:flex-row sm:items-center">
-          <div className="font-medium text-slate-200">© 2026 AxionBrief · Lokesh Rawat</div>
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-5 text-xs text-slate-300 sm:flex-row sm:items-center">
+          <div className="flex w-full items-center justify-between gap-3 sm:w-auto">
+            <div className="font-medium text-slate-200">© 2026 AxionBrief · Lokesh Rawat</div>
+            <button
+              type="button"
+              onClick={() => {
+                const reduceMotion =
+                  typeof window !== 'undefined' &&
+                  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+              }}
+              aria-label={t.backToTop}
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-indigo-300/25 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-indigo-400/70 focus-visible:outline-none md:hidden"
+            >
+              <ArrowUp className="h-3.5 w-3.5" />
+              <span>{t.backToTop}</span>
+            </button>
+          </div>
           <div className="text-slate-300/90">{t.footerPrivacyLine}</div>
         </div>
       </div>

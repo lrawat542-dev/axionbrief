@@ -71,7 +71,7 @@ export function AudioMiniPlayer({
           transition={{ duration: 0.22, ease: 'easeOut' }}
           className="fixed inset-x-0 bottom-[72px] z-40 px-3 md:bottom-4 md:px-4"
         >
-          <div className="mx-auto flex max-w-3xl items-center justify-between gap-2.5 rounded-2xl border border-stone-700/90 bg-stone-950/95 px-3.5 py-2.5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md sm:gap-3 sm:px-4 sm:py-3 dark:border-slate-700 dark:bg-slate-900/95">
+          <div className="mx-auto flex max-w-3xl items-center justify-between gap-2.5 rounded-2xl border border-stone-700 bg-stone-950 px-3.5 py-2.5 text-white shadow-[0_18px_40px_-12px_rgba(0,0,0,0.7)] sm:gap-3 sm:px-4 sm:py-3 dark:border-slate-700 dark:bg-slate-900">
             {/* Compact 5-bar Motion Equalizer */}
             <div
               aria-hidden="true"

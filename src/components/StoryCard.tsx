@@ -10,7 +10,6 @@ import {
   getLocalizedStory,
   type Language,
 } from '@/i18n';
-import { BeatGraphic } from '@/components/BeatGraphic';
 import { BookmarkIcon, CategoryIcon } from '@/components/Icons';
 import { TiltCard } from '@/components/TiltCard';
 import { Badge } from '@/components/ui/badge';
@@ -89,18 +88,16 @@ export function StoryCard({
             )}
           />
 
-          <BeatGraphic
-            category={item.category}
-            variant="card"
-            seed={index}
-            badgeText={String((index % 3) + 1).padStart(2, '0')}
-            lang={lang}
-          />
-
-          <div className="flex min-w-0 flex-1 flex-col justify-between p-5 pt-4">
+          <div className="flex min-w-0 flex-1 flex-col justify-between p-5 pt-[23px]">
           <div className="min-w-0">
             <div className="mb-3.5 flex items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
+                <span
+                  aria-hidden="true"
+                  className="font-mono-label text-[10px] font-semibold tracking-[0.06em] text-stone-500 dark:text-slate-400"
+                >
+                  {String((index % 3) + 1).padStart(2, '0')}
+                </span>
                 <Badge
                   variant="category"
                   className={cn('px-2 py-0.5 text-[11px]', category.badgeClass)}

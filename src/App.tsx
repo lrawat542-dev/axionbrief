@@ -32,7 +32,6 @@ import { QuickBriefDialog } from '@/components/QuickBriefDialog';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { StoryCard } from '@/components/StoryCard';
-import { ThreeBannerSlot } from '@/components/three/ThreeBannerSlot';
 import {
   readThreePreference,
   writeThreePreference,
@@ -908,8 +907,7 @@ export function App() {
             </div>
           </section>
 
-          {/* Category Spotlight Banner — keep ThreeBannerSlot mounted outside keyed motion
-              so beat switches swap only the 3D scene group on one persistent WebGL canvas. */}
+          {/* Category Spotlight Header */}
           {activeCategoryMeta && (
             <section aria-label={getLocalizedCategory(activeCategoryMeta, lang).label}>
               <Card className="group relative mb-6 overflow-hidden border-[var(--ax-border)] shadow-xs">
@@ -920,15 +918,6 @@ export function App() {
                     activeCategoryMeta.borderAccentClass,
                   )}
                 />
-                <ThreeBannerSlot
-                  category={activeCategoryMeta.id}
-                  variant="spotlight"
-                  enabled={threeEnabled && !isDefaultView}
-                  onToggleEnabled={toggleThreeEnabled}
-                  isAudioActive={isDigestActive && speech.isPlaying}
-                  readProgress={readProgress}
-                  lang={lang}
-                />
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeCategoryMeta.id}
@@ -936,7 +925,7 @@ export function App() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.16, ease: 'easeOut' }}
-                    className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5"
+                    className="flex flex-wrap items-center justify-between gap-4 p-4 pt-[19px] sm:p-5 sm:pt-[23px]"
                   >
                     <div className="flex items-center gap-3">
                       <div
@@ -1211,14 +1200,12 @@ export function App() {
               }
               aria-label={t.backToTop}
               className={cn(
-                'fixed right-3 z-30 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--ax-border)] bg-white text-xs font-semibold text-stone-800 shadow-[0_10px_28px_-10px_rgba(15,23,42,0.3)] transition hover:border-[var(--ax-border-strong)] hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none md:right-6 md:h-auto md:w-auto md:gap-1.5 md:px-3.5 md:py-2 dark:bg-[#111522] dark:text-slate-100 dark:shadow-[0_12px_30px_-10px_rgba(0,0,0,0.75)] dark:hover:text-indigo-300',
-                speech.isActive
-                  ? 'bottom-[156px] md:bottom-[92px]'
-                  : 'bottom-20 md:bottom-6',
+                'fixed right-6 z-30 hidden cursor-pointer items-center gap-1.5 rounded-full border border-[var(--ax-border)] bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 shadow-[0_10px_28px_-10px_rgba(15,23,42,0.3)] transition hover:border-[var(--ax-border-strong)] hover:text-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none md:inline-flex dark:bg-[#111522] dark:text-slate-100 dark:shadow-[0_12px_30px_-10px_rgba(0,0,0,0.75)] dark:hover:text-indigo-300',
+                speech.isActive ? 'md:bottom-[92px]' : 'md:bottom-6',
               )}
             >
-              <ArrowUp className="h-4 w-4 md:h-3.5 md:w-3.5" />
-              <span className="hidden md:inline">{t.backToTop}</span>
+              <ArrowUp className="h-3.5 w-3.5" />
+              <span>{t.backToTop}</span>
             </motion.button>
           )}
         </AnimatePresence>
