@@ -1,8 +1,8 @@
 {
-  "editionId": "11744c15217b",
+  "editionId": "ec3db52ea90c",
   "dateLabel": "Monday, December 28, 2026",
   "editionNumber": "Edition #361",
-  "updatedAt": "Updated 3:34 AM IST",
+  "updatedAt": "Updated 4:30 AM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -147,37 +147,6 @@
       "weightage": "standard"
     },
     {
-      "id": "space-964fec8065",
-      "category": "space",
-      "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
-      "summary": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "NASA",
-      "sourceUrl": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere",
-      "publishedAt": "Dec 24, 2026",
-      "publishedAtIso": "2026-12-24T10:00:00.000Z",
-      "readTime": "3 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-803ab0e095",
-      "category": "space",
-      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
-      "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s...",
-      "author": "Jet Propulsion Laboratory",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "NASA JPL",
-      "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl",
-      "publishedAt": "Dec 23, 2026",
-      "publishedAtIso": "2026-12-23T17:00:09.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
       "id": "space-1be875c563",
       "category": "space",
       "title": "Hera’s asteroids spotlit in sunlight",
@@ -187,6 +156,34 @@
       "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
       "publishedAt": "Dec 23, 2026",
       "publishedAtIso": "2026-12-23T13:56:16.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-5d19534502",
+      "category": "space",
+      "title": "Extended Hera mission will go to unknown asteroid",
+      "summary": "The European Space Agency’s Hera mission for planetary defence will go on to visit a third asteroid once its current exploration of the Didymos and Dimorphos binary system comes to an end next year. After an 11-month...",
+      "keyTakeaways": [],
+      "sourceName": "ESA",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
+      "publishedAt": "Dec 22, 2026",
+      "publishedAtIso": "2026-12-22T09:59:14.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-989d3aa959",
+      "category": "space",
+      "title": "Artemis solar wing controller tested in Europe",
+      "summary": "The technology responsible for moving the European Service Module’s solar arrays that power NASA’s Orion spacecraft was recently tested at ESTEC, ESA’s technical centre in the Netherlands.",
+      "keyTakeaways": [],
+      "sourceName": "ESA",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/moon/artemis/artemis-solar-wing-controller-tested-in-europe",
+      "publishedAt": "Dec 22, 2026",
+      "publishedAtIso": "2026-12-22T08:58:32.000Z",
       "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
@@ -206,23 +203,6 @@
       "weightage": "standard"
     },
     {
-      "id": "world-1b8bcf7123",
-      "category": "world",
-      "title": "AI race and a new alternative for democracy: A Serbian story",
-      "summary": "From archiving 3,519 Belgrade protest testimonies to tracking propaganda and building election tools, Serbian citizens used accessible AI alongside street protests to challenge power and demand accountability.",
-      "author": "Guest Contributor",
-      "licenseName": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "keyTakeaways": [],
-      "sourceName": "Global Voices",
-      "sourceUrl": "https://globalvoices.org/2026/12/27/ai-race-and-a-new-alternative-for-democracy-a-serbian-story",
-      "publishedAt": "Dec 27, 2026",
-      "publishedAtIso": "2026-12-27T07:21:26.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Global",
-      "weightage": "standard"
-    },
-    {
       "id": "world-53f96dcce6",
       "category": "world",
       "title": "‘It is never the same work’: The field veterans behind the UN’s biggest emergency aid hub",
@@ -232,6 +212,20 @@
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169068",
       "publishedAt": "Dec 26, 2026",
       "publishedAtIso": "2026-12-26T12:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Global",
+      "weightage": "standard"
+    },
+    {
+      "id": "world-c4454eaa5f",
+      "category": "world",
+      "title": "‘My baby cries day and night’: Mothers go hungry as famine threatens South Sudan",
+      "summary": "As conflict, extreme weather, shrinking humanitarian assistance and challenges reaching people, deepen hunger across South Sudan, three women reveal the human cost of a crisis pushing families towards catastrophe.",
+      "keyTakeaways": [],
+      "sourceName": "UN News",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169072",
+      "publishedAt": "Dec 27, 2026",
+      "publishedAtIso": "2026-12-27T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
       "weightage": "standard"
@@ -251,23 +245,6 @@
       "weightage": "standard"
     },
     {
-      "id": "india-4c6846bb59",
-      "category": "india",
-      "title": "Tirudui ped: A bamboo voice that carries a community in India",
-      "summary": "The Tirudui ped is a small bamboo wind instrument of the Sora people in southern Odisha. It calls farmers to the fields besides playing music, as documented by Wikimedia Commons.",
-      "author": "Guest Contributor",
-      "licenseName": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "keyTakeaways": [],
-      "sourceName": "Global Voices India",
-      "sourceUrl": "https://globalvoices.org/2026/12/25/tirudui-ped-a-bamboo-voice-that-carries-a-community",
-      "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T00:00:00.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
       "id": "india-e82b2097d4",
       "category": "india",
       "title": "PM Modi highlights Kashi-Tamil cultural ties, Hornbill Festival’s waste management and Bihar entrepreneur’s ‘Waste to Wealth’ initiative",
@@ -277,6 +254,20 @@
       "sourceUrl": "https://ddnews.gov.in/en/pm-modi-highlights-kashi-tamil-cultural-ties-hornbill-festivals-waste-management-and-bihar-entrepreneurs-waste-to-wealth-initiative",
       "publishedAt": "Dec 27, 2026",
       "publishedAtIso": "2026-12-27T11:39:15.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-940b8ae98e",
+      "category": "india",
+      "title": "PM Modi welcomes US recognition of Indian-origin community, highlights ‘Indian American Heritage Month’",
+      "summary": "Prime Minister Narendra Modi on Sunday welcomed the United States’ recognition of the contributions of the Indian-origin community, highlighting a resolution passed by the US Congress and the designation of July as...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-welcomes-us-recognition-of-indian-origin-community-highlights-indian-american-heritage-month",
+      "publishedAt": "Dec 27, 2026",
+      "publishedAtIso": "2026-12-27T11:36:42.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
