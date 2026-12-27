@@ -418,7 +418,7 @@ export function BeatGraphic({
 
   const heightClass =
     variant === 'hero'
-      ? 'h-24 sm:h-32'
+      ? 'h-48 sm:h-56 lg:h-64'
       : variant === 'spotlight'
         ? 'h-20 sm:h-24'
         : 'h-14 sm:h-16';

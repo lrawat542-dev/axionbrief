@@ -67,9 +67,22 @@ export function SiteHeader({
     { value: 'xl', label: t.xl },
   ];
   const [appearanceOpen, setAppearanceOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(min-width: 640px)').matches
+      : true,
+  );
   const headerRef = useRef<HTMLElement | null>(null);
   const mobileAaRef = useRef<HTMLButtonElement | null>(null);
   const desktopAaRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 640px)');
+    const handleChange = (event: MediaQueryListEvent) => setIsDesktop(event.matches);
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, []);
 
   useEffect(() => {
     if (!appearanceOpen) return;
@@ -195,16 +208,17 @@ export function SiteHeader({
             <div
               role="group"
               aria-label="Language"
-              className="inline-flex h-9 items-center rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-0.5"
+              className="inline-flex min-h-9 shrink-0 items-center rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-1"
             >
               {(['en', 'hi'] as const).map((code) => (
                 <button
                   key={code}
                   type="button"
+                  lang={code}
                   aria-pressed={lang === code}
                   onClick={() => onLanguageChange(code)}
                   className={cn(
-                    'cursor-pointer rounded-lg px-2 py-1 text-[11px] font-bold transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none',
+                    'inline-flex min-h-[28px] cursor-pointer items-center justify-center rounded-lg px-2.5 py-1 text-[12px] font-bold leading-[1.35] transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none',
                     lang === code
                       ? 'bg-indigo-600 text-white shadow-xs'
                       : 'text-stone-700 hover:text-stone-950 dark:text-slate-300 dark:hover:text-white',
@@ -246,7 +260,7 @@ export function SiteHeader({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               aria-label={t.searchAriaLabel}
-              placeholder={t.searchPlaceholder}
+              placeholder={isDesktop ? t.searchPlaceholder : t.searchPlaceholderShort}
               className="rounded-xl border-[var(--ax-border)] bg-[var(--ax-surface-muted)] pr-8 pl-10 shadow-[inset_0_1px_2px_rgba(15,23,42,0.06)] focus-visible:bg-[var(--ax-surface)]"
             />
             {searchQuery && (
@@ -307,16 +321,17 @@ export function SiteHeader({
           <div
             role="group"
             aria-label="Language"
-            className="hidden h-9 shrink-0 items-center rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-0.5 sm:inline-flex"
+            className="hidden min-h-9 shrink-0 items-center rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-1 sm:inline-flex"
           >
             {(['en', 'hi'] as const).map((code) => (
               <button
                 key={code}
                 type="button"
+                lang={code}
                 aria-pressed={lang === code}
                 onClick={() => onLanguageChange(code)}
                 className={cn(
-                  'cursor-pointer rounded-lg px-2 py-1 text-[11px] font-bold transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none',
+                  'inline-flex min-h-[28px] cursor-pointer items-center justify-center rounded-lg px-2.5 py-1 text-[12px] font-bold leading-[1.35] transition focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none',
                   lang === code
                     ? 'bg-indigo-600 text-white shadow-xs'
                     : 'text-stone-700 hover:text-stone-950 dark:text-slate-300 dark:hover:text-white',

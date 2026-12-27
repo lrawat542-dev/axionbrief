@@ -32,6 +32,7 @@ import { Card } from '@/components/ui/card';
 export interface TomorrowViewProps {
   items: NewsItem[];
   categories: CategoryMeta[];
+  topSignalStoryId?: string;
   referenceMs?: number;
   lang: Language;
   speechSupported: boolean;
@@ -64,6 +65,7 @@ function formatIstEventTime(iso: string, lang: Language): string {
 export function TomorrowView({
   items,
   categories,
+  topSignalStoryId,
   referenceMs,
   lang,
   speechSupported,
@@ -124,11 +126,11 @@ export function TomorrowView({
       lang === 'hi' && ev.hiWhyItMatters ? ev.hiWhyItMatters : ev.whyItMatters;
     const countdown = formatCountdown(ev.startsAt, nowMs, lang);
     return (
-      <div key={ev.id} className="relative pl-6 sm:pl-8">
+      <div key={ev.id} className="relative pl-8 sm:pl-9">
         <span
           aria-hidden="true"
           className={cn(
-            'absolute top-6 left-[7px] h-3 w-3 rounded-full border-2 border-[var(--ax-canvas)] shadow-xs sm:left-[9px]',
+            'absolute top-6 left-[9px] h-3 w-3 rounded-full border-2 border-[var(--ax-canvas)] shadow-xs sm:left-[11px]',
             cat.dotClass,
           )}
         />
@@ -172,12 +174,12 @@ export function TomorrowView({
             </div>
 
             {countdown && (
-              <div className="shrink-0 rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] px-3.5 py-2.5 text-left sm:text-right">
-                <div className="font-mono-label inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.1em] text-stone-500 uppercase dark:text-slate-400">
+              <div className="shrink-0 rounded-xl border border-indigo-400/25 bg-[#0b1020] px-4 py-2.5 text-left text-white shadow-sm sm:min-w-[128px] sm:text-right dark:border-indigo-400/35 dark:bg-indigo-950/90">
+                <div className="font-mono-label inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.12em] text-indigo-300 uppercase">
                   <Clock className="h-3 w-3" />
                   T−
                 </div>
-                <div className="font-mono-label mt-0.5 text-lg font-bold tracking-tight tabular-nums text-indigo-700 sm:text-xl dark:text-indigo-300">
+                <div className="font-mono-label mt-0.5 text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
                   {countdown}
                 </div>
               </div>
@@ -332,6 +334,7 @@ export function TomorrowView({
                       <SignalBadge
                         score={signal.score}
                         labelKey={signal.labelKey}
+                        isTopSignal={item.id === topSignalStoryId}
                         lang={lang}
                         compact
                       />
@@ -394,7 +397,7 @@ export function TomorrowView({
           <div className="relative space-y-4">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-7 bottom-7 left-[12px] w-px bg-[var(--ax-border)] sm:left-[14px]"
+              className="pointer-events-none absolute top-7 bottom-7 left-[14px] w-px bg-[var(--ax-border)] sm:left-[16px]"
             />
             {tomorrowEvents.map(renderEventCard)}
           </div>
@@ -416,7 +419,7 @@ export function TomorrowView({
           <div className="relative space-y-4">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-7 bottom-7 left-[12px] w-px bg-[var(--ax-border)] sm:left-[14px]"
+              className="pointer-events-none absolute top-7 bottom-7 left-[14px] w-px bg-[var(--ax-border)] sm:left-[16px]"
             />
             {comingUpEvents.map(renderEventCard)}
           </div>

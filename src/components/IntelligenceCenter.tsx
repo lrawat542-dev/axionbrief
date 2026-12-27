@@ -50,6 +50,7 @@ export interface IntelligenceCenterProps {
   items: NewsItem[];
   savedItems: NewsItem[];
   categories: CategoryMeta[];
+  topSignalStoryId?: string;
   lang: Language;
   editionMeta: {
     dateLabel: string;
@@ -63,6 +64,7 @@ export function IntelligenceCenter({
   items,
   savedItems,
   categories,
+  topSignalStoryId,
   lang,
   editionMeta,
   referenceMs,
@@ -252,9 +254,32 @@ export function IntelligenceCenter({
             aria-labelledby="intel-tab-signals"
             className="space-y-4"
           >
-            <p className="text-xs leading-relaxed text-stone-600 dark:text-slate-400">
-              {t.intelSignalsDisclaimer}
-            </p>
+            <div className="space-y-2">
+              <p className="text-xs leading-relaxed text-stone-600 dark:text-slate-400">
+                {t.intelSignalsDisclaimer}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-stone-600 dark:text-slate-300">
+                <span className="font-mono-label text-[10px] font-semibold tracking-[0.08em] text-stone-500 uppercase dark:text-slate-400">
+                  {t.signalLegendTitle}:
+                </span>
+                {t.signalLegendItems.map((entry) => (
+                  <span key={entry.key} className="inline-flex items-center gap-1.5">
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'h-2 w-2 shrink-0 rounded-full',
+                        entry.key === 'gold' && 'bg-amber-500 dark:bg-amber-400',
+                        entry.key === 'highSignal' && 'bg-indigo-600 dark:bg-indigo-400',
+                        entry.key === 'worthKnowing' && 'bg-slate-500 dark:bg-slate-400',
+                        entry.key === 'routine' && 'bg-stone-400 dark:bg-slate-500',
+                        entry.key === 'lowSignal' && 'bg-stone-300 dark:bg-slate-600',
+                      )}
+                    />
+                    <span>{entry.label}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
 
             <div className="grid gap-3.5 md:grid-cols-2">
               {topSignals.map((sig) => {
@@ -278,6 +303,7 @@ export function IntelligenceCenter({
                         <SignalBadge
                           score={sig.score}
                           labelKey={sig.labelKey}
+                          isTopSignal={sig.item.id === topSignalStoryId}
                           lang={lang}
                           compact
                         />

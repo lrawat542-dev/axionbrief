@@ -48,6 +48,7 @@ interface QuickBriefDialogProps {
   article: NewsItem | null;
   category: CategoryMeta | null;
   isSaved: boolean;
+  topSignalStoryId?: string;
   speechSupported: boolean;
   isThisArticleActive: boolean;
   isSpeechPlaying: boolean;
@@ -65,6 +66,7 @@ export function QuickBriefDialog({
   article,
   category,
   isSaved,
+  topSignalStoryId,
   speechSupported,
   isThisArticleActive,
   isSpeechPlaying,
@@ -172,7 +174,7 @@ export function QuickBriefDialog({
                 {article.weightage === 'high' && (
                   <Badge
                     variant="outline"
-                    className="border-amber-200/90 bg-amber-50/90 py-0.5 text-[10px] font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300"
+                    className="border-indigo-200/90 bg-indigo-50/90 py-0.5 text-[10px] font-semibold text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-200"
                   >
                     <Pin className="h-2.5 w-2.5" />
                     {t.pin24h}
@@ -237,6 +239,7 @@ export function QuickBriefDialog({
                         <SignalBadge
                           score={articleSignal.score}
                           labelKey={articleSignal.labelKey}
+                          isTopSignal={article.id === topSignalStoryId}
                           lang={lang}
                         />
                         <button
@@ -256,26 +259,51 @@ export function QuickBriefDialog({
                         </button>
                       </div>
                       {scoreOpen && (
-                        <ul
+                        <div
                           id="signal-score-reasons"
-                          className="mt-2 space-y-1 rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-3 text-xs text-stone-700 dark:text-slate-200"
+                          className="mt-2 space-y-2.5 rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-3 text-xs text-stone-700 dark:text-slate-200"
                         >
-                          {articleSignal.reasons.map((reason, rIdx) => (
-                            <li
-                              key={`${reason.key}-${rIdx}`}
-                              className="flex items-center justify-between gap-2"
-                            >
-                              <span>{localizeSignalReason(reason, lang)}</span>
-                              <span className="font-mono-label shrink-0 font-semibold tabular-nums text-stone-900 dark:text-white">
-                                {reason.key === 'beatBase'
-                                  ? reason.delta.toFixed(1)
-                                  : reason.delta > 0
-                                    ? `+${reason.delta.toFixed(1)}`
-                                    : reason.delta.toFixed(1)}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
+                          <ul className="space-y-1">
+                            {articleSignal.reasons.map((reason, rIdx) => (
+                              <li
+                                key={`${reason.key}-${rIdx}`}
+                                className="flex items-center justify-between gap-2"
+                              >
+                                <span>{localizeSignalReason(reason, lang)}</span>
+                                <span className="font-mono-label shrink-0 font-semibold tabular-nums text-stone-900 dark:text-white">
+                                  {reason.key === 'beatBase'
+                                    ? reason.delta.toFixed(1)
+                                    : reason.delta > 0
+                                      ? `+${reason.delta.toFixed(1)}`
+                                      : reason.delta.toFixed(1)}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                          <div className="border-t border-[var(--ax-border)] pt-2">
+                            <p className="font-mono-label mb-1.5 text-[10px] font-semibold tracking-[0.08em] text-stone-500 uppercase dark:text-slate-400">
+                              {t.signalLegendTitle}
+                            </p>
+                            <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-stone-600 dark:text-slate-300">
+                              {t.signalLegendItems.map((entry) => (
+                                <span key={entry.key} className="inline-flex items-center gap-1.5">
+                                  <span
+                                    aria-hidden="true"
+                                    className={cn(
+                                      'h-2 w-2 shrink-0 rounded-full',
+                                      entry.key === 'gold' && 'bg-amber-500 dark:bg-amber-400',
+                                      entry.key === 'highSignal' && 'bg-indigo-600 dark:bg-indigo-400',
+                                      entry.key === 'worthKnowing' && 'bg-slate-500 dark:bg-slate-400',
+                                      entry.key === 'routine' && 'bg-stone-400 dark:bg-slate-500',
+                                      entry.key === 'lowSignal' && 'bg-stone-300 dark:bg-slate-600',
+                                    )}
+                                  />
+                                  <span>{entry.label}</span>
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
                       )}
                     </div>
                   )}
@@ -343,7 +371,7 @@ export function QuickBriefDialog({
                       className={cn(
                         'h-4 w-4',
                         isSaved
-                          ? 'text-amber-600 dark:text-amber-400'
+                          ? 'text-indigo-700 dark:text-indigo-300'
                           : 'text-stone-600 dark:text-slate-400',
                       )}
                     />

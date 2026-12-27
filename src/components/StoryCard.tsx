@@ -26,6 +26,7 @@ interface StoryCardProps {
   isSaved: boolean;
   isRead: boolean;
   isFeatured?: boolean;
+  topSignalStoryId?: string;
   referenceMs?: number;
   lang: Language;
   onOpen: (story: NewsItem) => void;
@@ -41,6 +42,7 @@ export function StoryCard({
   isSaved,
   isRead,
   isFeatured = false,
+  topSignalStoryId,
   referenceMs,
   lang,
   onOpen,
@@ -132,7 +134,7 @@ export function StoryCard({
               <div className="flex items-center gap-1">
                 {item.weightage === 'high' && (
                   <span
-                    className="inline-flex items-center gap-0.5 rounded-md border border-amber-200/90 bg-amber-50/90 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300"
+                    className="inline-flex items-center gap-0.5 rounded-md border border-indigo-200/90 bg-indigo-50/90 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-200"
                     title="High-impact story pinned for 24 hours"
                   >
                     <Pin className="h-2.5 w-2.5" />
@@ -147,7 +149,7 @@ export function StoryCard({
                   aria-label={isSaved ? t.removeBookmark : t.saveArticle}
                   className={cn(
                     isSaved
-                      ? 'text-amber-600 hover:bg-amber-50 hover:text-amber-700 dark:text-amber-400 dark:hover:bg-amber-500/10'
+                      ? 'text-indigo-700 hover:bg-indigo-50 hover:text-indigo-800 dark:text-indigo-300 dark:hover:bg-indigo-500/15'
                       : 'text-stone-600 dark:text-slate-400',
                   )}
                 >
@@ -160,6 +162,7 @@ export function StoryCard({
               <SignalBadge
                 score={signal.score}
                 labelKey={signal.labelKey}
+                isTopSignal={item.id === topSignalStoryId}
                 lang={lang}
                 compact
               />
@@ -200,7 +203,7 @@ export function StoryCard({
                   className={cn(
                     'font-mono-label shrink-0 whitespace-nowrap text-[11px]',
                     isOlderThan48h
-                      ? 'rounded-md border border-amber-200/80 bg-amber-50 px-1.5 py-0.5 font-semibold text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200'
+                      ? 'rounded-md border border-slate-300/80 bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-800 dark:border-slate-600/60 dark:bg-slate-800 dark:text-slate-200'
                       : 'text-zinc-600 dark:text-zinc-400',
                   )}
                 >

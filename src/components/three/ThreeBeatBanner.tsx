@@ -80,6 +80,7 @@ export function ThreeBeatBanner({
     () => !isConstrainedDevice() && canUseWebGL(),
   );
   const [contextLost, setContextLost] = useState(false);
+  const [initFailed, setInitFailed] = useState(false);
 
   // Live refs consumed inside the rAF loop so state updates never recreate WebGL.
   const stateRef = useRef({
@@ -125,6 +126,7 @@ export function ThreeBeatBanner({
         powerPreference: 'low-power',
       });
     } catch {
+      queueMicrotask(() => setInitFailed(true));
       return;
     }
 
@@ -180,12 +182,14 @@ export function ThreeBeatBanner({
     mountCategoryScene(stateRef.current.category);
 
     const handleResize = () => {
-      const width = Math.max(1, container.clientWidth);
-      const height = Math.max(1, container.clientHeight);
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      if (width < 2 || height < 2) return;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
       layoutScene(width / height);
+      renderer.render(scene, camera);
     };
     handleResize();
 
@@ -376,8 +380,8 @@ export function ThreeBeatBanner({
     syncLoopRef.current();
   }, [category, shouldRenderCanvas]);
 
-  const heightClass = variant === 'hero' ? 'h-24 sm:h-32' : 'h-20 sm:h-24';
-  const showFallback = !shouldRenderCanvas || contextLost;
+  const heightClass = variant === 'hero' ? 'h-48 sm:h-56 lg:h-64' : 'h-20 sm:h-24';
+  const showFallback = !shouldRenderCanvas || contextLost || initFailed;
 
   return (
     <div
@@ -419,7 +423,7 @@ export function ThreeBeatBanner({
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-white/5"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"
           />
           <div
             aria-hidden="true"
@@ -454,15 +458,15 @@ export function ThreeBeatBanner({
         {webglReady && !reducedMotion && (
           <button
             type="button"
-            aria-pressed={enabled && !contextLost}
+            aria-pressed={enabled && !contextLost && !initFailed}
             aria-label={enabled ? t.bannerSwitchToClassic : t.bannerSwitchTo3D}
             onClick={(e) => {
               e.stopPropagation();
               onToggleEnabled();
             }}
-            className="font-mono-label cursor-pointer rounded-full border border-white/25 bg-black/35 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-white/95 uppercase backdrop-blur-md transition hover:border-white/45 hover:bg-black/50 focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none"
+            className="font-mono-label cursor-pointer rounded-full border border-white/30 bg-black/45 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-white uppercase backdrop-blur-md transition hover:border-white/55 hover:bg-black/60 focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none"
           >
-            {enabled && !contextLost ? '3D' : t.bannerClassic}
+            {enabled && !contextLost && !initFailed ? '3D' : t.bannerClassic}
           </button>
         )}
       </div>

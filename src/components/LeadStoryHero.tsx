@@ -33,6 +33,7 @@ interface LeadStoryHeroProps {
   leadCategory: CategoryMeta;
   domainSnapshots: DomainSnapshot[];
   beatCounts?: Partial<Record<CategoryId, number>>;
+  topSignalStoryId?: string;
   readIds: string[];
   readProgress: number;
   referenceMs?: number;
@@ -52,6 +53,7 @@ export function LeadStoryHero({
   leadCategory,
   domainSnapshots,
   beatCounts,
+  topSignalStoryId,
   readIds,
   readProgress,
   referenceMs,
@@ -133,11 +135,11 @@ export function LeadStoryHero({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -6 }}
       transition={{ duration: 0.24, ease: 'easeOut' }}
-      className="mb-8 grid gap-5 sm:mb-10 lg:grid-cols-12 lg:gap-6"
+      className="mb-8 flex flex-col gap-6 sm:mb-10"
     >
-      {/* Lead Story Card */}
-      <TiltCard maxTilt={4.5} accentColor={displayedCategory} className="lg:col-span-7">
-        <Card ref={heroCardRef} className="group relative flex h-full flex-col overflow-hidden border-t-0">
+      {/* Cinematic Full-Width Lead Story Hero Card (content-driven height — zero empty void) */}
+      <TiltCard maxTilt={3.5} accentColor={displayedCategory}>
+        <Card ref={heroCardRef} className="group relative overflow-hidden border-t-0">
           <div
             aria-hidden="true"
             className={cn(
@@ -145,7 +147,7 @@ export function LeadStoryHero({
               leadCategory.borderAccentClass,
             )}
           />
-          <div className="relative">
+          <div className="relative w-full overflow-hidden">
             <ThreeBannerSlot
               category={displayedCategory}
               variant="hero"
@@ -159,12 +161,11 @@ export function LeadStoryHero({
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white/75 via-white/20 to-transparent dark:from-[#0f1422]/85 dark:via-[#0f1422]/25 dark:to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/60 via-black/15 to-transparent"
             />
           </div>
-          <div className="flex flex-1 flex-col justify-between p-6 pt-5 sm:p-8 sm:pt-6">
-          <div>
-            <div className="mb-5 flex flex-wrap items-center gap-2">
+          <div className="p-5 sm:p-7 lg:p-8">
+            <div className="mb-4 flex flex-wrap items-center gap-2">
               <Badge
                 variant="category"
                 className={cn('px-2.5 py-0.5 text-[11px]', leadCategory.badgeClass)}
@@ -172,6 +173,12 @@ export function LeadStoryHero({
                 <CategoryIcon category={leadStory.category} className="h-3 w-3" />
                 {localizedLeadCat.label}
               </Badge>
+              <SignalBadge
+                score={leadSignal.score}
+                labelKey={leadSignal.labelKey}
+                isTopSignal={leadStory.id === topSignalStoryId}
+                lang={lang}
+              />
               <Badge
                 variant="secondary"
                 className="font-mono-label py-0.5 text-[10px] font-semibold tracking-[0.06em] uppercase"
@@ -181,7 +188,7 @@ export function LeadStoryHero({
               {leadStory.weightage === 'high' && (
                 <Badge
                   variant="outline"
-                  className="border-amber-200/90 bg-amber-50/90 py-0.5 text-[10px] font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300"
+                  className="border-indigo-200/90 bg-indigo-50/90 py-0.5 text-[10px] font-semibold text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-200"
                   title="Pinned for 24 hours due to high impact"
                 >
                   <Pin className="h-2.5 w-2.5" />
@@ -210,7 +217,7 @@ export function LeadStoryHero({
                   className={cn(
                     'font-mono-label shrink-0 whitespace-nowrap text-[11px]',
                     isLeadOlderThan48h
-                      ? 'rounded-md border border-amber-200/80 bg-amber-50 px-1.5 py-0.5 font-semibold text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200'
+                      ? 'rounded-md border border-slate-300/80 bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-800 dark:border-slate-600/60 dark:bg-slate-800 dark:text-slate-200'
                       : 'text-stone-600 dark:text-slate-400',
                   )}
                 >
@@ -223,130 +230,124 @@ export function LeadStoryHero({
               )}
             </div>
 
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <SignalBadge
-                score={leadSignal.score}
-                labelKey={leadSignal.labelKey}
-                lang={lang}
-              />
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+              <div className={cn('min-w-0', leadTakeaways.length > 0 ? 'lg:col-span-8' : 'lg:col-span-12')}>
+                <h1
+                  className="font-editorial mb-3 [overflow-wrap:anywhere] text-[1.5rem] font-bold leading-[1.18] tracking-[-0.022em] text-stone-950 sm:text-[1.95rem] lg:text-[2.25rem] dark:text-white"
+                >
+                  {localizedLead.title}
+                </h1>
+
+                <p className="max-w-[68ch] [overflow-wrap:anywhere] text-[15px] leading-[1.65] text-stone-700 sm:text-base dark:text-slate-300">
+                  {leadSummaryParts.lead ? (
+                    <>
+                      <strong className="font-semibold text-stone-950 dark:text-white">
+                        {leadSummaryParts.lead}
+                      </strong>{' '}
+                      {leadSummaryParts.rest}
+                    </>
+                  ) : (
+                    localizedLead.summary
+                  )}
+                </p>
+              </div>
+
+              {leadTakeaways.length > 0 && (
+                <div className="border-l-2 border-indigo-200 pl-4 lg:col-span-4 dark:border-indigo-500/35">
+                  <div className="font-mono-label mb-2 text-[10px] font-semibold tracking-[0.1em] text-stone-600 uppercase dark:text-slate-400">
+                    {t.keyTakeaways}
+                  </div>
+                  <ul className="space-y-1.5 text-sm leading-relaxed text-stone-700 dark:text-slate-200">
+                    {leadTakeaways.map((point, idx) => (
+                      <li key={idx}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
-            <h1
-              title={localizedLead.title}
-              className="font-editorial mb-4 line-clamp-3 [overflow-wrap:anywhere] text-[1.7rem] font-bold leading-[1.14] tracking-[-0.024em] text-stone-950 sm:text-[2.1rem] lg:text-[2.3rem] dark:text-white"
-            >
-              {localizedLead.title}
-            </h1>
-
-            <p className="mb-6 max-w-[62ch] [overflow-wrap:anywhere] text-[15px] leading-[1.65] text-stone-700 sm:text-base dark:text-slate-300">
-              {leadSummaryParts.lead ? (
-                <>
-                  <strong className="font-semibold text-stone-950 dark:text-white">
-                    {leadSummaryParts.lead}
-                  </strong>{' '}
-                  {leadSummaryParts.rest}
-                </>
-              ) : (
-                localizedLead.summary
-              )}
-            </p>
-
-            {leadTakeaways.length > 0 && (
-              <div className="mb-6 border-l-2 border-stone-300 pl-4 dark:border-slate-700">
-                <div className="font-mono-label mb-2 text-[10px] font-semibold tracking-[0.1em] text-stone-600 uppercase dark:text-slate-400">
-                  {t.keyTakeaways}
-                </div>
-                <ul className="space-y-1.5 text-sm leading-relaxed text-stone-700 dark:text-slate-200">
-                  {leadTakeaways.map((point, idx) => (
-                    <li key={idx}>{point}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ax-border)] pt-4">
-            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-zinc-600 dark:text-zinc-400">
-              <span>
-                {t.courtesy}{' '}
-                <span className="font-semibold text-zinc-900 dark:text-zinc-100">
-                  {leadStory.sourceName}
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ax-border)] pt-4">
+              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-zinc-600 dark:text-zinc-400">
+                <span>
+                  {t.courtesy}{' '}
+                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    {leadStory.sourceName}
+                  </span>
                 </span>
-              </span>
-              {leadStory.author && (
-                <span>{` · ${t.byAuthor} ${leadStory.author}`}</span>
-              )}
-              {leadStory.licenseName && safeLeadLicenseUrl ? (
+                {leadStory.author && (
+                  <span>{` · ${t.byAuthor} ${leadStory.author}`}</span>
+                )}
+                {leadStory.licenseName && safeLeadLicenseUrl ? (
+                  <span>
+                    {' · '}
+                    <a
+                      href={safeLeadLicenseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-zinc-400 underline-offset-2 hover:text-indigo-700 dark:hover:text-indigo-300"
+                    >
+                      {leadStory.licenseName}
+                    </a>
+                  </span>
+                ) : leadStory.licenseName ? (
+                  <span>{` · ${leadStory.licenseName}`}</span>
+                ) : null}
                 <span>
                   {' · '}
+                  <span className="font-mono-label">
+                    {formatLocalizedReadTime(leadStory.readTime, lang)}
+                  </span>
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button variant="default" onClick={() => onOpenArticle(leadStory)}>
+                  {t.readFullBrief}
+                </Button>
+                {speechSupported && (
+                  <Button
+                    variant={isDigestActive && isSpeechPlaying ? 'subtle' : 'outline'}
+                    aria-pressed={isDigestActive && isSpeechPlaying}
+                    onClick={onListenDigest}
+                    className="px-3.5 font-medium"
+                  >
+                    {isDigestActive ? (
+                      isSpeechPlaying ? (
+                        <PauseIcon className="h-3.5 w-3.5" />
+                      ) : (
+                        <PlayIcon className="h-3.5 w-3.5" />
+                      )
+                    ) : (
+                      <HeadphonesIcon className="h-3.5 w-3.5" />
+                    )}
+                    {isDigestActive
+                      ? isSpeechPlaying
+                        ? t.pause
+                        : t.resume
+                      : t.listen}
+                  </Button>
+                )}
+                {safeLeadUrl && (
                   <a
-                    href={safeLeadLicenseUrl}
+                    href={safeLeadUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline decoration-zinc-400 underline-offset-2 hover:text-indigo-700 dark:hover:text-indigo-300"
+                    className={cn(
+                      buttonVariants({ variant: 'outline' }),
+                      'px-3.5 font-medium',
+                    )}
                   >
-                    {leadStory.licenseName}
+                    {t.source}
+                    <ExternalLinkIcon className="h-3.5 w-3.5" />
                   </a>
-                </span>
-              ) : leadStory.licenseName ? (
-                <span>{` · ${leadStory.licenseName}`}</span>
-              ) : null}
-              <span>
-                {' · '}
-                <span className="font-mono-label">
-                  {formatLocalizedReadTime(leadStory.readTime, lang)}
-                </span>
-              </span>
+                )}
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <Button variant="default" onClick={() => onOpenArticle(leadStory)}>
-                {t.readFullBrief}
-              </Button>
-              {speechSupported && (
-                <Button
-                  variant={isDigestActive && isSpeechPlaying ? 'subtle' : 'outline'}
-                  aria-pressed={isDigestActive && isSpeechPlaying}
-                  onClick={onListenDigest}
-                  className="px-3.5 font-medium"
-                >
-                  {isDigestActive ? (
-                    isSpeechPlaying ? (
-                      <PauseIcon className="h-3.5 w-3.5" />
-                    ) : (
-                      <PlayIcon className="h-3.5 w-3.5" />
-                    )
-                  ) : (
-                    <HeadphonesIcon className="h-3.5 w-3.5" />
-                  )}
-                  {isDigestActive
-                    ? isSpeechPlaying
-                      ? t.pause
-                      : t.resume
-                    : t.listen}
-                </Button>
-              )}
-              {safeLeadUrl && (
-                <a
-                  href={safeLeadUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    buttonVariants({ variant: 'outline' }),
-                    'px-3.5 font-medium',
-                  )}
-                >
-                  {t.source}
-                  <ExternalLinkIcon className="h-3.5 w-3.5" />
-                </a>
-              )}
-            </div>
-          </div>
           </div>
         </Card>
       </TiltCard>
 
-      {/* 6-Domain Snapshot Index */}
-      <Card className="flex flex-col p-5 sm:p-6 lg:col-span-5">
+      {/* 6-Domain Snapshot Command Deck (scroll-snap on mobile, 3x2 grid on desktop) */}
+      <Card className="p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-[var(--ax-border)] pb-4">
           <div>
             <h2 className="font-editorial text-lg font-bold tracking-tight text-stone-950 dark:text-white">
@@ -389,15 +390,16 @@ export function LeadStoryHero({
           )}
         </div>
 
-        <ol className="no-scrollbar flex flex-1 flex-row gap-3 overflow-x-auto snap-x snap-mandatory pb-2 lg:flex-col lg:justify-between lg:gap-0 lg:overflow-visible lg:pb-0 lg:divide-y lg:divide-[var(--ax-border)]">
+        <ol className="no-scrollbar flex flex-row gap-3 overflow-x-auto snap-x snap-mandatory pb-1 md:grid md:grid-cols-2 md:overflow-visible md:pb-0 lg:grid-cols-3">
           {domainSnapshots.map(({ category, story }, idx) => {
             const localizedCat = getLocalizedCategory(category, lang);
             const localizedStory = getLocalizedStory(story, lang);
             const count = beatCounts?.[category.id];
+            const storySignal = computeSignalScore(story, referenceMs);
             return (
               <li
                 key={category.id}
-                className="flex w-[268px] shrink-0 snap-start items-stretch sm:w-[290px] lg:w-full lg:flex-1 lg:items-center"
+                className="flex w-[268px] shrink-0 snap-start items-stretch sm:w-[290px] md:w-auto md:shrink"
               >
                 <motion.button
                   type="button"
@@ -412,7 +414,7 @@ export function LeadStoryHero({
                   onBlur={() =>
                     setPreviewCategory((prev) => (prev === category.id ? null : prev))
                   }
-                  className="group relative flex w-full cursor-pointer items-start gap-3 overflow-hidden rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-3 pl-4 text-left transition-colors hover:border-[var(--ax-border-strong)] focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:py-2.5 lg:pl-3.5 lg:hover:bg-slate-50/70 dark:lg:hover:bg-white/[0.025]"
+                  className="group relative flex w-full cursor-pointer items-start gap-3 overflow-hidden rounded-xl border border-[var(--ax-border)] bg-[var(--ax-surface-muted)] p-3.5 pl-4 text-left transition-colors hover:border-[var(--ax-border-strong)] hover:bg-white focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none dark:hover:bg-[#1a2236]"
                 >
                   <span
                     aria-hidden="true"
@@ -424,7 +426,7 @@ export function LeadStoryHero({
                   <span className="font-mono-label mt-0.5 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <div className="min-w-0 flex-1 space-y-1">
+                  <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex min-w-0 items-center justify-between gap-2">
                       <span className="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-semibold text-zinc-700 dark:text-zinc-300">
                         <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', category.dotClass)} />
@@ -450,7 +452,9 @@ export function LeadStoryHero({
                     </p>
                     <div className="pt-0.5">
                       <SignalBadge
-                        {...computeSignalScore(story, referenceMs)}
+                        score={storySignal.score}
+                        labelKey={storySignal.labelKey}
+                        isTopSignal={story.id === topSignalStoryId}
                         lang={lang}
                         compact
                         showMeter={false}

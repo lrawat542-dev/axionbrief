@@ -46,7 +46,6 @@ import {
   UI_COPY,
   formatLocalizedEdition,
   formatLocalizedUpdatedAt,
-  formatRelativeAge,
   getLocalizedCategory,
   getLocalizedStory,
   readLanguagePreference,
@@ -433,15 +432,23 @@ export function App() {
     return Number.isFinite(parsedLabel) ? parsedLabel : undefined;
   }, [edition.items, edition.dateLabel]);
 
-  const topSignalScore = useMemo(() => {
+  const topSignalStory = useMemo(() => {
     if (edition.items.length === 0) return undefined;
-    let best = 0;
-    for (const item of edition.items) {
-      const score = computeSignalScore(item, editionReferenceMs).score;
-      if (score > best) best = score;
-    }
-    return best > 0 ? best : undefined;
+    return [...edition.items].sort(
+      (a, b) =>
+        getSignalRankInt(computeSignalScore(b, editionReferenceMs).score) -
+          getSignalRankInt(computeSignalScore(a, editionReferenceMs).score) ||
+        (Date.parse(b.publishedAtIso ?? '') || 0) -
+          (Date.parse(a.publishedAtIso ?? '') || 0),
+    )[0];
   }, [edition.items, editionReferenceMs]);
+
+  const topSignalStoryId = topSignalStory?.id;
+
+  const topSignalScore = useMemo(() => {
+    if (!topSignalStory) return undefined;
+    return computeSignalScore(topSignalStory, editionReferenceMs).score;
+  }, [topSignalStory, editionReferenceMs]);
 
   const beatCounts = useMemo(() => {
     const counts: Partial<Record<CategoryId, number>> = {};
@@ -451,23 +458,9 @@ export function App() {
     return counts;
   }, [edition.items]);
 
-  // Prefer the highest Signal Score among today's stories; otherwise keep existing fallback.
-  const leadStory = useMemo(() => {
-    if (edition.items.length === 0) return undefined;
-    const todayStories = edition.items.filter(
-      (item) => formatRelativeAge(item.publishedAtIso, editionReferenceMs, 'en') === 'Today',
-    );
-    if (todayStories.length > 0) {
-      return [...todayStories].sort(
-        (a, b) =>
-          getSignalRankInt(computeSignalScore(b, editionReferenceMs).score) -
-            getSignalRankInt(computeSignalScore(a, editionReferenceMs).score) ||
-          (Date.parse(b.publishedAtIso ?? '') || 0) -
-            (Date.parse(a.publishedAtIso ?? '') || 0),
-      )[0];
-    }
-    return edition.items.find((item) => item.featured) ?? edition.items[0];
-  }, [edition.items, editionReferenceMs]);
+  // Keep Lead Story unified with the edition's #1 Top Signal story so Hero,
+  // live strip "Top Signal", Tomorrow #1, and the single gold badge always match.
+  const leadStory = topSignalStory ?? edition.items.find((item) => item.featured) ?? edition.items[0];
 
   // Update document.title when #/tomorrow is active.
   useEffect(() => {
@@ -907,6 +900,7 @@ export function App() {
             <TomorrowView
               items={edition.items}
               categories={CATEGORIES}
+              topSignalStoryId={topSignalStoryId}
               referenceMs={editionReferenceMs}
               lang={lang}
               speechSupported={speech.isSupported}
@@ -935,28 +929,26 @@ export function App() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.24, ease: 'easeOut' }}
-                className="relative mb-6 overflow-hidden rounded-3xl border border-[var(--ax-border)] bg-[#eef0f8] p-4 shadow-xs sm:p-6 dark:bg-[#0b1020]"
               >
-                <div className="relative z-10 [&>section]:mb-0 sm:[&>section]:mb-0">
-                  <LeadStoryHero
-                    leadStory={leadStory}
-                    leadCategory={categoryMap[leadStory.category]}
-                    domainSnapshots={domainSnapshots}
-                    beatCounts={beatCounts}
-                    readIds={readIds}
-                    readProgress={readProgress}
-                    referenceMs={editionReferenceMs}
-                    threeEnabled={threeEnabled && isDefaultView}
-                    onToggleThree={toggleThreeEnabled}
-                    activeAudioCategory={activeAudioCategory}
-                    speechSupported={speech.isSupported}
-                    isDigestActive={isDigestActive}
-                    isSpeechPlaying={speech.isPlaying}
-                    lang={lang}
-                    onOpenArticle={openArticle}
-                    onListenDigest={handleListenDigest}
-                  />
-                </div>
+                <LeadStoryHero
+                  leadStory={leadStory}
+                  leadCategory={categoryMap[leadStory.category]}
+                  domainSnapshots={domainSnapshots}
+                  beatCounts={beatCounts}
+                  topSignalStoryId={topSignalStoryId}
+                  readIds={readIds}
+                  readProgress={readProgress}
+                  referenceMs={editionReferenceMs}
+                  threeEnabled={threeEnabled && isDefaultView}
+                  onToggleThree={toggleThreeEnabled}
+                  activeAudioCategory={activeAudioCategory}
+                  speechSupported={speech.isSupported}
+                  isDigestActive={isDigestActive}
+                  isSpeechPlaying={speech.isPlaying}
+                  lang={lang}
+                  onOpenArticle={openArticle}
+                  onListenDigest={handleListenDigest}
+                />
               </motion.div>
             )}
           </AnimatePresence>
@@ -1232,6 +1224,7 @@ export function App() {
                           isSaved={savedIdSet.has(item.id)}
                           isRead={readIds.includes(item.id)}
                           isFeatured={Boolean(leadStory && item.id === leadStory.id)}
+                          topSignalStoryId={topSignalStoryId}
                           referenceMs={editionReferenceMs}
                           lang={lang}
                           onOpen={openArticle}
@@ -1254,6 +1247,7 @@ export function App() {
                     index={idx}
                     isSaved={savedIdSet.has(item.id)}
                     isRead={readIds.includes(item.id)}
+                    topSignalStoryId={topSignalStoryId}
                     referenceMs={editionReferenceMs}
                     lang={lang}
                     onOpen={openArticle}
@@ -1290,6 +1284,7 @@ export function App() {
                     items={edition.items}
                     savedItems={savedItems}
                     categories={CATEGORIES}
+                    topSignalStoryId={topSignalStoryId}
                     lang={lang}
                     editionMeta={{
                       dateLabel: edition.dateLabel,
@@ -1364,6 +1359,7 @@ export function App() {
           isSaved={
             activeArticleResolved ? savedIdSet.has(activeArticleResolved.id) : false
           }
+          topSignalStoryId={topSignalStoryId}
           speechSupported={speech.isSupported}
           isThisArticleActive={isThisArticleActive}
           isSpeechPlaying={speech.isPlaying}

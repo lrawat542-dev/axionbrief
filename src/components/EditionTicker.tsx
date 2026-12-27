@@ -63,19 +63,12 @@ export function EditionTicker({
             </span>
             {typeof topSignalScore === 'number' && (
               <span
-                className={cn(
-                  'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold tabular-nums',
-                  topSignalScore >= 8.5
-                    ? 'border-amber-400/45 bg-amber-400/12 text-amber-200'
-                    : 'border-indigo-400/40 bg-indigo-500/15 text-indigo-200',
-                )}
+                data-signal-gold="true"
+                className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-400/15 px-2 py-0.5 text-[10px] font-semibold tabular-nums text-amber-200"
               >
                 <span
                   aria-hidden="true"
-                  className={cn(
-                    'h-1.5 w-1.5 rounded-full',
-                    topSignalScore >= 8.5 ? 'bg-amber-300' : 'bg-indigo-300',
-                  )}
+                  className="h-1.5 w-1.5 rounded-full bg-amber-300"
                 />
                 {t.topSignalLabel} {topSignalScore.toFixed(1)}
               </span>
@@ -93,11 +86,11 @@ export function EditionTicker({
           <div className="ticker-viewport no-scrollbar relative flex-1 overflow-hidden py-1.5">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#f4f4f5] to-transparent sm:w-12 dark:from-[#18181b]"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[var(--ax-surface-muted)] to-transparent sm:w-12"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#f4f4f5] to-transparent sm:w-12 dark:from-[#18181b]"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[var(--ax-surface-muted)] to-transparent sm:w-12"
             />
             <div
               className={cn(
@@ -154,7 +147,7 @@ export function EditionTicker({
             aria-pressed={tickerPaused}
             aria-label={tickerPaused ? t.playTicker : t.pauseTicker}
             title={tickerPaused ? t.playTicker : t.pauseTicker}
-            className="z-10 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center border-l border-stone-200/90 bg-stone-100 text-stone-700 transition hover:bg-stone-200 hover:text-stone-950 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none sm:w-8 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="z-10 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center border-l border-[var(--ax-border)] bg-[var(--ax-surface-muted)] text-stone-700 transition hover:bg-stone-200/70 hover:text-stone-950 focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:outline-none sm:w-8 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
           >
             {tickerPaused ? (
               <PlayIcon className="h-3 w-3" />

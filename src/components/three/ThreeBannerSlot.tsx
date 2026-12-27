@@ -86,11 +86,11 @@ export function ThreeBannerSlot({
   if (!shouldMountThree) {
     const canActivate = eligible && !isReducedMotionPreferred();
     return (
-      <div className={cn('relative w-full', className)}>
+      <div className={cn('relative w-full overflow-hidden', className)}>
         <BeatGraphic category={category} variant={variant} lang={lang} />
-        <div className="absolute top-2.5 right-3 z-20 flex items-center gap-1.5">
+        <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5">
           {previewLabel && (
-            <span className="font-mono-label pointer-events-none rounded-full border border-white/20 bg-black/35 px-2 py-0.5 text-[10px] font-semibold tracking-[0.06em] text-white/95 backdrop-blur-md">
+            <span className="font-mono-label pointer-events-none rounded-full border border-white/25 bg-black/45 px-2 py-0.5 text-[10px] font-semibold tracking-[0.06em] text-white backdrop-blur-md">
               {t.bannerPreviewPrefix} · {previewLabel}
             </span>
           )}
@@ -104,7 +104,7 @@ export function ThreeBannerSlot({
                 setReadyToLoad(true);
                 if (!enabled) onToggleEnabled();
               }}
-              className="font-mono-label cursor-pointer rounded-full border border-white/25 bg-black/35 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-white/95 uppercase backdrop-blur-md transition hover:border-white/45 hover:bg-black/50 focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none"
+              className="font-mono-label cursor-pointer rounded-full border border-white/30 bg-black/45 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-white uppercase backdrop-blur-md transition hover:border-white/55 hover:bg-black/60 focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none"
             >
               {t.bannerClassic}
             </button>
@@ -115,7 +115,9 @@ export function ThreeBannerSlot({
   }
 
   const fallbackGraphic = (
-    <BeatGraphic category={category} variant={variant} lang={lang} className={className} />
+    <div className={cn('relative w-full overflow-hidden', className)}>
+      <BeatGraphic category={category} variant={variant} lang={lang} />
+    </div>
   );
 
   return (

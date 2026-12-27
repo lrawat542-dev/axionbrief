@@ -12,14 +12,52 @@ import type { CategoryId } from '@/data/dailyBriefing';
  * 5. Events whose `startsAt` is in the past are automatically hidden.
  * 6. Events occurring strictly on tomorrow's IST calendar date appear under
  *    "Scheduled Tomorrow"; events beyond tomorrow appear under "Coming Up".
- * 7. Replace or delete the `Sample:` placeholder entries below before publishing real dates.
+ *
+ * COMMENTED EXAMPLES (copy inside `UPCOMING_EVENTS` and fill in verified details):
+ *
+ *   {
+ *     id: 'space-launch-example',
+ *     title: 'Confirmed mission or launch window title',
+ *     hiTitle: 'पुष्टि किए गए मिशन या लॉन्च विंडो का शीर्षक',
+ *     beat: 'space',
+ *     startsAt: '2026-12-28T10:30:00+05:30',
+ *     whyItMatters: 'Short one-sentence explanation of why readers should watch this.',
+ *     hiWhyItMatters: 'पाठकों को इस पर नज़र क्यों रखनी चाहिए, इसका संक्षिप्त विवरण।',
+ *     sourceName: 'NASA',
+ *     sourceUrl: 'https://www.nasa.gov/',
+ *     status: 'scheduled',
+ *   },
+ *   {
+ *     id: 'cyber-advisory-example',
+ *     title: 'Expected security patch or advisory window',
+ *     hiTitle: 'संभावित सुरक्षा पैच या एडवाइजरी विंडो',
+ *     beat: 'cyber',
+ *     startsAt: '2026-12-28T19:00:00+05:30',
+ *     whyItMatters: 'Tentative release window badged clearly as Expected.',
+ *     hiWhyItMatters: 'संभावित समय-सीमा जिसे स्पष्ट रूप से "संभावित" बैज के साथ दिखाया जाएगा।',
+ *     sourceName: 'CISA',
+ *     sourceUrl: 'https://www.cisa.gov/',
+ *     status: 'expected',
+ *   },
+ *   {
+ *     id: 'india-policy-example',
+ *     title: 'Upcoming RBI or national policy briefing',
+ *     hiTitle: 'आगामी आरबीआई या राष्ट्रीय नीति ब्रीफिंग',
+ *     beat: 'india',
+ *     startsAt: '2026-12-29T11:00:00+05:30',
+ *     whyItMatters: 'Key domestic economic or governance update to watch.',
+ *     hiWhyItMatters: 'भारत समाचार पाठकों के लिए प्रमुख आर्थिक या शासन अपडेट।',
+ *     sourceName: 'RBI',
+ *     sourceUrl: 'https://www.rbi.org.in/',
+ *     status: 'expected',
+ *   },
  */
 export interface UpcomingEvent {
   id: string;
   title: string;
   hiTitle?: string;
   beat: CategoryId;
-  /** ISO 8601 timestamp with timezone, e.g. "2026-12-27T10:00:00+05:30" */
+  /** ISO 8601 timestamp with timezone, e.g. "2026-12-28T10:00:00+05:30" */
   startsAt: string;
   whyItMatters: string;
   hiWhyItMatters?: string;
@@ -28,50 +66,7 @@ export interface UpcomingEvent {
   status: 'scheduled' | 'expected';
 }
 
-export const UPCOMING_EVENTS: UpcomingEvent[] = [
-  {
-    id: 'sample-space-launch',
-    title: 'Sample: Replace with confirmed space mission or launch window',
-    hiTitle: 'नमूना: यहाँ पुष्टि किए गए अंतरिक्ष मिशन या लॉन्च विंडो का शीर्षक जोड़ें',
-    beat: 'space',
-    startsAt: '2026-12-27T10:30:00+05:30',
-    whyItMatters:
-      'Sample placeholder showing how a confirmed scheduled event appears with its countdown and source link.',
-    hiWhyItMatters:
-      'यह नमूना दिखाता है कि पुष्टि किया गया आगामी कार्यक्रम काउंटडाउन और स्रोत लिंक के साथ कैसे दिखता है।',
-    sourceName: 'NASA (Sample)',
-    sourceUrl: 'https://www.nasa.gov/',
-    status: 'scheduled',
-  },
-  {
-    id: 'sample-cyber-advisory',
-    title: 'Sample: Replace with expected security patch or policy release',
-    hiTitle: 'नमूना: यहाँ संभावित सुरक्षा पैच या नीति जारी होने की सूचना जोड़ें',
-    beat: 'cyber',
-    startsAt: '2026-12-27T19:00:00+05:30',
-    whyItMatters:
-      'Sample placeholder demonstrating an unconfirmed expected window badged clearly as Expected.',
-    hiWhyItMatters:
-      'यह नमूना दिखाता है कि संभावित समय-सीमा को स्पष्ट रूप से "संभावित" बैज के साथ कैसे दिखाया जाता है।',
-    sourceName: 'CISA (Sample)',
-    sourceUrl: 'https://www.cisa.gov/',
-    status: 'expected',
-  },
-  {
-    id: 'sample-india-policy',
-    title: 'Sample: Replace with upcoming RBI or national policy briefing',
-    hiTitle: 'नमूना: यहाँ आगामी आरबीआई या राष्ट्रीय नीति ब्रीफिंग जोड़ें',
-    beat: 'india',
-    startsAt: '2026-12-28T11:00:00+05:30',
-    whyItMatters:
-      'Sample placeholder for domestic economic or governance updates relevant to India News readers.',
-    hiWhyItMatters:
-      'भारत समाचार पाठकों से जुड़े आगामी आर्थिक या शासन अपडेट के लिए नमूना प्रविष्टि।',
-    sourceName: 'RBI (Sample)',
-    sourceUrl: 'https://www.rbi.org.in/',
-    status: 'expected',
-  },
-];
+export const UPCOMING_EVENTS: UpcomingEvent[] = [];
 
 const IST_DATE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Kolkata',
