@@ -1,8 +1,8 @@
 {
-  "editionId": "2843ee2f43fa",
+  "editionId": "39a855cf4ba7",
   "dateLabel": "Monday, December 28, 2026",
   "editionNumber": "Edition #361",
-  "updatedAt": "Updated 12:44 AM IST",
+  "updatedAt": "Updated 1:29 AM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -237,6 +237,20 @@
       "weightage": "standard"
     },
     {
+      "id": "india-004f63c633",
+      "category": "india",
+      "title": "PM Modi announces Rs 2 lakh ex-gratia for Bengaluru-Mysuru Expressway accident victims’ kin",
+      "summary": "Prime Minister Narendra Modi on Sunday expressed grief over the death of nine people in a road accident on the Bengaluru-Mysuru Expressway in Karnataka. In a post on X, the Prime Minister’s Office (PMO) said, “Deeply...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-announces-rs-2-lakh-ex-gratia-for-bengaluru-mysuru-expressway-accident-victims-kin",
+      "publishedAt": "Dec 27, 2026",
+      "publishedAtIso": "2026-12-27T12:04:30.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
       "id": "india-4c6846bb59",
       "category": "india",
       "title": "Tirudui ped: A bamboo voice that carries a community in India",
@@ -254,29 +268,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-9d53c16cd5",
+      "id": "india-e82b2097d4",
       "category": "india",
-      "title": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract",
-      "summary": "1. Reserve Bank of India - Liabilities and Assets* (₹ Crore) Item 2025 2026 Variation Dec. 19 Dec. 11 Dec. 18 Week Year 1 2 3 4 5 4 Loans and Advances 4.1 Central Government 0 0 0 0 0 4.2 State Governments 32271...",
+      "title": "PM Modi highlights Kashi-Tamil cultural ties, Hornbill Festival’s waste management and Bihar entrepreneur’s ‘Waste to Wealth’ initiative",
+      "summary": "Prime Minister Narendra Modi on Sunday highlighted initiatives promoting cultural unity, environmental protection and entrepreneurship, citing the Kashi Tamil Sangamam, waste management efforts at Nagaland’s Hornbill...",
       "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64256",
-      "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T17:00:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-ba2d3bff82",
-      "category": "india",
-      "title": "Auction of State Government Securities",
-      "summary": "The following State Governments have offered to sell stock by way of auction, for an aggregate amount of ₹24,800 Crore (Face Value). Sr No State/UT Amount to be raised (₹ Crore) Additional Borrowing (Greenshoe)...",
-      "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64255",
-      "publishedAt": "Dec 24, 2026",
-      "publishedAtIso": "2026-12-24T18:45:00.000Z",
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-highlights-kashi-tamil-cultural-ties-hornbill-festivals-waste-management-and-bihar-entrepreneurs-waste-to-wealth-initiative",
+      "publishedAt": "Dec 27, 2026",
+      "publishedAtIso": "2026-12-27T11:39:15.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
