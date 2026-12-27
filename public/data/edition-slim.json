@@ -1,8 +1,8 @@
 {
-  "editionId": "f88a5cc5e303",
+  "editionId": "d689e278c81b",
   "dateLabel": "Sunday, December 27, 2026",
   "editionNumber": "Edition #361",
-  "updatedAt": "Updated 9:30 PM IST",
+  "updatedAt": "Updated 10:08 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -237,6 +237,20 @@
       "weightage": "standard"
     },
     {
+      "id": "india-004f63c633",
+      "category": "india",
+      "title": "PM Modi announces Rs 2 lakh ex-gratia for Bengaluru-Mysuru Expressway accident victims’ kin",
+      "summary": "Prime Minister Narendra Modi on Sunday expressed grief over the death of nine people in a road accident on the Bengaluru-Mysuru Expressway in Karnataka. In a post on X, the Prime Minister’s Office (PMO) said, “Deeply...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-announces-rs-2-lakh-ex-gratia-for-bengaluru-mysuru-expressway-accident-victims-kin",
+      "publishedAt": "Dec 27, 2026",
+      "publishedAtIso": "2026-12-27T12:04:30.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
       "id": "india-4c6846bb59",
       "category": "india",
       "title": "Tirudui ped: A bamboo voice that carries a community in India",
@@ -254,29 +268,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-4f9575f46e",
+      "id": "india-e82b2097d4",
       "category": "india",
-      "title": "Six Days, Three Deals with Eyes Fixed on Viksit Bharat",
-      "summary": "How India turned a VUCA world into negotiating tables, and why 2027 must be the year of delivery In cricket, a hat-trick is rare enough to bring a stadium to its feet. In trade diplomacy, where a single agreement...",
+      "title": "PM Modi highlights Kashi-Tamil cultural ties, Hornbill Festival’s waste management and Bihar entrepreneur’s ‘Waste to Wealth’ initiative",
+      "summary": "Prime Minister Narendra Modi on Sunday highlighted initiatives promoting cultural unity, environmental protection and entrepreneurship, citing the Kashi Tamil Sangamam, waste management efforts at Nagaland’s Hornbill...",
       "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/six-days-three-deals-with-eyes-fixed-on-viksit-bharat",
-      "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T13:20:05.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-113791d749",
-      "category": "india",
-      "title": "India-Peru Joint WTO Chairs Conference examines gender equality in international trade",
-      "summary": "The Centre for Trade and Investment Law (CTIL) and Chanakya National Law University (CNLU), Patna, have organised the first India-Peru Joint WTO Chairs Programme Academic Research Conference, focusing on gender...",
-      "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/india-peru-joint-wto-chairs-conference-examines-gender-equality-in-international-trade",
-      "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T11:56:20.000Z",
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-highlights-kashi-tamil-cultural-ties-hornbill-festivals-waste-management-and-bihar-entrepreneurs-waste-to-wealth-initiative",
+      "publishedAt": "Dec 27, 2026",
+      "publishedAtIso": "2026-12-27T11:39:15.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
