@@ -1,8 +1,8 @@
 {
-  "editionId": "df2e0eec5791",
+  "editionId": "28b28aa113b2",
   "dateLabel": "Sunday, December 27, 2026",
   "editionNumber": "Edition #361",
-  "updatedAt": "Updated 5:31 PM IST",
+  "updatedAt": "Updated 6:53 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -147,6 +147,22 @@
       "weightage": "standard"
     },
     {
+      "id": "space-803ab0e095",
+      "category": "space",
+      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+      "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s...",
+      "author": "Jet Propulsion Laboratory",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "NASA JPL",
+      "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T17:00:09.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
       "id": "space-1be875c563",
       "category": "space",
       "title": "Hera’s asteroids spotlit in sunlight",
@@ -161,30 +177,18 @@
       "weightage": "standard"
     },
     {
-      "id": "space-5d19534502",
+      "id": "space-c7592ccca7",
       "category": "space",
-      "title": "Extended Hera mission will go to unknown asteroid",
-      "summary": "The European Space Agency’s Hera mission for planetary defence will go on to visit a third asteroid once its current exploration of the Didymos and Dimorphos binary system comes to an end next year. After an 11-month...",
+      "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+      "summary": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the milestone. Since landing in Gale Crater in 2012, the rover...",
+      "author": "Jet Propulsion Laboratory",
+      "licenseName": "US Public Domain",
       "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
-      "publishedAt": "Dec 22, 2026",
-      "publishedAtIso": "2026-12-22T09:59:14.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-989d3aa959",
-      "category": "space",
-      "title": "Artemis solar wing controller tested in Europe",
-      "summary": "The technology responsible for moving the European Service Module’s solar arrays that power NASA’s Orion spacecraft was recently tested at ESTEC, ESA’s technical centre in the Netherlands.",
-      "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/moon/artemis/artemis-solar-wing-controller-tested-in-europe",
-      "publishedAt": "Dec 22, 2026",
-      "publishedAtIso": "2026-12-22T08:58:32.000Z",
-      "readTime": "1 min read",
+      "sourceName": "NASA JPL",
+      "sourceUrl": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T16:02:41.000Z",
+      "readTime": "3 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
