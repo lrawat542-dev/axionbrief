@@ -1,8 +1,8 @@
 {
-  "editionId": "b2e350a018a6",
+  "editionId": "5f74c173b67f",
   "dateLabel": "Sunday, December 27, 2026",
   "editionNumber": "Edition #361",
-  "updatedAt": "Updated 8:12 AM IST",
+  "updatedAt": "Updated 10:14 AM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -238,6 +238,20 @@
       "weightage": "standard"
     },
     {
+      "id": "india-a93dfb3eb2",
+      "category": "india",
+      "title": "Railways Ministry year-end review 2026: 354 stations redeveloped, modern train services expanded and safety strengthened",
+      "summary": "Indian Railways accelerated its transformation in 2026, focusing on passenger safety, modern infrastructure, faster connectivity, cleaner transportation and improved passenger amenities. Backed by a record capital...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/railways-ministry-year-end-review-2026-354-stations-redeveloped-modern-train-services-expanded-and-safety-strengthened",
+      "publishedAt": "Dec 27, 2026",
+      "publishedAtIso": "2026-12-27T04:31:03.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
       "id": "india-4c6846bb59",
       "category": "india",
       "title": "Tirudui ped: A bamboo voice that carries a community in India",
@@ -255,29 +269,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-4f9575f46e",
+      "id": "india-057137d2ae",
       "category": "india",
-      "title": "Six Days, Three Deals with Eyes Fixed on Viksit Bharat",
-      "summary": "How India turned a VUCA world into negotiating tables, and why 2027 must be the year of delivery In cricket, a hat-trick is rare enough to bring a stadium to its feet. In trade diplomacy, where a single agreement...",
+      "title": "Nearly 50 crore people lifted out of poverty, empowered panchayats key to sustaining gains: Rajiv Ranjan Singh",
+      "summary": "Nearly 50 crore people have moved out of poverty in India, marking a significant milestone in the country’s development journey, Union Minister for Panchayati Raj and Fisheries, Animal Husbandry and Dairying Rajiv...",
       "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/six-days-three-deals-with-eyes-fixed-on-viksit-bharat",
-      "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T13:20:05.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-113791d749",
-      "category": "india",
-      "title": "India-Peru Joint WTO Chairs Conference examines gender equality in international trade",
-      "summary": "The Centre for Trade and Investment Law (CTIL) and Chanakya National Law University (CNLU), Patna, have organised the first India-Peru Joint WTO Chairs Programme Academic Research Conference, focusing on gender...",
-      "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/india-peru-joint-wto-chairs-conference-examines-gender-equality-in-international-trade",
-      "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T11:56:20.000Z",
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/nearly-50-crore-people-lifted-out-of-poverty-empowered-panchayats-key-to-sustaining-gains-rajiv-ranjan-singh",
+      "publishedAt": "Dec 27, 2026",
+      "publishedAtIso": "2026-12-27T04:22:42.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
