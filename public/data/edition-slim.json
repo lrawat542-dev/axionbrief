@@ -1,8 +1,8 @@
 {
-  "editionId": "d689e278c81b",
+  "editionId": "f9a85f087926",
   "dateLabel": "Sunday, December 27, 2026",
   "editionNumber": "Edition #361",
-  "updatedAt": "Updated 10:08 PM IST",
+  "updatedAt": "Updated 10:57 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -223,15 +223,15 @@
       "weightage": "standard"
     },
     {
-      "id": "world-53f96dcce6",
+      "id": "world-39f3039484",
       "category": "world",
-      "title": "‘It is never the same work’: The field veterans behind the UN’s biggest emergency aid hub",
-      "summary": "The 22 people who run the largest of the UN’s five emergency aid depots, located in Dubai, include veterans of field operations around the world.",
+      "title": "Escalating violence forces thousands to flee in Sudan",
+      "summary": "An apparent escalation of conflict between rival militaries in the Gedaref state in Sudan poses a direct threat to the safety and wellbeing of the civilian population in those areas, the top UN official in the...",
       "keyTakeaways": [],
       "sourceName": "UN Peace & Security",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169068",
-      "publishedAt": "Dec 26, 2026",
-      "publishedAtIso": "2026-12-26T12:00:00.000Z",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169076",
+      "publishedAt": "Dec 27, 2026",
+      "publishedAtIso": "2026-12-27T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
       "weightage": "standard"
