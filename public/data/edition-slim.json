@@ -1,8 +1,8 @@
 {
-  "editionId": "4b31252addf8",
+  "editionId": "f88a5cc5e303",
   "dateLabel": "Sunday, December 27, 2026",
   "editionNumber": "Edition #361",
-  "updatedAt": "Updated 7:38 PM IST",
+  "updatedAt": "Updated 9:30 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -192,15 +192,15 @@
       "weightage": "standard"
     },
     {
-      "id": "world-53f96dcce6",
+      "id": "world-c4454eaa5f",
       "category": "world",
-      "title": "‘It is never the same work’: The field veterans behind the UN’s biggest emergency aid hub",
-      "summary": "The 22 people who run the largest of the UN’s five emergency aid depots, located in Dubai, include veterans of field operations around the world.",
+      "title": "‘My baby cries day and night’: Mothers go hungry as famine threatens South Sudan",
+      "summary": "As conflict, extreme weather, shrinking humanitarian assistance and challenges reaching people, deepen hunger across South Sudan, three women reveal the human cost of a crisis pushing families towards catastrophe.",
       "keyTakeaways": [],
       "sourceName": "UN News",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169068",
-      "publishedAt": "Dec 26, 2026",
-      "publishedAtIso": "2026-12-26T12:00:00.000Z",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169072",
+      "publishedAt": "Dec 27, 2026",
+      "publishedAtIso": "2026-12-27T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
       "weightage": "standard"
@@ -223,15 +223,15 @@
       "weightage": "standard"
     },
     {
-      "id": "world-77304bc37a",
+      "id": "world-53f96dcce6",
       "category": "world",
-      "title": "Yemen: Women forced into roadside births amid funding cuts",
-      "summary": "As fighting displaces hundreds of thousands and humanitarian access becomes increasingly restricted in Yemen, pregnant women are delivering babies without medical care while funding shortages threaten vital services...",
+      "title": "‘It is never the same work’: The field veterans behind the UN’s biggest emergency aid hub",
+      "summary": "The 22 people who run the largest of the UN’s five emergency aid depots, located in Dubai, include veterans of field operations around the world.",
       "keyTakeaways": [],
       "sourceName": "UN Peace & Security",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169056",
-      "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T12:00:00.000Z",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169068",
+      "publishedAt": "Dec 26, 2026",
+      "publishedAtIso": "2026-12-26T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
       "weightage": "standard"
