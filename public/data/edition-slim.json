@@ -1,8 +1,8 @@
 {
-  "editionId": "28b28aa113b2",
+  "editionId": "4b31252addf8",
   "dateLabel": "Sunday, December 27, 2026",
   "editionNumber": "Edition #361",
-  "updatedAt": "Updated 6:53 PM IST",
+  "updatedAt": "Updated 7:38 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -147,6 +147,21 @@
       "weightage": "standard"
     },
     {
+      "id": "space-964fec8065",
+      "category": "space",
+      "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+      "summary": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "NASA",
+      "sourceUrl": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere",
+      "publishedAt": "Dec 24, 2026",
+      "publishedAtIso": "2026-12-24T10:00:00.000Z",
+      "readTime": "3 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
       "id": "space-803ab0e095",
       "category": "space",
       "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
@@ -173,22 +188,6 @@
       "publishedAt": "Dec 23, 2026",
       "publishedAtIso": "2026-12-23T13:56:16.000Z",
       "readTime": "1 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-c7592ccca7",
-      "category": "space",
-      "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
-      "summary": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the milestone. Since landing in Gale Crater in 2012, the rover...",
-      "author": "Jet Propulsion Laboratory",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "NASA JPL",
-      "sourceUrl": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission",
-      "publishedAt": "Dec 23, 2026",
-      "publishedAtIso": "2026-12-23T16:02:41.000Z",
-      "readTime": "3 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
