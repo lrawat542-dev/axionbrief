@@ -1,8 +1,8 @@
 {
-  "editionId": "66c527b1635c",
+  "editionId": "a6e788e13ba6",
   "dateLabel": "Tuesday, December 29, 2026",
   "editionNumber": "Edition #362",
-  "updatedAt": "Updated 3:03 AM IST",
+  "updatedAt": "Updated 5:04 AM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -114,23 +114,6 @@
       "weightage": "standard"
     },
     {
-      "id": "health-14e3313f59",
-      "category": "health",
-      "title": "Obesity and arterial hypertension among adults in urban Zambia and Zimbabwe",
-      "summary": "Arterial hypertension prevalence is rising, associated with the obesity epidemic. Few studies have evaluated this association in Southern Africa. We estimated arterial hypertension prevalence among adults in urban...",
-      "author": "Ardele M. Ndanga, Belinda V. Chihota, Tinei Shamu, Guy Muula, Wilson Marikopo, Carolyn Bolton-Moore, Samuel...",
-      "licenseName": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "keyTakeaways": [],
-      "sourceName": "PLOS Global Public Health",
-      "sourceUrl": "https://journals.plos.org/globalpublichealth/article?id=10.1371%2Fjournal.pgph.0007718",
-      "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T14:00:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Public Health",
-      "weightage": "standard"
-    },
-    {
       "id": "health-599b91bef8",
       "category": "health",
       "title": "Re-engaging men in HIV care: Lessons from the IDEaL trial",
@@ -143,6 +126,23 @@
       "sourceUrl": "https://journals.plos.org/plosmedicine/article?id=10.1371%2Fjournal.pmed.1005294",
       "publishedAt": "Dec 18, 2026",
       "publishedAtIso": "2026-12-18T14:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Public Health",
+      "weightage": "standard"
+    },
+    {
+      "id": "health-338883ffd5",
+      "category": "health",
+      "title": "Waist circumference and waist-height ratio versus body mass index and the risks of 78 diseases and multimorbidity: A cohort study with replication",
+      "summary": "Body mass index (BMI) has been linked to the risk for multiple long-term conditions (MLTCs). However, many consider waist circumference (WC) or waist-to-height ratio (WHtR) to be superior to BMI for obesity...",
+      "author": "Frederick Ho, Jaana Pentti, Mika Kivimäki, Naveed Sattar",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "keyTakeaways": [],
+      "sourceName": "PLOS Medicine",
+      "sourceUrl": "https://journals.plos.org/plosmedicine/article?id=10.1371%2Fjournal.pmed.1005322",
+      "publishedAt": "Dec 17, 2026",
+      "publishedAtIso": "2026-12-17T14:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Public Health",
       "weightage": "standard"
@@ -195,18 +195,19 @@
       "weightage": "standard"
     },
     {
-      "id": "world-6389182d7b",
+      "id": "world-e40245bf56",
       "category": "world",
-      "title": "Increasing attacks against LGBTIQ+ people harm us all: UN rights chief",
-      "summary": "Increasing persecution of lesbian, gay, bisexual, transgender, queer and intersex people (LGBTIQ+) is a danger to all people, the UN High Commissioner for Human Rights said on Monday.",
+      "title": "Afghanistan faces deepening humanitarian crisis in 2027",
+      "summary": "More than 16 million people in Afghanistan are expected to need humanitarian assistance in 2027, 7.5 million of them with extreme, overlapping needs, the UN aid coordination office (OCHA) has warned.",
       "keyTakeaways": [],
       "sourceName": "UN News",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169080",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169082",
       "publishedAt": "Dec 28, 2026",
       "publishedAtIso": "2026-12-28T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
-      "weightage": "standard"
+      "weightage": "high",
+      "pinnedUntil": "2026-12-29T12:00:00.000Z"
     },
     {
       "id": "world-af3faffeb2",
