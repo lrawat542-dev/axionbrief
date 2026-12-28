@@ -1,8 +1,8 @@
 {
-  "editionId": "50b1d4721d27",
+  "editionId": "fc565789a5dd",
   "dateLabel": "Monday, December 28, 2026",
   "editionNumber": "Edition #362",
-  "updatedAt": "Updated 4:18 PM IST",
+  "updatedAt": "Updated 5:13 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -192,15 +192,15 @@
       "weightage": "standard"
     },
     {
-      "id": "world-c41d36854b",
+      "id": "world-e0c886a1b1",
       "category": "world",
-      "title": "Ecuador: El Niño-linked rains leave over 100 dead, trigger oil spill",
-      "summary": "Heavy rains associated with El Niño have already affected more than 373,000 people in Ecuador, triggered an oil spill and left more than 100 dead as UN agencies mobilised emergency assistance on Sunday.",
+      "title": "12 reasons to be optimistic about global health in 2026",
+      "summary": "Despite conflicts, disasters and funding challenges that continue to affect the global health sector, 2026 has seen significant progress in preventing and treating diseases, saving lives and strengthening health...",
       "keyTakeaways": [],
       "sourceName": "UN News",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169077",
-      "publishedAt": "Dec 27, 2026",
-      "publishedAtIso": "2026-12-27T12:00:00.000Z",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169075",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
       "weightage": "standard"
@@ -237,6 +237,20 @@
       "weightage": "standard"
     },
     {
+      "id": "india-e7b154566a",
+      "category": "india",
+      "title": "Social media platforms must disclose algorithms, AI companies accountable for product safety: Ashwini Vaishnaw",
+      "summary": "Union Electronics and Information Technology Minister Ashwini Vaishnaw has called on social media platforms to make their recommendation algorithms transparent and ensure that users have greater control over the...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/social-media-platforms-must-disclose-algorithms-ai-companies-accountable-for-product-safety-ashwini-vaishnaw",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T11:41:02.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
       "id": "india-4c6846bb59",
       "category": "india",
       "title": "Tirudui ped: A bamboo voice that carries a community in India",
@@ -263,20 +277,6 @@
       "sourceUrl": "https://ddnews.gov.in/en/sensex-jumps-340-points-nifty-closes-above-25390-as-banking-realty-stocks-rally",
       "publishedAt": "Dec 28, 2026",
       "publishedAtIso": "2026-12-28T10:46:14.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-82d1f8daed",
-      "category": "india",
-      "title": "Sensex falls in early trade, Nifty slips below 25,200",
-      "summary": "Indian equity benchmarks traded lower in early deals on Monday amid weak global cues and selling pressure in banking shares as cybersecurity threats had emerged. Sensex was trading at 81,920.67, down 0.31 per cent or...",
-      "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/sensex-falls-in-early-trade-nifty-slips-below-25200",
-      "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T05:11:09.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
