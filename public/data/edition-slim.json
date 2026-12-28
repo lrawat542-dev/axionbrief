@@ -1,8 +1,8 @@
 {
-  "editionId": "c4e432e33f62",
+  "editionId": "5f3c238b78ac",
   "dateLabel": "Monday, December 28, 2026",
   "editionNumber": "Edition #362",
-  "updatedAt": "Updated 6:20 PM IST",
+  "updatedAt": "Updated 7:28 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -178,15 +178,15 @@
       "weightage": "standard"
     },
     {
-      "id": "space-65b1264c89",
+      "id": "space-31fa71f40d",
       "category": "space",
-      "title": "Watch live: Italy expands IRIDE constellation",
-      "summary": "The next six satellites in the IRIDE constellation will be launched on board a Vega-C rocket on 28 December at 10:44 CET. Watch live coverage from 10:25 CET.",
+      "title": "Six radar satellites join Italy’s IRIDE",
+      "summary": "Six Nimbus SAR satellites have joined the IRIDE constellation. The satellites were launched on Vega-C from Europe’s Spaceport in French Guiana.",
       "keyTakeaways": [],
       "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/watch-live-italy-expands-iride-constellation",
-      "publishedAt": "Dec 23, 2026",
-      "publishedAtIso": "2026-12-23T15:15:00.000Z",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T12:30:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
@@ -237,15 +237,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-d40b9b1e29",
+      "id": "india-be3d977486",
       "category": "india",
-      "title": "India’s industrial production growth at 2.8% in November 2026",
-      "summary": "India’s industrial production growth moderated to 2.8 per cent year-on-year in November 2026, compared with 13.2 per cent in October, according to the Quick Estimates of the Index of Industrial Production (IIP)...",
+      "title": "Centre Tracks 1,940 Infrastructure Projects, ₹17.98 Lakh Crore Spent So Far",
+      "summary": "The Ministry of Statistics and Programme Implementation (MoSPI) is monitoring 1,940 ongoing Central Sector infrastructure projects worth ₹38.93 lakh crore across 18 Ministries and Departments as of November 2026...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/indias-industrial-production-growth-at-2-8-in-november-2026",
+      "sourceUrl": "https://ddnews.gov.in/en/centre-tracks-1940-infrastructure-projects-%e2%82%b917-98-lakh-crore-spent-so-far",
       "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T11:54:42.000Z",
+      "publishedAtIso": "2026-12-28T13:49:04.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
@@ -268,15 +268,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-fb3d1666a1",
+      "id": "india-d40b9b1e29",
       "category": "india",
-      "title": "Sensex jumps 340 points, Nifty closes above 25,390 as banking, realty stocks rally",
-      "summary": "Indian equity benchmark indices ended Monday’s lacklustre trading session on a positive note, supported by buying in banking and real estate stocks. The 30-share Sensex gained 339.88 points, or 0.41 per cent, to...",
+      "title": "India’s industrial production growth at 2.8% in November 2026",
+      "summary": "India’s industrial production growth moderated to 2.8 per cent year-on-year in November 2026, compared with 13.2 per cent in October, according to the Quick Estimates of the Index of Industrial Production (IIP)...",
       "keyTakeaways": [],
       "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/sensex-jumps-340-points-nifty-closes-above-25390-as-banking-realty-stocks-rally",
+      "sourceUrl": "https://ddnews.gov.in/en/indias-industrial-production-growth-at-2-8-in-november-2026",
       "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T10:46:14.000Z",
+      "publishedAtIso": "2026-12-28T11:54:42.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
