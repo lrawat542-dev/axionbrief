@@ -1,8 +1,8 @@
 {
-  "editionId": "836830a49f4d",
+  "editionId": "50b1d4721d27",
   "dateLabel": "Monday, December 28, 2026",
   "editionNumber": "Edition #362",
-  "updatedAt": "Updated 3:24 PM IST",
+  "updatedAt": "Updated 4:18 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -254,29 +254,29 @@
       "weightage": "standard"
     },
     {
-      "id": "india-b887e36d6a",
+      "id": "india-fb3d1666a1",
       "category": "india",
-      "title": "Money Market Operations as on December 24, 2026",
-      "summary": "(Amount in ₹ crore, Rate in Per cent) Money Markets @ Volume (One Leg) Weighted Average Rate Range A. Overnight Segment (I+II+III+IV) 6,72,999.71 6.02 4.80-8.40 I. Call Money 12,660.15 6.06 4.80-6.20 II. Triparty...",
+      "title": "Sensex jumps 340 points, Nifty closes above 25,390 as banking, realty stocks rally",
+      "summary": "Indian equity benchmark indices ended Monday’s lacklustre trading session on a positive note, supported by buying in banking and real estate stocks. The 30-share Sensex gained 339.88 points, or 0.41 per cent, to...",
       "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64257",
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/sensex-jumps-340-points-nifty-closes-above-25390-as-banking-realty-stocks-rally",
       "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T09:00:00.000Z",
+      "publishedAtIso": "2026-12-28T10:46:14.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
     },
     {
-      "id": "india-9d53c16cd5",
+      "id": "india-82d1f8daed",
       "category": "india",
-      "title": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract",
-      "summary": "1. Reserve Bank of India - Liabilities and Assets* (₹ Crore) Item 2025 2026 Variation Dec. 19 Dec. 11 Dec. 18 Week Year 1 2 3 4 5 4 Loans and Advances 4.1 Central Government 0 0 0 0 0 4.2 State Governments 32271...",
+      "title": "Sensex falls in early trade, Nifty slips below 25,200",
+      "summary": "Indian equity benchmarks traded lower in early deals on Monday amid weak global cues and selling pressure in banking shares as cybersecurity threats had emerged. Sensex was trading at 81,920.67, down 0.31 per cent or...",
       "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64256",
-      "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T17:00:00.000Z",
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/sensex-falls-in-early-trade-nifty-slips-below-25200",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T05:11:09.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
