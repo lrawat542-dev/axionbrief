@@ -1,8 +1,8 @@
 {
-  "editionId": "f7b3e5302d38",
+  "editionId": "c45bc1371b97",
   "dateLabel": "Monday, December 28, 2026",
   "editionNumber": "Edition #362",
-  "updatedAt": "Updated 10:05 AM IST",
+  "updatedAt": "Updated 11:25 AM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -254,6 +254,20 @@
       "weightage": "standard"
     },
     {
+      "id": "india-82d1f8daed",
+      "category": "india",
+      "title": "Sensex falls in early trade, Nifty slips below 25,200",
+      "summary": "Indian equity benchmarks traded lower in early deals on Monday amid weak global cues and selling pressure in banking shares as cybersecurity threats had emerged. Sensex was trading at 81,920.67, down 0.31 per cent or...",
+      "keyTakeaways": [],
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/sensex-falls-in-early-trade-nifty-slips-below-25200",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T05:11:09.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
       "id": "india-ab5b256027",
       "category": "india",
       "title": "Stocks hesitant as US bill to curb China’s chip access casts shadow",
@@ -263,20 +277,6 @@
       "sourceUrl": "https://ddnews.gov.in/en/stocks-hesitant-as-us-bill-to-curb-chinas-chip-access-casts-shadow",
       "publishedAt": "Dec 28, 2026",
       "publishedAtIso": "2026-12-28T03:14:48.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-4f9575f46e",
-      "category": "india",
-      "title": "Six Days, Three Deals with Eyes Fixed on Viksit Bharat",
-      "summary": "How India turned a VUCA world into negotiating tables, and why 2027 must be the year of delivery In cricket, a hat-trick is rare enough to bring a stadium to its feet. In trade diplomacy, where a single agreement...",
-      "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/six-days-three-deals-with-eyes-fixed-on-viksit-bharat",
-      "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T13:20:05.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
