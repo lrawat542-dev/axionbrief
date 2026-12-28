@@ -1,8 +1,8 @@
 {
-  "editionId": "3a0aabc8beab",
+  "editionId": "836830a49f4d",
   "dateLabel": "Monday, December 28, 2026",
   "editionNumber": "Edition #362",
-  "updatedAt": "Updated 2:12 PM IST",
+  "updatedAt": "Updated 3:24 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -147,6 +147,37 @@
       "weightage": "standard"
     },
     {
+      "id": "space-536ac5ad62",
+      "category": "space",
+      "title": "Counting Down to 2027: Four",
+      "summary": "The Bear River valley makes sharp bends and merges with tributaries to resemble the number “4” along the Utah–Wyoming border.",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "NASA",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-four",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T05:01:00.000Z",
+      "readTime": "3 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-803ab0e095",
+      "category": "space",
+      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+      "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s...",
+      "author": "Jet Propulsion Laboratory",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "NASA JPL",
+      "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T17:00:09.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
       "id": "space-65b1264c89",
       "category": "space",
       "title": "Watch live: Italy expands IRIDE constellation",
@@ -156,34 +187,6 @@
       "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/watch-live-italy-expands-iride-constellation",
       "publishedAt": "Dec 23, 2026",
       "publishedAtIso": "2026-12-23T15:15:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-1be875c563",
-      "category": "space",
-      "title": "Hera’s asteroids spotlit in sunlight",
-      "summary": "An alternative view from the European Space Agency’s Hera mission for planetary defence of the Didymos and Dimorphos asteroids, seen here bathed in direct sunlight from just 13.8 km away. Most previous images seen so...",
-      "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
-      "publishedAt": "Dec 23, 2026",
-      "publishedAtIso": "2026-12-23T13:56:16.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-5d19534502",
-      "category": "space",
-      "title": "Extended Hera mission will go to unknown asteroid",
-      "summary": "The European Space Agency’s Hera mission for planetary defence will go on to visit a third asteroid once its current exploration of the Didymos and Dimorphos binary system comes to an end next year. After an 11-month...",
-      "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
-      "publishedAt": "Dec 22, 2026",
-      "publishedAtIso": "2026-12-22T09:59:14.000Z",
       "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
@@ -234,20 +237,6 @@
       "weightage": "standard"
     },
     {
-      "id": "india-45d109acad",
-      "category": "india",
-      "title": "Lok Sabha gives more time to panels on ONOE, higher education bills",
-      "summary": "The Lok Sabha on Monday gave more time to two joint committees examining the ‘One Nation, One Election’ bills and a proposed higher education regulator to submit their reports. The House extended the deadline for...",
-      "keyTakeaways": [],
-      "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/lok-sabha-gives-more-time-to-panels-on-onoe-higher-education-bills",
-      "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T08:11:52.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
       "id": "india-4c6846bb59",
       "category": "india",
       "title": "Tirudui ped: A bamboo voice that carries a community in India",
@@ -265,15 +254,29 @@
       "weightage": "standard"
     },
     {
-      "id": "india-82d1f8daed",
+      "id": "india-b887e36d6a",
       "category": "india",
-      "title": "Sensex falls in early trade, Nifty slips below 25,200",
-      "summary": "Indian equity benchmarks traded lower in early deals on Monday amid weak global cues and selling pressure in banking shares as cybersecurity threats had emerged. Sensex was trading at 81,920.67, down 0.31 per cent or...",
+      "title": "Money Market Operations as on December 24, 2026",
+      "summary": "(Amount in ₹ crore, Rate in Per cent) Money Markets @ Volume (One Leg) Weighted Average Rate Range A. Overnight Segment (I+II+III+IV) 6,72,999.71 6.02 4.80-8.40 I. Call Money 12,660.15 6.06 4.80-6.20 II. Triparty...",
       "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/sensex-falls-in-early-trade-nifty-slips-below-25200",
+      "sourceName": "RBI Press Releases",
+      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64257",
       "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T05:11:09.000Z",
+      "publishedAtIso": "2026-12-28T09:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-9d53c16cd5",
+      "category": "india",
+      "title": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract",
+      "summary": "1. Reserve Bank of India - Liabilities and Assets* (₹ Crore) Item 2025 2026 Variation Dec. 19 Dec. 11 Dec. 18 Week Year 1 2 3 4 5 4 Loans and Advances 4.1 Central Government 0 0 0 0 0 4.2 State Governments 32271...",
+      "keyTakeaways": [],
+      "sourceName": "RBI Press Releases",
+      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64256",
+      "publishedAt": "Dec 25, 2026",
+      "publishedAtIso": "2026-12-25T17:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
