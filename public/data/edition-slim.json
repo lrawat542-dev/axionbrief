@@ -1,8 +1,8 @@
 {
-  "editionId": "c45bc1371b97",
+  "editionId": "6216c85e2c5b",
   "dateLabel": "Monday, December 28, 2026",
   "editionNumber": "Edition #362",
-  "updatedAt": "Updated 11:25 AM IST",
+  "updatedAt": "Updated 12:44 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -147,16 +147,16 @@
       "weightage": "standard"
     },
     {
-      "id": "space-964fec8065",
+      "id": "space-536ac5ad62",
       "category": "space",
-      "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
-      "summary": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
+      "title": "Counting Down to 2027: Four",
+      "summary": "The Bear River valley makes sharp bends and merges with tributaries to resemble the number “4” along the Utah–Wyoming border.",
       "licenseName": "US Public Domain",
       "keyTakeaways": [],
       "sourceName": "NASA",
-      "sourceUrl": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere",
-      "publishedAt": "Dec 24, 2026",
-      "publishedAtIso": "2026-12-24T10:00:00.000Z",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-four",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T05:01:00.000Z",
       "readTime": "3 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
