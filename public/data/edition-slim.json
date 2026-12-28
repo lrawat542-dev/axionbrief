@@ -1,8 +1,8 @@
 {
-  "editionId": "89384b94b438",
+  "editionId": "be1948c6c37f",
   "dateLabel": "Monday, December 28, 2026",
   "editionNumber": "Edition #362",
-  "updatedAt": "Updated 8:22 PM IST",
+  "updatedAt": "Updated 9:13 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -147,17 +147,18 @@
       "weightage": "standard"
     },
     {
-      "id": "space-536ac5ad62",
+      "id": "space-3490fa744e",
       "category": "space",
-      "title": "Counting Down to 2027: Four",
-      "summary": "The Bear River valley makes sharp bends and merges with tributaries to resemble the number “4” along the Utah–Wyoming border.",
+      "title": "Webb Telescope Brings Hidden Stars to Light",
+      "summary": "NGC 602, a star cluster in the Small Magellanic Cloud, is featured in this Dec. 18 image from NASA’s James Webb Space Telescope. This region likely began its star-formation journey 8 million years ago, when two...",
+      "author": "HQ Web Team",
       "licenseName": "US Public Domain",
       "keyTakeaways": [],
       "sourceName": "NASA",
-      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-four",
+      "sourceUrl": "https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light",
       "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T05:01:00.000Z",
-      "readTime": "3 min read",
+      "publishedAtIso": "2026-12-28T15:13:01.000Z",
+      "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
