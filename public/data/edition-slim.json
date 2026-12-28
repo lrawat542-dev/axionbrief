@@ -1,8 +1,8 @@
 {
-  "editionId": "afc8b67ffdf9",
+  "editionId": "66c527b1635c",
   "dateLabel": "Tuesday, December 29, 2026",
   "editionNumber": "Edition #362",
-  "updatedAt": "Updated 2:04 AM IST",
+  "updatedAt": "Updated 3:03 AM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -148,19 +148,21 @@
       "weightage": "standard"
     },
     {
-      "id": "space-0de51d8c17",
+      "id": "space-fdba417edb",
       "category": "space",
-      "title": "From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data",
-      "summary": "CSDA’s Subject Matter Expert-led, evaluation process ensures that commercial satellite data are expertly assessed for accuracy and utility.",
+      "title": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
+      "summary": "NASA will head into 2027 with 40% of the world’s nations working with the agency through the Artemis Accords to advance transparent, peaceful, responsible, and safe space exploration. With this growth, about...",
+      "author": "Elizabeth Shaw",
       "licenseName": "US Public Domain",
       "keyTakeaways": [],
       "sourceName": "NASA",
-      "sourceUrl": "https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data",
+      "sourceUrl": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration",
       "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T15:25:51.000Z",
-      "readTime": "2 min read",
+      "publishedAtIso": "2026-12-28T20:58:44.000Z",
+      "readTime": "3 min read",
       "impactLabel": "Space Ops",
-      "weightage": "standard"
+      "weightage": "high",
+      "pinnedUntil": "2026-12-29T20:58:44.000Z"
     },
     {
       "id": "space-803ab0e095",
@@ -238,15 +240,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-b1234fb131",
+      "id": "india-e9e7310420",
       "category": "india",
-      "title": "Rajya Sabha passes Railways (Amendment) Bill 2026; Vaishnaw rules out bullet-train privatisation claims",
-      "summary": "The Rajya Sabha on Monday passed the Railways (Amendment) Bill, 2026, which seeks to amend the Railways Act, 1989, and the National Investigation Agency (NIA) Act, 2008, with provisions aimed at strengthening...",
+      "title": "PM Modi Discusses Telangana Development Projects with BJP MPs",
+      "summary": "Prime Minister Narendra Modi on Monday met BJP Members of Parliament from Telangana at his office in Parliament and discussed various development projects and priorities related to the state. The meeting was attended...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/rajya-sabha-passes-railways-amendment-bill-2026-vaishnaw-rules-out-bullet-train-privatisation-claims",
+      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-discusses-telangana-development-projects-with-bjp-mps",
       "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T17:27:18.000Z",
+      "publishedAtIso": "2026-12-28T20:47:12.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
