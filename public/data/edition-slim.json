@@ -1,8 +1,8 @@
 {
-  "editionId": "6216c85e2c5b",
+  "editionId": "3a0aabc8beab",
   "dateLabel": "Monday, December 28, 2026",
   "editionNumber": "Edition #362",
-  "updatedAt": "Updated 12:44 PM IST",
+  "updatedAt": "Updated 2:12 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -147,37 +147,6 @@
       "weightage": "standard"
     },
     {
-      "id": "space-536ac5ad62",
-      "category": "space",
-      "title": "Counting Down to 2027: Four",
-      "summary": "The Bear River valley makes sharp bends and merges with tributaries to resemble the number “4” along the Utah–Wyoming border.",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "NASA",
-      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-four",
-      "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T05:01:00.000Z",
-      "readTime": "3 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-803ab0e095",
-      "category": "space",
-      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
-      "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s...",
-      "author": "Jet Propulsion Laboratory",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "NASA JPL",
-      "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl",
-      "publishedAt": "Dec 23, 2026",
-      "publishedAtIso": "2026-12-23T17:00:09.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
       "id": "space-65b1264c89",
       "category": "space",
       "title": "Watch live: Italy expands IRIDE constellation",
@@ -187,6 +156,34 @@
       "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/watch-live-italy-expands-iride-constellation",
       "publishedAt": "Dec 23, 2026",
       "publishedAtIso": "2026-12-23T15:15:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-1be875c563",
+      "category": "space",
+      "title": "Hera’s asteroids spotlit in sunlight",
+      "summary": "An alternative view from the European Space Agency’s Hera mission for planetary defence of the Didymos and Dimorphos asteroids, seen here bathed in direct sunlight from just 13.8 km away. Most previous images seen so...",
+      "keyTakeaways": [],
+      "sourceName": "ESA",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T13:56:16.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-5d19534502",
+      "category": "space",
+      "title": "Extended Hera mission will go to unknown asteroid",
+      "summary": "The European Space Agency’s Hera mission for planetary defence will go on to visit a third asteroid once its current exploration of the Didymos and Dimorphos binary system comes to an end next year. After an 11-month...",
+      "keyTakeaways": [],
+      "sourceName": "ESA",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
+      "publishedAt": "Dec 22, 2026",
+      "publishedAtIso": "2026-12-22T09:59:14.000Z",
       "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
@@ -206,18 +203,18 @@
       "weightage": "standard"
     },
     {
-      "id": "world-1b8bcf7123",
+      "id": "world-af3faffeb2",
       "category": "world",
-      "title": "AI race and a new alternative for democracy: A Serbian story",
-      "summary": "From archiving 3,519 Belgrade protest testimonies to tracking propaganda and building election tools, Serbian citizens used accessible AI alongside street protests to challenge power and demand accountability.",
-      "author": "Guest Contributor",
+      "title": "The urgent need for legal reform, equal protection, and justice for marital rape survivors in Nepal",
+      "summary": "The article argues that Nepal should lift the lower sentencing caps on marital rape and give married survivors the same legal protection as other rape survivors.",
+      "author": "Susmita Aryal",
       "licenseName": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "keyTakeaways": [],
       "sourceName": "Global Voices",
-      "sourceUrl": "https://globalvoices.org/2026/12/27/ai-race-and-a-new-alternative-for-democracy-a-serbian-story",
-      "publishedAt": "Dec 27, 2026",
-      "publishedAtIso": "2026-12-27T07:21:26.000Z",
+      "sourceUrl": "https://globalvoices.org/2026/12/28/the-urgent-need-for-legal-reform-equal-protection-and-justice-for-marital-rape-survivors-in-nepal",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T08:21:20.000Z",
       "readTime": "2 min read",
       "impactLabel": "Global",
       "weightage": "standard"
@@ -234,6 +231,20 @@
       "publishedAtIso": "2026-12-27T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-45d109acad",
+      "category": "india",
+      "title": "Lok Sabha gives more time to panels on ONOE, higher education bills",
+      "summary": "The Lok Sabha on Monday gave more time to two joint committees examining the ‘One Nation, One Election’ bills and a proposed higher education regulator to submit their reports. The House extended the deadline for...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/lok-sabha-gives-more-time-to-panels-on-onoe-higher-education-bills",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T08:11:52.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
       "weightage": "standard"
     },
     {
@@ -263,20 +274,6 @@
       "sourceUrl": "https://ddnews.gov.in/en/sensex-falls-in-early-trade-nifty-slips-below-25200",
       "publishedAt": "Dec 28, 2026",
       "publishedAtIso": "2026-12-28T05:11:09.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-ab5b256027",
-      "category": "india",
-      "title": "Stocks hesitant as US bill to curb China’s chip access casts shadow",
-      "summary": "Global stocks made a tentative start to the final week of the year on Monday as investor sentiment remained fragile after US President Donald Trump said he would allow a bill meant to curb China’s access to advanced...",
-      "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/stocks-hesitant-as-us-bill-to-curb-chinas-chip-access-casts-shadow",
-      "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T03:14:48.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
