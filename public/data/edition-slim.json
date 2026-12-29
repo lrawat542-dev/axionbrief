@@ -1,8 +1,8 @@
 {
-  "editionId": "b6177824a78b",
+  "editionId": "119f288d930b",
   "dateLabel": "Tuesday, December 29, 2026",
   "editionNumber": "Edition #363",
-  "updatedAt": "Updated 4:49 PM IST",
+  "updatedAt": "Updated 5:42 PM IST",
   "items": [
     {
       "id": "ai-6792515fdd",
@@ -63,8 +63,7 @@
       "publishedAtIso": "2026-12-28T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Lead Story",
-      "weightage": "high",
-      "pinnedUntil": "2026-12-29T12:00:00.000Z",
+      "weightage": "standard",
       "featured": true
     },
     {
@@ -199,21 +198,6 @@
       "weightage": "standard"
     },
     {
-      "id": "world-e40245bf56",
-      "category": "world",
-      "title": "Afghanistan faces deepening humanitarian crisis in 2027",
-      "summary": "More than 16 million people in Afghanistan are expected to need humanitarian assistance in 2027, 7.5 million of them with extreme, overlapping needs, the UN aid coordination office (OCHA) has warned.",
-      "keyTakeaways": [],
-      "sourceName": "UN News",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169082",
-      "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T12:00:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Global",
-      "weightage": "high",
-      "pinnedUntil": "2026-12-29T12:00:00.000Z"
-    },
-    {
       "id": "world-e1908a4890",
       "category": "world",
       "title": "Haiti: UN deputy chief calls for peace, security and early recovery",
@@ -245,6 +229,34 @@
       "weightage": "standard"
     },
     {
+      "id": "world-fcaf9561cc",
+      "category": "world",
+      "title": "US military attack on Cuba violates international law says UN chief",
+      "summary": "The US military attack on Cuba during the early hours on Monday has been condemned by the UN Secretary-General, António Guterres, as a violation of international law.",
+      "keyTakeaways": [],
+      "sourceName": "UN Peace & Security",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169081",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T12:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Global",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-ea99145bc4",
+      "category": "india",
+      "title": "India’s data centre capacity to more than double to 3.9 GW by March 2029: ICRA",
+      "summary": "India’s operational data centre capacity is expected to more than double to 3.85-3.90 gigawatts (GW) by March 2029, attracting investments of Rs 1.6-1.7 lakh crore, with Hyderabad projected to emerge as the country’s...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/indias-data-centre-capacity-to-more-than-double-to-3-9-gw-by-march-2029-icra",
+      "publishedAt": "Dec 29, 2026",
+      "publishedAtIso": "2026-12-29T11:57:10.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
       "id": "india-4c6846bb59",
       "category": "india",
       "title": "Tirudui ped: A bamboo voice that carries a community in India",
@@ -262,29 +274,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-0ead4c1a3d",
+      "id": "india-e237bceb65",
       "category": "india",
-      "title": "Money Market Operations as on December 28, 2026",
-      "summary": "(Amount in ₹ crore, Rate in Per cent) Money Markets @ Volume (One Leg) Weighted Average Rate Range A. Overnight Segment (I+II+III+IV) 6,98,925.42 6.01 4.80-8.40 I. Call Money 15,158.56 6.02 4.80-6.15 II. Triparty...",
+      "title": "Sensex falls, Nifty settles below 25,300 as PSU bank, realty stocks drag",
+      "summary": "Indian benchmark equity indices ended lower on Tuesday as selling pressure in public sector banks, realty and chemical stocks weighed on investor sentiment. The 30-share Sensex declined 337.10 points, or 0.41 per...",
       "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64272",
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/sensex-falls-nifty-settles-below-25300-as-psu-bank-realty-stocks-drag",
       "publishedAt": "Dec 29, 2026",
-      "publishedAtIso": "2026-12-29T09:00:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-952fcf40c3",
-      "category": "india",
-      "title": "Auction of Government of India Dated Securities",
-      "summary": "Government of India (GoI) has announced the sale (re-issue) of two dated securities for a notified amount of ₹36,000 crore as per the following details: Sr No Security Date of Repayment Notified Amount (₹ Crore) GoI...",
-      "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64271",
-      "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T17:50:00.000Z",
+      "publishedAtIso": "2026-12-29T10:51:50.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
