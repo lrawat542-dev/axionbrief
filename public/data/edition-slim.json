@@ -1,8 +1,8 @@
 {
-  "editionId": "a6e788e13ba6",
+  "editionId": "83a1607b1923",
   "dateLabel": "Tuesday, December 29, 2026",
-  "editionNumber": "Edition #362",
-  "updatedAt": "Updated 5:04 AM IST",
+  "editionNumber": "Edition #363",
+  "updatedAt": "Updated 6:44 AM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -114,6 +114,23 @@
       "weightage": "standard"
     },
     {
+      "id": "health-14e3313f59",
+      "category": "health",
+      "title": "Obesity and arterial hypertension among adults in urban Zambia and Zimbabwe",
+      "summary": "Arterial hypertension prevalence is rising, associated with the obesity epidemic. Few studies have evaluated this association in Southern Africa. We estimated arterial hypertension prevalence among adults in urban...",
+      "author": "Ardele M. Ndanga, Belinda V. Chihota, Tinei Shamu, Guy Muula, Wilson Marikopo, Carolyn Bolton-Moore, Samuel...",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "keyTakeaways": [],
+      "sourceName": "PLOS Global Public Health",
+      "sourceUrl": "https://journals.plos.org/globalpublichealth/article?id=10.1371%2Fjournal.pgph.0007718",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T14:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Public Health",
+      "weightage": "standard"
+    },
+    {
       "id": "health-599b91bef8",
       "category": "health",
       "title": "Re-engaging men in HIV care: Lessons from the IDEaL trial",
@@ -126,23 +143,6 @@
       "sourceUrl": "https://journals.plos.org/plosmedicine/article?id=10.1371%2Fjournal.pmed.1005294",
       "publishedAt": "Dec 18, 2026",
       "publishedAtIso": "2026-12-18T14:00:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Public Health",
-      "weightage": "standard"
-    },
-    {
-      "id": "health-338883ffd5",
-      "category": "health",
-      "title": "Waist circumference and waist-height ratio versus body mass index and the risks of 78 diseases and multimorbidity: A cohort study with replication",
-      "summary": "Body mass index (BMI) has been linked to the risk for multiple long-term conditions (MLTCs). However, many consider waist circumference (WC) or waist-to-height ratio (WHtR) to be superior to BMI for obesity...",
-      "author": "Frederick Ho, Jaana Pentti, Mika Kivimäki, Naveed Sattar",
-      "licenseName": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "keyTakeaways": [],
-      "sourceName": "PLOS Medicine",
-      "sourceUrl": "https://journals.plos.org/plosmedicine/article?id=10.1371%2Fjournal.pmed.1005322",
-      "publishedAt": "Dec 17, 2026",
-      "publishedAtIso": "2026-12-17T14:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Public Health",
       "weightage": "standard"
@@ -227,31 +227,17 @@
       "weightage": "standard"
     },
     {
-      "id": "world-46f08adc24",
+      "id": "world-fcaf9561cc",
       "category": "world",
-      "title": "UN envoy urges stronger protection for children caught in armed conflict",
-      "summary": "World leaders must make investing in peace and protecting young lives affected by war top priorities in 2027, the Special Representative of the UN Secretary-General for Children and Armed Conflict said in a new...",
+      "title": "US military attack on Cuba violates international law says UN chief",
+      "summary": "The US military attack on Cuba during the early hours on Monday has been condemned by the UN Secretary-General, António Guterres, as a violation of international law.",
       "keyTakeaways": [],
       "sourceName": "UN Peace & Security",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169079",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169081",
       "publishedAt": "Dec 28, 2026",
       "publishedAtIso": "2026-12-28T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-e9e7310420",
-      "category": "india",
-      "title": "PM Modi Discusses Telangana Development Projects with BJP MPs",
-      "summary": "Prime Minister Narendra Modi on Monday met BJP Members of Parliament from Telangana at his office in Parliament and discussed various development projects and priorities related to the state. The meeting was attended...",
-      "keyTakeaways": [],
-      "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-discusses-telangana-development-projects-with-bjp-mps",
-      "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T20:47:12.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
       "weightage": "standard"
     },
     {
@@ -272,15 +258,29 @@
       "weightage": "standard"
     },
     {
-      "id": "india-be3d977486",
+      "id": "india-952fcf40c3",
       "category": "india",
-      "title": "Centre Tracks 1,940 Infrastructure Projects, ₹17.98 Lakh Crore Spent So Far",
-      "summary": "The Ministry of Statistics and Programme Implementation (MoSPI) is monitoring 1,940 ongoing Central Sector infrastructure projects worth ₹38.93 lakh crore across 18 Ministries and Departments as of November 2026...",
+      "title": "Auction of Government of India Dated Securities",
+      "summary": "Government of India (GoI) has announced the sale (re-issue) of two dated securities for a notified amount of ₹36,000 crore as per the following details: Sr No Security Date of Repayment Notified Amount (₹ Crore) GoI...",
       "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/centre-tracks-1940-infrastructure-projects-%e2%82%b917-98-lakh-crore-spent-so-far",
+      "sourceName": "RBI Press Releases",
+      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64271",
       "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T13:49:04.000Z",
+      "publishedAtIso": "2026-12-28T17:50:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-6b90ccd602",
+      "category": "india",
+      "title": "Conversion/Switch of State Government Securities",
+      "summary": "The following State Governments have announced the conversion/switch of their securities through auction for an aggregate amount of ₹14,050 crore (face value). The security-wise details of the conversion/switch are...",
+      "keyTakeaways": [],
+      "sourceName": "RBI Press Releases",
+      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64270",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T17:40:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
