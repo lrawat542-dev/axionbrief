@@ -1,8 +1,8 @@
 {
-  "editionId": "7ebc1f2a0d81",
+  "editionId": "eab91f228fc1",
   "dateLabel": "Tuesday, December 29, 2026",
   "editionNumber": "Edition #363",
-  "updatedAt": "Updated 2:53 PM IST",
+  "updatedAt": "Updated 3:50 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -242,20 +242,6 @@
       "weightage": "standard"
     },
     {
-      "id": "india-ada14ce088",
-      "category": "india",
-      "title": "Auto sales likely to remain mixed in December; two-wheelers, commercial vehicles to lead growth: Nuvama",
-      "summary": "India’s automobile sector is likely to witness divergent sales trends in December 2026, with growth in two-wheelers and commercial vehicles and a contraction in passenger vehicles and tractors, as per a report by...",
-      "keyTakeaways": [],
-      "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/auto-sales-likely-to-remain-mixed-in-december-two-wheelers-commercial-vehicles-to-lead-growth-nuvama",
-      "publishedAt": "Dec 29, 2026",
-      "publishedAtIso": "2026-12-29T08:12:49.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
       "id": "india-4c6846bb59",
       "category": "india",
       "title": "Tirudui ped: A bamboo voice that carries a community in India",
@@ -273,15 +259,29 @@
       "weightage": "standard"
     },
     {
-      "id": "india-0e1c446be9",
+      "id": "india-0ead4c1a3d",
       "category": "india",
-      "title": "Stock market tax revenue rises 8.4 times in 9 years, trade body seeks investor relief in Budget 2027",
-      "summary": "The Chamber of Trade and Industry (CTI), Delhi, has urged the finance minister to reduce taxes on stock market investments in the Union Budget 2027, citing a sharp rise in revenue from capital gains tax and...",
+      "title": "Money Market Operations as on December 28, 2026",
+      "summary": "(Amount in ₹ crore, Rate in Per cent) Money Markets @ Volume (One Leg) Weighted Average Rate Range A. Overnight Segment (I+II+III+IV) 6,98,925.42 6.01 4.80-8.40 I. Call Money 15,158.56 6.02 4.80-6.15 II. Triparty...",
       "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/stock-market-tax-revenue-rises-8-4-times-in-9-years-trade-body-seeks-investor-relief-in-budget-2027",
+      "sourceName": "RBI Press Releases",
+      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64272",
       "publishedAt": "Dec 29, 2026",
-      "publishedAtIso": "2026-12-29T07:13:24.000Z",
+      "publishedAtIso": "2026-12-29T09:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-952fcf40c3",
+      "category": "india",
+      "title": "Auction of Government of India Dated Securities",
+      "summary": "Government of India (GoI) has announced the sale (re-issue) of two dated securities for a notified amount of ₹36,000 crore as per the following details: Sr No Security Date of Repayment Notified Amount (₹ Crore) GoI...",
+      "keyTakeaways": [],
+      "sourceName": "RBI Press Releases",
+      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64271",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T17:50:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
