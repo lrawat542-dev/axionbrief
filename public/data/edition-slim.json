@@ -1,8 +1,8 @@
 {
-  "editionId": "119f288d930b",
+  "editionId": "26fe8674eba9",
   "dateLabel": "Tuesday, December 29, 2026",
   "editionNumber": "Edition #363",
-  "updatedAt": "Updated 5:42 PM IST",
+  "updatedAt": "Updated 7:04 PM IST",
   "items": [
     {
       "id": "ai-6792515fdd",
@@ -243,15 +243,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-ea99145bc4",
+      "id": "india-4868776e1a",
       "category": "india",
-      "title": "India’s data centre capacity to more than double to 3.9 GW by March 2029: ICRA",
-      "summary": "India’s operational data centre capacity is expected to more than double to 3.85-3.90 gigawatts (GW) by March 2029, attracting investments of Rs 1.6-1.7 lakh crore, with Hyderabad projected to emerge as the country’s...",
+      "title": "Assam: 3,837 birds of 109 species recorded in Majuli wetlands during winter count",
+      "summary": "A total of 3,837 birds belonging to 109 species were recorded across wetlands in Assam’s Majuli, highlighting the world’s largest river island’s potential as a destination for nature-based tourism and birdwatching...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/indias-data-centre-capacity-to-more-than-double-to-3-9-gw-by-march-2029-icra",
+      "sourceUrl": "https://ddnews.gov.in/en/assam-3837-birds-of-109-species-recorded-in-majuli-wetlands-during-winter-count",
       "publishedAt": "Dec 29, 2026",
-      "publishedAtIso": "2026-12-29T11:57:10.000Z",
+      "publishedAtIso": "2026-12-29T12:27:56.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
@@ -274,15 +274,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-e237bceb65",
+      "id": "india-ea99145bc4",
       "category": "india",
-      "title": "Sensex falls, Nifty settles below 25,300 as PSU bank, realty stocks drag",
-      "summary": "Indian benchmark equity indices ended lower on Tuesday as selling pressure in public sector banks, realty and chemical stocks weighed on investor sentiment. The 30-share Sensex declined 337.10 points, or 0.41 per...",
+      "title": "India’s data centre capacity to more than double to 3.9 GW by March 2029: ICRA",
+      "summary": "India’s operational data centre capacity is expected to more than double to 3.85-3.90 gigawatts (GW) by March 2029, attracting investments of Rs 1.6-1.7 lakh crore, with Hyderabad projected to emerge as the country’s...",
       "keyTakeaways": [],
       "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/sensex-falls-nifty-settles-below-25300-as-psu-bank-realty-stocks-drag",
+      "sourceUrl": "https://ddnews.gov.in/en/indias-data-centre-capacity-to-more-than-double-to-3-9-gw-by-march-2029-icra",
       "publishedAt": "Dec 29, 2026",
-      "publishedAtIso": "2026-12-29T10:51:50.000Z",
+      "publishedAtIso": "2026-12-29T11:57:10.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
