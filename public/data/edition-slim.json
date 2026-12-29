@@ -1,8 +1,8 @@
 {
-  "editionId": "0fbd6fe59617",
+  "editionId": "75f48672505b",
   "dateLabel": "Tuesday, December 29, 2026",
   "editionNumber": "Edition #363",
-  "updatedAt": "Updated 10:58 AM IST",
+  "updatedAt": "Updated 12:21 PM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -165,6 +165,21 @@
       "pinnedUntil": "2026-12-29T20:58:44.000Z"
     },
     {
+      "id": "space-25e507598e",
+      "category": "space",
+      "title": "Counting Down to 2027: Three",
+      "summary": "The edge of Iceland’s Vatnajökull ice cap curves like the number “3” beside lava that erupted in 2014 and 2015.",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "NASA",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-three",
+      "publishedAt": "Dec 29, 2026",
+      "publishedAtIso": "2026-12-29T05:00:00.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
       "id": "space-803ab0e095",
       "category": "space",
       "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
@@ -177,20 +192,6 @@
       "publishedAt": "Dec 23, 2026",
       "publishedAtIso": "2026-12-23T17:00:09.000Z",
       "readTime": "2 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-31fa71f40d",
-      "category": "space",
-      "title": "Six radar satellites join Italy’s IRIDE",
-      "summary": "Six Nimbus SAR satellites have joined the IRIDE constellation. The satellites were launched on Vega-C from Europe’s Spaceport in French Guiana.",
-      "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride",
-      "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T12:30:00.000Z",
-      "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
@@ -241,15 +242,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-6de3bba93f",
+      "id": "india-d5e6fc765d",
       "category": "india",
-      "title": "Suvendu promises land in Bengal to Jharkhand entrepreneurs within 60 days",
-      "summary": "West Bengal Chief Minister Suvendu Adhikari on Monday promised to hand over land in Purulia within 60 days for five investment proposals from entrepreneurs of Jharkhand’s Adityapur industrial belt. He also outlined...",
+      "title": "Delhi wakes up to chilly morning at 9.2 deg C",
+      "summary": "Delhi witnessed a chilly start to the day on Tuesday, with a sharp drop in minimum temperature as the mercury settled at 9.2 degrees Celsius at Safdarjung. The minimum temperature was 4.9 degrees lower than the...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/suvendu-promises-land-in-bengal-to-jharkhand-entrepreneurs-within-60-days",
+      "sourceUrl": "https://ddnews.gov.in/en/delhi-wakes-up-to-chilly-morning-at-9-2-deg-c",
       "publishedAt": "Dec 29, 2026",
-      "publishedAtIso": "2026-12-29T05:11:38.000Z",
+      "publishedAtIso": "2026-12-29T06:37:18.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
@@ -272,15 +273,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-e81acd9910",
+      "id": "india-434e7364e7",
       "category": "india",
-      "title": "Sensex, Nifty trade flat in early deals amid geopolitical tensions",
-      "summary": "Indian equity benchmarks traded flat in early deals on Tuesday amid fresh geopolitical tensions following US military strikes on Cuba. Sensex was trading 28.07 points or 0.03 per cent lower at 82,491.01 in the...",
+      "title": "Stock markets rebound after falling in early trade",
+      "summary": "Market benchmark indices Sensex and Nifty rebounded after falling in early trade on Tuesday amid fresh foreign fund inflows, buying in bank stocks and a positive trend in Asian equities. The 30-share BSE Sensex...",
       "keyTakeaways": [],
       "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/sensex-nifty-trade-flat-in-early-deals-amid-geopolitical-tensions",
+      "sourceUrl": "https://ddnews.gov.in/en/stock-markets-rebound-after-falling-in-early-trade",
       "publishedAt": "Dec 29, 2026",
-      "publishedAtIso": "2026-12-29T04:12:56.000Z",
+      "publishedAtIso": "2026-12-29T06:23:23.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
