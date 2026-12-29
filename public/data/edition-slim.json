@@ -1,8 +1,8 @@
 {
-  "editionId": "83a1607b1923",
+  "editionId": "6e0d7ca1c31b",
   "dateLabel": "Tuesday, December 29, 2026",
   "editionNumber": "Edition #363",
-  "updatedAt": "Updated 6:44 AM IST",
+  "updatedAt": "Updated 8:54 AM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -165,22 +165,6 @@
       "pinnedUntil": "2026-12-29T20:58:44.000Z"
     },
     {
-      "id": "space-803ab0e095",
-      "category": "space",
-      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
-      "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s...",
-      "author": "Jet Propulsion Laboratory",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "NASA JPL",
-      "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl",
-      "publishedAt": "Dec 23, 2026",
-      "publishedAtIso": "2026-12-23T17:00:09.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
       "id": "space-31fa71f40d",
       "category": "space",
       "title": "Six radar satellites join Italy’s IRIDE",
@@ -190,6 +174,20 @@
       "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride",
       "publishedAt": "Dec 28, 2026",
       "publishedAtIso": "2026-12-28T12:30:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-1be875c563",
+      "category": "space",
+      "title": "Hera’s asteroids spotlit in sunlight",
+      "summary": "An alternative view from the European Space Agency’s Hera mission for planetary defence of the Didymos and Dimorphos asteroids, seen here bathed in direct sunlight from just 13.8 km away. Most previous images seen so...",
+      "keyTakeaways": [],
+      "sourceName": "ESA",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T13:56:16.000Z",
       "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
@@ -241,6 +239,20 @@
       "weightage": "standard"
     },
     {
+      "id": "india-e9e7310420",
+      "category": "india",
+      "title": "PM Modi Discusses Telangana Development Projects with BJP MPs",
+      "summary": "Prime Minister Narendra Modi on Monday met BJP Members of Parliament from Telangana at his office in Parliament and discussed various development projects and priorities related to the state. The meeting was attended...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-discusses-telangana-development-projects-with-bjp-mps",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T20:47:12.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
       "id": "india-4c6846bb59",
       "category": "india",
       "title": "Tirudui ped: A bamboo voice that carries a community in India",
@@ -258,29 +270,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-952fcf40c3",
+      "id": "india-a35a886858",
       "category": "india",
-      "title": "Auction of Government of India Dated Securities",
-      "summary": "Government of India (GoI) has announced the sale (re-issue) of two dated securities for a notified amount of ₹36,000 crore as per the following details: Sr No Security Date of Repayment Notified Amount (₹ Crore) GoI...",
+      "title": "Asia shares gain on hopes Cuba tensions will be brief",
+      "summary": "Asian share markets edged higher on Tuesday on relief a US military strike on Cuba had not drawn any retaliation, holding out the hope the incident would be contained. Sentiment in the tech sector was cautious after...",
       "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64271",
-      "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T17:50:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-6b90ccd602",
-      "category": "india",
-      "title": "Conversion/Switch of State Government Securities",
-      "summary": "The following State Governments have announced the conversion/switch of their securities through auction for an aggregate amount of ₹14,050 crore (face value). The security-wise details of the conversion/switch are...",
-      "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64270",
-      "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T17:40:00.000Z",
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/asia-shares-gain-on-hopes-cuba-tensions-will-be-brief",
+      "publishedAt": "Dec 29, 2026",
+      "publishedAtIso": "2026-12-29T03:11:37.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
