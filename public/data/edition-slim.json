@@ -1,8 +1,8 @@
 {
-  "editionId": "2efcd182c359",
+  "editionId": "f0718fa5817c",
   "dateLabel": "Wednesday, December 30, 2026",
   "editionNumber": "Edition #363",
-  "updatedAt": "Updated 3:59 AM IST",
+  "updatedAt": "Updated 4:36 AM IST",
   "items": [
     {
       "id": "ai-6792515fdd",
@@ -151,6 +151,22 @@
       "weightage": "standard"
     },
     {
+      "id": "space-803ab0e095",
+      "category": "space",
+      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+      "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s...",
+      "author": "Jet Propulsion Laboratory",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "NASA JPL",
+      "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T17:00:09.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
       "id": "space-31fa71f40d",
       "category": "space",
       "title": "Six radar satellites join Italy’s IRIDE",
@@ -165,30 +181,18 @@
       "weightage": "standard"
     },
     {
-      "id": "space-1be875c563",
+      "id": "space-c7592ccca7",
       "category": "space",
-      "title": "Hera’s asteroids spotlit in sunlight",
-      "summary": "An alternative view from the European Space Agency’s Hera mission for planetary defence of the Didymos and Dimorphos asteroids, seen here bathed in direct sunlight from just 13.8 km away. Most previous images seen so...",
+      "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+      "summary": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the milestone. Since landing in Gale Crater in 2012, the rover...",
+      "author": "Jet Propulsion Laboratory",
+      "licenseName": "US Public Domain",
       "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
+      "sourceName": "NASA JPL",
+      "sourceUrl": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission",
       "publishedAt": "Dec 23, 2026",
-      "publishedAtIso": "2026-12-23T13:56:16.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-5d19534502",
-      "category": "space",
-      "title": "Extended Hera mission will go to unknown asteroid",
-      "summary": "The European Space Agency’s Hera mission for planetary defence will go on to visit a third asteroid once its current exploration of the Didymos and Dimorphos binary system comes to an end next year. After an 11-month...",
-      "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
-      "publishedAt": "Dec 22, 2026",
-      "publishedAtIso": "2026-12-22T09:59:14.000Z",
-      "readTime": "1 min read",
+      "publishedAtIso": "2026-12-23T16:02:41.000Z",
+      "readTime": "3 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
