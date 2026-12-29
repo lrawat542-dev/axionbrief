@@ -1,8 +1,8 @@
 {
-  "editionId": "6e0d7ca1c31b",
+  "editionId": "0fbd6fe59617",
   "dateLabel": "Tuesday, December 29, 2026",
   "editionNumber": "Edition #363",
-  "updatedAt": "Updated 8:54 AM IST",
+  "updatedAt": "Updated 10:58 AM IST",
   "items": [
     {
       "id": "ai-ebf483e09d",
@@ -165,6 +165,22 @@
       "pinnedUntil": "2026-12-29T20:58:44.000Z"
     },
     {
+      "id": "space-803ab0e095",
+      "category": "space",
+      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+      "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s...",
+      "author": "Jet Propulsion Laboratory",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "NASA JPL",
+      "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T17:00:09.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
       "id": "space-31fa71f40d",
       "category": "space",
       "title": "Six radar satellites join Italy’s IRIDE",
@@ -174,20 +190,6 @@
       "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride",
       "publishedAt": "Dec 28, 2026",
       "publishedAtIso": "2026-12-28T12:30:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-1be875c563",
-      "category": "space",
-      "title": "Hera’s asteroids spotlit in sunlight",
-      "summary": "An alternative view from the European Space Agency’s Hera mission for planetary defence of the Didymos and Dimorphos asteroids, seen here bathed in direct sunlight from just 13.8 km away. Most previous images seen so...",
-      "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
-      "publishedAt": "Dec 23, 2026",
-      "publishedAtIso": "2026-12-23T13:56:16.000Z",
       "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
@@ -239,15 +241,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-e9e7310420",
+      "id": "india-6de3bba93f",
       "category": "india",
-      "title": "PM Modi Discusses Telangana Development Projects with BJP MPs",
-      "summary": "Prime Minister Narendra Modi on Monday met BJP Members of Parliament from Telangana at his office in Parliament and discussed various development projects and priorities related to the state. The meeting was attended...",
+      "title": "Suvendu promises land in Bengal to Jharkhand entrepreneurs within 60 days",
+      "summary": "West Bengal Chief Minister Suvendu Adhikari on Monday promised to hand over land in Purulia within 60 days for five investment proposals from entrepreneurs of Jharkhand’s Adityapur industrial belt. He also outlined...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-discusses-telangana-development-projects-with-bjp-mps",
-      "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T20:47:12.000Z",
+      "sourceUrl": "https://ddnews.gov.in/en/suvendu-promises-land-in-bengal-to-jharkhand-entrepreneurs-within-60-days",
+      "publishedAt": "Dec 29, 2026",
+      "publishedAtIso": "2026-12-29T05:11:38.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
@@ -270,15 +272,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-a35a886858",
+      "id": "india-e81acd9910",
       "category": "india",
-      "title": "Asia shares gain on hopes Cuba tensions will be brief",
-      "summary": "Asian share markets edged higher on Tuesday on relief a US military strike on Cuba had not drawn any retaliation, holding out the hope the incident would be contained. Sentiment in the tech sector was cautious after...",
+      "title": "Sensex, Nifty trade flat in early deals amid geopolitical tensions",
+      "summary": "Indian equity benchmarks traded flat in early deals on Tuesday amid fresh geopolitical tensions following US military strikes on Cuba. Sensex was trading 28.07 points or 0.03 per cent lower at 82,491.01 in the...",
       "keyTakeaways": [],
       "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/asia-shares-gain-on-hopes-cuba-tensions-will-be-brief",
+      "sourceUrl": "https://ddnews.gov.in/en/sensex-nifty-trade-flat-in-early-deals-amid-geopolitical-tensions",
       "publishedAt": "Dec 29, 2026",
-      "publishedAtIso": "2026-12-29T03:11:37.000Z",
+      "publishedAtIso": "2026-12-29T04:12:56.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
