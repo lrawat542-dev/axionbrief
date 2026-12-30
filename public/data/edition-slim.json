@@ -1,8 +1,8 @@
 {
-  "editionId": "6b483c7ae54c",
+  "editionId": "7571685cba9b",
   "dateLabel": "Wednesday, December 30, 2026",
   "editionNumber": "Edition #364",
-  "updatedAt": "Updated 3:45 PM IST",
+  "updatedAt": "Updated 4:41 PM IST",
   "items": [
     {
       "id": "ai-0706c566f5",
@@ -151,6 +151,21 @@
       "weightage": "standard"
     },
     {
+      "id": "space-3a51dac993",
+      "category": "space",
+      "title": "Counting Down to 2027: Two",
+      "summary": "A plume of sediment swirls into the shape of the number “2” in Lake Skadar on the Balkan Peninsula.",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "NASA",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-two",
+      "publishedAt": "Dec 30, 2026",
+      "publishedAtIso": "2026-12-30T05:00:00.000Z",
+      "readTime": "3 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
       "id": "space-803ab0e095",
       "category": "space",
       "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
@@ -177,22 +192,6 @@
       "publishedAt": "Dec 28, 2026",
       "publishedAtIso": "2026-12-28T12:30:00.000Z",
       "readTime": "1 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-c7592ccca7",
-      "category": "space",
-      "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
-      "summary": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the milestone. Since landing in Gale Crater in 2012, the rover...",
-      "author": "Jet Propulsion Laboratory",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "NASA JPL",
-      "sourceUrl": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission",
-      "publishedAt": "Dec 23, 2026",
-      "publishedAtIso": "2026-12-23T16:02:41.000Z",
-      "readTime": "3 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
@@ -242,15 +241,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-a4ccca9011",
+      "id": "india-3fa0973240",
       "category": "india",
-      "title": "J&K: Gondola services resume partially in Gulmarg; Phase-2 remains shut",
-      "summary": "Gondola cable car services at Gulmarg, a renowned skiing resort in Jammu and Kashmir, were resumed on Wednesday after being suspended since Christmas due to poor weather conditions caused by snowfall, officials said...",
+      "title": "Heavy snowfall disrupts water supply in Kashmir; repair teams deployed",
+      "summary": "Jammu and Kashmir Chief Minister Omar Abdullah on Wednesday said that repair teams have been mobilised across affected districts in the valley to fix water infrastructure damaged by the recent heavy snowfall. In a...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/j-phase-2-remains-shut",
+      "sourceUrl": "https://ddnews.gov.in/en/heavy-snowfall-disrupts-water-supply-in-kashmir-repair-teams-deployed",
       "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T10:09:24.000Z",
+      "publishedAtIso": "2026-12-30T10:42:25.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
@@ -273,15 +272,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-e1da8580df",
+      "id": "india-0e15de91e4",
       "category": "india",
-      "title": "Stock markets rebound sharply in early trade amid easing crude oil prices, foreign fund inflows",
-      "summary": "Market benchmark indices Sensex and Nifty rebounded in early trade on Wednesday, with the Sensex surging 565 points, amid foreign fund inflows and lower crude oil prices. The 30-share BSE Sensex jumped 564.86 points...",
+      "title": "Sensex plunges, Nifty slips below 25,100 as metal, pharma stocks drag",
+      "summary": "Indian benchmark equity indices ended lower for the second consecutive session on Wednesday, dragged down by selling pressure in metal, pharma, healthcare and FMCG stocks. The 30-share Sensex declined 635.56 points...",
       "keyTakeaways": [],
       "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/stock-markets-rebound-sharply-in-early-trade-amid-easing-crude-oil-prices-foreign-fund-inflows",
+      "sourceUrl": "https://ddnews.gov.in/en/sensex-plunges-nifty-slips-below-25100-as-metal-pharma-stocks-drag",
       "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T05:15:40.000Z",
+      "publishedAtIso": "2026-12-30T10:54:49.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
