@@ -1,8 +1,8 @@
 {
-  "editionId": "7571685cba9b",
+  "editionId": "0f6902767c08",
   "dateLabel": "Wednesday, December 30, 2026",
   "editionNumber": "Edition #364",
-  "updatedAt": "Updated 4:41 PM IST",
+  "updatedAt": "Updated 5:38 PM IST",
   "items": [
     {
       "id": "ai-0706c566f5",
@@ -63,25 +63,8 @@
       "publishedAtIso": "2026-12-29T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Lead Story",
-      "weightage": "high",
-      "pinnedUntil": "2026-12-30T12:00:00.000Z",
+      "weightage": "standard",
       "featured": true
-    },
-    {
-      "id": "cyber-89b936b119",
-      "category": "cyber",
-      "title": "Supporting the UK through the migration to post-quantum cryptography",
-      "summary": "How the NCSC will help organisations renew focus on PQC migration.",
-      "licenseName": "Open Government Licence v3.0",
-      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3",
-      "keyTakeaways": [],
-      "sourceName": "UK NCSC",
-      "sourceUrl": "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography",
-      "publishedAt": "Dec 16, 2026",
-      "publishedAtIso": "2026-12-16T12:00:00.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Gov Advisory",
-      "weightage": "standard"
     },
     {
       "id": "cyber-253932536a",
@@ -95,6 +78,22 @@
       "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
       "publishedAt": "Dec 28, 2026",
       "publishedAtIso": "2026-12-28T12:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Gov Advisory",
+      "weightage": "standard"
+    },
+    {
+      "id": "cyber-a05aa314a3",
+      "category": "cyber",
+      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-138442 ServiceNow AI Platform Unsafe Reflection Vulnerability...",
+      "author": "CISA",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "CISA Advisories",
+      "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "Dec 22, 2026",
+      "publishedAtIso": "2026-12-22T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Gov Advisory",
       "weightage": "standard"
@@ -241,20 +240,6 @@
       "weightage": "standard"
     },
     {
-      "id": "india-3fa0973240",
-      "category": "india",
-      "title": "Heavy snowfall disrupts water supply in Kashmir; repair teams deployed",
-      "summary": "Jammu and Kashmir Chief Minister Omar Abdullah on Wednesday said that repair teams have been mobilised across affected districts in the valley to fix water infrastructure damaged by the recent heavy snowfall. In a...",
-      "keyTakeaways": [],
-      "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/heavy-snowfall-disrupts-water-supply-in-kashmir-repair-teams-deployed",
-      "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T10:42:25.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
       "id": "india-4c6846bb59",
       "category": "india",
       "title": "Tirudui ped: A bamboo voice that carries a community in India",
@@ -272,15 +257,29 @@
       "weightage": "standard"
     },
     {
-      "id": "india-0e15de91e4",
+      "id": "india-74da06fc1b",
       "category": "india",
-      "title": "Sensex plunges, Nifty slips below 25,100 as metal, pharma stocks drag",
-      "summary": "Indian benchmark equity indices ended lower for the second consecutive session on Wednesday, dragged down by selling pressure in metal, pharma, healthcare and FMCG stocks. The 30-share Sensex declined 635.56 points...",
+      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 30, 2026",
+      "summary": "Tenor 14-day Notified Amount (in ₹ crore) 1,50,000 Total amount of bids received (in ₹ crore) 84,625 Amount allotted (in ₹ crore) 84,625 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.01 Partial Allotment...",
       "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/sensex-plunges-nifty-slips-below-25100-as-metal-pharma-stocks-drag",
+      "sourceName": "RBI Press Releases",
+      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64285",
       "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T10:54:49.000Z",
+      "publishedAtIso": "2026-12-30T10:20:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-b2cf473362",
+      "category": "india",
+      "title": "Money Market Operations as on December 29, 2026",
+      "summary": "(Amount in ₹ crore, Rate in Per cent) Money Markets @ Volume (One Leg) Weighted Average Rate Range A. Overnight Segment (I+II+III+IV) 6,60,377.97 5.94 4.80-8.40 I. Call Money 15,970.49 5.99 4.80-6.10 II. Triparty...",
+      "keyTakeaways": [],
+      "sourceName": "RBI Press Releases",
+      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64284",
+      "publishedAt": "Dec 30, 2026",
+      "publishedAtIso": "2026-12-30T09:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"

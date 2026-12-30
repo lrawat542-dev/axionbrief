@@ -1,5 +1,5 @@
 {
-  "editionId": "7571685cba9b",
+  "editionId": "0f6902767c08",
   "fullContents": {
     "cyber-9a277e787e": [
       "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
@@ -9,20 +9,16 @@
       "While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria.",
       "Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance."
     ],
-    "cyber-89b936b119": [
-      "How the NCSC will help organisations renew focus on PQC migration.",
-      "The recent disclosure of discoveries made by frontier AI on the security of some deployed cryptography has, understandably, sparked a lot of concern. While these findings do not present a widespread or immediate threat, the NCSC has been clear that the best way to mitigate the threats from future AI-enabled advances and from quantum computing, is the prompt and effective migration to post-quantum cryptography (PQC).",
-      "NCSC CEO Richard Horne, together with our international partner cyber security agencies, also highlighted the importance of migration in his advisory on 2 nd December, with 1st January 2031 as the focus for migrating high priority systems and services. In this blog, I’ll describe what the NCSC will do to help organisations renew focus on their PQC migration.",
-      "Early in the new year, we will publish guidance on ‘no regret’ actions which you can take to start managing some of your risk. These include things like configuring TLS 1.3 to support PQC in line with the NCSC’s existing guidance, and making sure you have a good record of your technology suppliers so that you can make sure you understand when their products will support post-quantum cryptography.",
-      "At a similar time, we will also release guidance on what to ask your suppliers. This will include:",
-      "In February, we will update our more detailed technical cryptography guidance. Specifically:",
-      "Beyond the guidance and formal technical messaging described above, we are offering additional support to make sure organisations have all the information they need.",
-      "We know that a lot of the systems operated by our regulated CNI sectors will be working towards the 2031 deadline. We want to ensure that cryptography and the PQC migration are managed as an integral part of building resilience in critical systems, so we are drafting a commentary on the Cyber Assessment Framework (CAF) showing how migrating to PQC will be necessary to support meeting a number of the CAF principles.",
-      "Finally, we’d like to remind you that the NCSC’s Assured PQC consultancies are available to help all organisations with their migration.",
-      "Managing the threat to cryptography from quantum computing and future developments enabled by AI is a ‘whole of government' challenge. In line with the aims of the government’s National Cyber Action Plan, the NCSC will provide ongoing support to DCMS, lead departments for key sectors, regulators and industry groups as they set direction for government and build the policy interventions that will underpin the UK’s PQC migration. But we will also continue to ensure that the foundational technical advice is in place for everyone else to build upon."
-    ],
     "cyber-253932536a": [
       "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
+      "These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
+      "Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.",
+      "While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria.",
+      "Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance."
+    ],
+    "cyber-a05aa314a3": [
+      "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
+      "CVE-2026-145459 Apple iOS and iPadOS SQL Injection Vulnerability",
       "These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
       "Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.",
       "While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria.",
