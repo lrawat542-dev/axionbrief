@@ -1,8 +1,8 @@
 {
-  "editionId": "fc54db8d4fe0",
+  "editionId": "7c9efa9f11ce",
   "dateLabel": "Wednesday, December 30, 2026",
   "editionNumber": "Edition #364",
-  "updatedAt": "Updated 8:15 AM IST",
+  "updatedAt": "Updated 9:17 AM IST",
   "items": [
     {
       "id": "ai-6792515fdd",
@@ -84,17 +84,17 @@
       "weightage": "standard"
     },
     {
-      "id": "cyber-0b800e6a66",
+      "id": "cyber-253932536a",
       "category": "cyber",
-      "title": "Tycon Systems TPDIN-SC48-20",
-      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and...",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-139968 Six Apart Movable Type Code Injection Vulnerability...",
       "author": "CISA",
       "licenseName": "US Public Domain",
       "keyTakeaways": [],
-      "sourceName": "CISA ICS Advisories",
-      "sourceUrl": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
-      "publishedAt": "Dec 17, 2026",
-      "publishedAtIso": "2026-12-17T12:00:00.000Z",
+      "sourceName": "CISA Advisories",
+      "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Gov Advisory",
       "weightage": "standard"
@@ -238,6 +238,20 @@
       "weightage": "standard"
     },
     {
+      "id": "india-1436e05c8e",
+      "category": "india",
+      "title": "CM Yogi to inaugurate Ahar Bhavan named after PM Modi’s mother at BHU today",
+      "summary": "Uttar Pradesh Chief Minister Yogi Adityanath is scheduled to inaugurate Ahar Bhavan, named after Prime Minister Narendra Modi’s late mother Heeraba, at the Trauma Centre of Banaras Hindu University (BHU) on...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/cm-yogi-to-inaugurate-ahar-bhavan-named-after-pm-modis-mother-at-bhu-today",
+      "publishedAt": "Dec 30, 2026",
+      "publishedAtIso": "2026-12-30T03:12:10.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
       "id": "india-4c6846bb59",
       "category": "india",
       "title": "Tirudui ped: A bamboo voice that carries a community in India",
@@ -255,29 +269,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-5b9480c8de",
+      "id": "india-2399c78609",
       "category": "india",
-      "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 30, 2026",
-      "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Wednesday, December 30, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day)...",
+      "title": "Asia shares stumble, dollar steady ahead of Fed minutes",
+      "summary": "Asian share markets fell on Wednesday, led by weakness in technology stocks as a spate of cyberattacks around the world stoked concerns over the durability of the artificial intelligence trade. Adding to the dour...",
       "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64283",
-      "publishedAt": "Dec 29, 2026",
-      "publishedAtIso": "2026-12-29T19:10:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-010d3e2e95",
-      "category": "india",
-      "title": "RBI imposes monetary penalty on Shri Chatrapati Shivaji Maharaj Sahakari Bank Niyamith, Gulbarga, Karnataka",
-      "summary": "The Reserve Bank of India (RBI) has, by an order dated December 24, 2026, imposed a monetary penalty of ₹15 lakh (Rupees Fifteen lakh only) on Shri Chatrapati Shivaji Maharaj Sahakari Bank Niyamith, Gulbarga...",
-      "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64282",
-      "publishedAt": "Dec 29, 2026",
-      "publishedAtIso": "2026-12-29T19:05:00.000Z",
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/asia-shares-stumble-dollar-steady-ahead-of-fed-minutes",
+      "publishedAt": "Dec 30, 2026",
+      "publishedAtIso": "2026-12-30T03:09:05.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
