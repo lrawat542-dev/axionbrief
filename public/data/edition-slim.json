@@ -1,8 +1,8 @@
 {
-  "editionId": "0f6902767c08",
+  "editionId": "3121d26bf83a",
   "dateLabel": "Wednesday, December 30, 2026",
   "editionNumber": "Edition #364",
-  "updatedAt": "Updated 5:38 PM IST",
+  "updatedAt": "Updated 7:00 PM IST",
   "items": [
     {
       "id": "ai-0706c566f5",
@@ -195,15 +195,15 @@
       "weightage": "standard"
     },
     {
-      "id": "world-784fb157d7",
+      "id": "world-0057ef8442",
       "category": "world",
-      "title": "Sudan: WFP reaches fewer people as funding falls short",
-      "summary": "Funding shortfalls forced the UN World Food Programme (WFP) to slash assistance to 900,000 people in wartorn Sudan last month, including in areas at risk of famine, it said on Tuesday.",
+      "title": "UN agencies assist 240 people rescued off southern Thailand amid trafficking concerns",
+      "summary": "Teams from two UN agencies are assisting 240 people who were recently found on several islands off southern Thailand amid concerns that some may have been trafficked.",
       "keyTakeaways": [],
       "sourceName": "UN News",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169086",
-      "publishedAt": "Dec 29, 2026",
-      "publishedAtIso": "2026-12-29T12:00:00.000Z",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169089",
+      "publishedAt": "Dec 30, 2026",
+      "publishedAtIso": "2026-12-30T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
       "weightage": "standard"
@@ -226,17 +226,31 @@
       "weightage": "standard"
     },
     {
-      "id": "world-7706597ccd",
+      "id": "world-38b3bde889",
       "category": "world",
-      "title": "Security Council LIVE: US attack on Cuba",
-      "summary": "The “force of law must prevail over the law of force.” That’s what the UN Secretary-General António Guterres told the Security Council on Tuesday as it held an emergency debate on the missile attack by the United...",
+      "title": "UN upholds commitment to Lebanon as peacekeeping force prepares to withdraw",
+      "summary": "The United Nations will continue to support Lebanon after the upcoming departure of its decades-long peacekeeping mission there, a senior official with the world body said in an end of year message.",
       "keyTakeaways": [],
       "sourceName": "UN Peace & Security",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169085",
-      "publishedAt": "Dec 29, 2026",
-      "publishedAtIso": "2026-12-29T12:00:00.000Z",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169088",
+      "publishedAt": "Dec 30, 2026",
+      "publishedAtIso": "2026-12-30T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-0f5927b47d",
+      "category": "india",
+      "title": "If digital service is provided in India, Indian laws must be obeyed: IT Minister Vaishnaw",
+      "summary": "All digital services operating in India must abide by the laws of the country, Union Minister for Electronics and Information Technology Ashwini Vaishnaw has maintained, according to an official statement on...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/if-digital-service-is-provided-in-india-indian-laws-must-be-obeyed-it-minister-vaishnaw",
+      "publishedAt": "Dec 30, 2026",
+      "publishedAtIso": "2026-12-30T12:53:56.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
       "weightage": "standard"
     },
     {
@@ -257,29 +271,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-74da06fc1b",
+      "id": "india-0e15de91e4",
       "category": "india",
-      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 30, 2026",
-      "summary": "Tenor 14-day Notified Amount (in ₹ crore) 1,50,000 Total amount of bids received (in ₹ crore) 84,625 Amount allotted (in ₹ crore) 84,625 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.01 Partial Allotment...",
+      "title": "Sensex plunges, Nifty slips below 25,100 as metal, pharma stocks drag",
+      "summary": "Indian benchmark equity indices ended lower for the second consecutive session on Wednesday, dragged down by selling pressure in metal, pharma, healthcare and FMCG stocks. The 30-share Sensex declined 635.56 points...",
       "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64285",
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/sensex-plunges-nifty-slips-below-25100-as-metal-pharma-stocks-drag",
       "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T10:20:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-b2cf473362",
-      "category": "india",
-      "title": "Money Market Operations as on December 29, 2026",
-      "summary": "(Amount in ₹ crore, Rate in Per cent) Money Markets @ Volume (One Leg) Weighted Average Rate Range A. Overnight Segment (I+II+III+IV) 6,60,377.97 5.94 4.80-8.40 I. Call Money 15,970.49 5.99 4.80-6.10 II. Triparty...",
-      "keyTakeaways": [],
-      "sourceName": "RBI Press Releases",
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64284",
-      "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T09:00:00.000Z",
+      "publishedAtIso": "2026-12-30T10:54:49.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
