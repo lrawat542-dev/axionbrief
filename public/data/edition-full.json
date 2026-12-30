@@ -1,6 +1,10 @@
 {
-  "editionId": "cbbd5a9abb37",
+  "editionId": "c6e233e45c2d",
   "fullContents": {
+    "cyber-7a6fc91346": [
+      "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
+      "These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise."
+    ],
     "cyber-9a277e787e": [
       "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
       "CVE-2026-161211 Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
@@ -11,14 +15,6 @@
     ],
     "cyber-253932536a": [
       "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
-      "These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
-      "Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.",
-      "While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria.",
-      "Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s KEV Nomination Form. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance."
-    ],
-    "cyber-a05aa314a3": [
-      "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
-      "CVE-2026-145459 Apple iOS and iPadOS SQL Injection Vulnerability",
       "These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.",
       "Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.",
       "While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities. CISA will continue to add vulnerabilities to the catalog that meet the specified criteria.",
@@ -38,9 +34,13 @@
       "The Identifying Efficient Linkage Strategies for Men (IDEaL) trial shows that re-engaging men in HIV care may depend less on where antiretroviral therapy is delivered and more on how men seeking care are received. Starting with counselling, escalating support only when needed, and planning transitions could help guide programs to maximise engagement as funding becomes scarce.",
       "In this Perspective, Kombatende Sikombe and Aaloke Mody discuss how results from the IDEaL trial demonstrate that re-engaging men in HIV care may depend less on where antiretroviral therapy is delivered and more on how men seeking care are received."
     ],
-    "space-9ff151d0f2": [
-      "A wintry landscape surrounds Chicago, Illinois, along the southern shoreline of Lake Michigan in this Dec. 16, 2026, photograph taken from the International Space Station as it orbited 259 miles above Earth. The Little Kankakee River (right) seemingly cracks through the snow-covered ground.",
-      "Keep up with space station activity on the International Space Station blog."
+    "space-b399d951cf": [
+      "Before the Artemis III mission sends NASA astronauts Randy Bresnik, Andre Douglas, Frank Rubio and ESA (European Space Agency) astronaut Luca Parmitano to test a series of rendezvous and docking objectives in low Earth orbit with test versions of commercial human landing systems, the launch team at NASA’s Kennedy Space Center in Florida and supporting teams across the country will conduct a tanking test no earlier than Wednesday, Jan. 6 of the SLS (Space Launch System) rocket in its short stack configuration. The SLS short stack is comprised of the core stage and twin solid rocket boosters without the spacer and Orion spacecraft.",
+      "Artemis III will require teams to coordinate the launches of three large, complex rockets. The multi-launch approach will continue with future lunar missions, and executing those campaigns will require NASA and its partners to launch reliably while maintaining highly proficient teams. The short stack tanking test provides an early opportunity to check out the SLS rocket and ground systems and sharpen the procedures teams will use during launch operations.",
+      "NASA rolled the SLS short stack on Dec. 28, from Kennedy’s Vehicle Assembly Building to Launch Pad 39B. At the pad, teams will load the core stage with super-cold liquid hydrogen and liquid oxygen to evaluate the new quick disconnect interfaces that NASA teams manufactured and demonstrate updated propellant loading procedures developed for the short stack configuration.",
+      "The tanking test will include practicing terminal count, which is the final ten minutes of the countdown, bringing the core stage tanks to flight pressure and putting the redesigned quick disconnect interfaces through pressures and loads representative of a launch attempt. Engineers will measure leakage at the interfaces to verify it remains within allowable limits as the countdown continues to T-30 seconds, or the final 30 seconds before an actual launch would occur. At that point, the ground launch sequencer transitions to the automated launch sequencer, demonstrating the automated transition and putting the rocket and ground systems in a safe configuration.",
+      "Following cutoff after T-30 seconds, teams recycle the clock to T-10 minutes to complete additional test objectives, including a quick disconnect pressurization test of the ground support cryogenic lines to evaluate a method for preventing contamination from entering. Teams also plan to gather data on the quick disconnects and propellant loading rates of the new interfaces, providing an opportunity to evaluate the performance of their redesign under operational conditions before they are used in future launch operations. Additionally, teams will practice some contingency operations, including scenarios that might require going to secondary or redundant systems.",
+      "The countdown contains “L Minus” and “T Minus” times. “L minus” indicates how far the team is from liftoff in hours and minutes. “T minus” time is a sequence of events that are built into the launch countdown. Pauses in the countdown, or “holds,” are built into the countdown to allow the launch team to target a precise launch window, and to provide a cushion of time for certain tasks and procedures without impacting the overall schedule. During planned holds in the countdown process, the countdown clock is intentionally stopped and the T- time also stops. The L- time, however, continues to advance."
     ],
     "space-803ab0e095": [
       "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s Jet Propulsion Laboratory in Southern California. The mission, MoonFall, is part of Phase 1 of Moon Base, humanity’s first lunar outpost.",

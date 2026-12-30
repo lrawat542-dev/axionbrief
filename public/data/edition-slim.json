@@ -1,8 +1,8 @@
 {
-  "editionId": "cbbd5a9abb37",
+  "editionId": "c6e233e45c2d",
   "dateLabel": "Thursday, December 31, 2026",
   "editionNumber": "Edition #364",
-  "updatedAt": "Updated 12:56 AM IST",
+  "updatedAt": "Updated 1:45 AM IST",
   "items": [
     {
       "id": "ai-0706c566f5",
@@ -50,6 +50,24 @@
       "weightage": "standard"
     },
     {
+      "id": "cyber-7a6fc91346",
+      "category": "cyber",
+      "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+      "summary": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability...",
+      "author": "CISA",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "CISA Advisories",
+      "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "publishedAt": "Dec 30, 2026",
+      "publishedAtIso": "2026-12-30T12:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Lead Story",
+      "weightage": "high",
+      "pinnedUntil": "2026-12-31T12:00:00.000Z",
+      "featured": true
+    },
+    {
       "id": "cyber-9a277e787e",
       "category": "cyber",
       "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
@@ -62,9 +80,8 @@
       "publishedAt": "Dec 29, 2026",
       "publishedAtIso": "2026-12-29T12:00:00.000Z",
       "readTime": "1 min read",
-      "impactLabel": "Lead Story",
-      "weightage": "standard",
-      "featured": true
+      "impactLabel": "Gov Advisory",
+      "weightage": "standard"
     },
     {
       "id": "cyber-253932536a",
@@ -78,22 +95,6 @@
       "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
       "publishedAt": "Dec 28, 2026",
       "publishedAtIso": "2026-12-28T12:00:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Gov Advisory",
-      "weightage": "standard"
-    },
-    {
-      "id": "cyber-a05aa314a3",
-      "category": "cyber",
-      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
-      "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-138442 ServiceNow AI Platform Unsafe Reflection Vulnerability...",
-      "author": "CISA",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "CISA Advisories",
-      "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-      "publishedAt": "Dec 22, 2026",
-      "publishedAtIso": "2026-12-22T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Gov Advisory",
       "weightage": "standard"
@@ -150,20 +151,21 @@
       "weightage": "standard"
     },
     {
-      "id": "space-9ff151d0f2",
+      "id": "space-b399d951cf",
       "category": "space",
-      "title": "Snowy Chicago",
-      "summary": "A wintry landscape surrounds Chicago, Illinois, along the southern shoreline of Lake Michigan in this Dec. 16, 2026, photograph taken from the International Space Station as it orbited 259 miles above Earth. The...",
-      "author": "HQ Web Team",
+      "title": "NASA’s Artemis III Short Stack Tanking Test Countdown Explained",
+      "summary": "Before the Artemis III mission sends NASA astronauts Randy Bresnik, Andre Douglas, Frank Rubio and ESA (European Space Agency) astronaut Luca Parmitano to test a series of rendezvous and docking objectives in low...",
+      "author": "Antonia Jaramillo",
       "licenseName": "US Public Domain",
       "keyTakeaways": [],
       "sourceName": "NASA",
-      "sourceUrl": "https://www.nasa.gov/image-article/snowy-chicago",
+      "sourceUrl": "https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained",
       "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T16:33:12.000Z",
-      "readTime": "1 min read",
+      "publishedAtIso": "2026-12-30T19:21:39.000Z",
+      "readTime": "3 min read",
       "impactLabel": "Space Ops",
-      "weightage": "standard"
+      "weightage": "high",
+      "pinnedUntil": "2026-12-31T19:21:39.000Z"
     },
     {
       "id": "space-803ab0e095",
@@ -238,15 +240,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-22d5356c98",
+      "id": "india-45470b9c25",
       "category": "india",
-      "title": "Panchayati Raj Ministry expands digital governance, participatory planning and rural development initiatives in 2026",
-      "summary": "The Ministry of Panchayati Raj undertook a series of initiatives in 2026 to strengthen grassroots governance, digital service delivery, women’s leadership, tribal self-governance and participatory planning across the...",
+      "title": "Union Minister Virendra Kumar to distribute PPE kits, Ayushman cards to sanitation workers in Ludhiana on January 1",
+      "summary": "Union Minister for Social Justice and Empowerment Dr Virendra Kumar will distribute Personal Protective Equipment (PPE) kits, Ayushman cards and occupational safety training certificates to sanitation workers, Safai...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/panchayati-raj-ministry-expands-digital-governance-participatory-planning-and-rural-development-initiatives-in-2026",
+      "sourceUrl": "https://ddnews.gov.in/en/union-minister-virendra-kumar-to-distribute-ppe-kits-ayushman-cards-to-sanitation-workers-in-ludhiana-on-january-1",
       "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T18:38:49.000Z",
+      "publishedAtIso": "2026-12-30T20:05:45.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
@@ -266,15 +268,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-7f2183b62a",
+      "id": "india-ddfab12d1b",
       "category": "india",
-      "title": "India Post records 16% revenue growth in FY26, expands digital and parcel services",
-      "summary": "The Department of Posts recorded revenue of ₹15,296 crore in the financial year 2025-26, registering a 16 per cent growth over the previous year, while expanding its express delivery, digital, financial and export...",
+      "title": "India, ADB sign $139.55 million loan agreement to improve urban services in Puducherry",
+      "summary": "The Government of India and the Asian Development Bank (ADB) on December 28 signed a $139.55 million loan agreement to improve urban service delivery and strengthen municipal governance in Puducherry, the Finance...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/india-post-records-16-revenue-growth-in-fy26-expands-digital-and-parcel-services",
+      "sourceUrl": "https://ddnews.gov.in/en/india-adb-sign-139-55-million-loan-agreement-to-improve-urban-services-in-puducherry",
       "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T16:52:39.000Z",
+      "publishedAtIso": "2026-12-30T19:58:01.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
