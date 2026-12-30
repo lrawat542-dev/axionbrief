@@ -1,8 +1,8 @@
 {
-  "editionId": "8679744dedca",
+  "editionId": "d0da010f1e64",
   "dateLabel": "Wednesday, December 30, 2026",
   "editionNumber": "Edition #364",
-  "updatedAt": "Updated 1:30 PM IST",
+  "updatedAt": "Updated 2:47 PM IST",
   "items": [
     {
       "id": "ai-0706c566f5",
@@ -210,19 +210,19 @@
       "weightage": "standard"
     },
     {
-      "id": "world-15d259c772",
+      "id": "world-9aac20444e",
       "category": "world",
-      "title": "How romance author Kit Rocha turned a fandom into a force for change",
-      "summary": "“When I’m trying to assess how effective my activism is, I ask myself a simple question: What action can someone take after reading this post, and will those actions make things better or worse?”",
-      "author": "Malka Older",
+      "title": "Piecing Taiwan into the world, one puzzle at a time",
+      "summary": "Beyond politics and headlines, psychologist Hsiao-Wen Lo is introducing Taiwan to the world through jigsaw puzzles — sparking conversation, community, and agency.",
+      "author": "Yanne C.",
       "licenseName": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "keyTakeaways": [],
       "sourceName": "Global Voices",
-      "sourceUrl": "https://globalvoices.org/2026/12/29/how-romance-author-kit-rocha-turned-a-fandom-into-a-force-for-change",
-      "publishedAt": "Dec 29, 2026",
-      "publishedAtIso": "2026-12-29T20:21:35.000Z",
-      "readTime": "3 min read",
+      "sourceUrl": "https://globalvoices.org/2026/12/30/piecing-taiwan-into-the-world-one-puzzle-at-a-time",
+      "publishedAt": "Dec 30, 2026",
+      "publishedAtIso": "2026-12-30T08:27:05.000Z",
+      "readTime": "2 min read",
       "impactLabel": "Global",
       "weightage": "standard"
     },
@@ -238,20 +238,6 @@
       "publishedAtIso": "2026-12-29T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-ae6f20420c",
-      "category": "india",
-      "title": "Lok Sabha adjourned sine die, records over 141 percent productivity in Winter Session",
-      "summary": "The Lok Sabha was adjourned sine die on Wednesday, with Speaker Om Birla saying the House functioned for over 41 per cent more than its scheduled hours during the Winter Session, which saw the passage of seven bills...",
-      "keyTakeaways": [],
-      "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/lok-sabha-adjourned-sine-die-records-over-141-percent-productivity-in-winter-session",
-      "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T07:24:05.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
       "weightage": "standard"
     },
     {
@@ -272,15 +258,29 @@
       "weightage": "standard"
     },
     {
-      "id": "india-e1da8580df",
+      "id": "india-b2cf473362",
       "category": "india",
-      "title": "Stock markets rebound sharply in early trade amid easing crude oil prices, foreign fund inflows",
-      "summary": "Market benchmark indices Sensex and Nifty rebounded in early trade on Wednesday, with the Sensex surging 565 points, amid foreign fund inflows and lower crude oil prices. The 30-share BSE Sensex jumped 564.86 points...",
+      "title": "Money Market Operations as on December 29, 2026",
+      "summary": "(Amount in ₹ crore, Rate in Per cent) Money Markets @ Volume (One Leg) Weighted Average Rate Range A. Overnight Segment (I+II+III+IV) 6,60,377.97 5.94 4.80-8.40 I. Call Money 15,970.49 5.99 4.80-6.10 II. Triparty...",
       "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/stock-markets-rebound-sharply-in-early-trade-amid-easing-crude-oil-prices-foreign-fund-inflows",
+      "sourceName": "RBI Press Releases",
+      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64284",
       "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T05:15:40.000Z",
+      "publishedAtIso": "2026-12-30T09:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-5b9480c8de",
+      "category": "india",
+      "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 30, 2026",
+      "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Wednesday, December 30, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day)...",
+      "keyTakeaways": [],
+      "sourceName": "RBI Press Releases",
+      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64283",
+      "publishedAt": "Dec 29, 2026",
+      "publishedAtIso": "2026-12-29T19:10:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
