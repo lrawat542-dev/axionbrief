@@ -1,8 +1,8 @@
 {
-  "editionId": "ec32b1a40bc3",
+  "editionId": "513c6ee8ddfa",
   "dateLabel": "Wednesday, December 30, 2026",
   "editionNumber": "Edition #364",
-  "updatedAt": "Updated 8:48 PM IST",
+  "updatedAt": "Updated 9:48 PM IST",
   "items": [
     {
       "id": "ai-0706c566f5",
@@ -195,13 +195,13 @@
       "weightage": "standard"
     },
     {
-      "id": "world-0057ef8442",
+      "id": "world-47aa49cbd5",
       "category": "world",
-      "title": "UN agencies assist 240 people rescued off southern Thailand amid trafficking concerns",
-      "summary": "Some 240 people who were recently found on several islands off southern Thailand amid concerns that some may have been trafficked are receiving support from two UN agencies.",
+      "title": "Ebola outbreak surpasses 14,000 cases and 7,000 deaths in DR Congo",
+      "summary": "More than 14,000 confirmed Ebola cases and 7,184 deaths have been recorded across eight provinces of the Democratic Republic of the Congo (DRC) since the latest outbreak of the virus according to the Congolese health...",
       "keyTakeaways": [],
       "sourceName": "UN News",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169089",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169090",
       "publishedAt": "Dec 30, 2026",
       "publishedAtIso": "2026-12-30T12:00:00.000Z",
       "readTime": "1 min read",
@@ -240,15 +240,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-09ab952004",
+      "id": "india-4b1b4bd140",
       "category": "india",
-      "title": "Human beings must remain more important than bots: IT Minister Ashwini Vaishnaw",
-      "summary": "The Ministry of Electronics and Information Technology (MeitY) has proposed measures to curb the harmful use of automated programmes, or bots, on digital platforms, including mandatory disclosure of bot-operated...",
+      "title": "Indigenous hydrogen train completes testing on Sonipat-Delhi section, awaits CRS inspection: Railways Minister Ashwini Vaishnaw",
+      "summary": "Testing of Indian Railways’ indigenous hydrogen-powered train has been completed on the Sonipat-Delhi section, and the train will commence operations on the Delhi-Jind route following an inspection by the...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/human-beings-must-remain-more-important-than-bots-it-minister-ashwini-vaishnaw",
+      "sourceUrl": "https://ddnews.gov.in/en/indigenous-hydrogen-train-completes-testing-on-sonipat-delhi-section-awaits-crs-inspection-railways-minister-ashwini-vaishnaw",
       "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T15:18:49.000Z",
+      "publishedAtIso": "2026-12-30T16:14:27.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
