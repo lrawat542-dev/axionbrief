@@ -1,8 +1,8 @@
 {
-  "editionId": "513c6ee8ddfa",
+  "editionId": "07e050081e7c",
   "dateLabel": "Wednesday, December 30, 2026",
   "editionNumber": "Edition #364",
-  "updatedAt": "Updated 9:48 PM IST",
+  "updatedAt": "Updated 10:46 PM IST",
   "items": [
     {
       "id": "ai-0706c566f5",
@@ -150,17 +150,18 @@
       "weightage": "standard"
     },
     {
-      "id": "space-3a51dac993",
+      "id": "space-9ff151d0f2",
       "category": "space",
-      "title": "Counting Down to 2027: Two",
-      "summary": "A plume of sediment swirls into the shape of the number “2” in Lake Skadar on the Balkan Peninsula.",
+      "title": "Snowy Chicago",
+      "summary": "A wintry landscape surrounds Chicago, Illinois, along the southern shoreline of Lake Michigan in this Dec. 16, 2026, photograph taken from the International Space Station as it orbited 259 miles above Earth. The...",
+      "author": "HQ Web Team",
       "licenseName": "US Public Domain",
       "keyTakeaways": [],
       "sourceName": "NASA",
-      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-two",
+      "sourceUrl": "https://www.nasa.gov/image-article/snowy-chicago",
       "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T05:00:00.000Z",
-      "readTime": "3 min read",
+      "publishedAtIso": "2026-12-30T16:33:12.000Z",
+      "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
@@ -240,15 +241,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-4b1b4bd140",
+      "id": "india-7f2183b62a",
       "category": "india",
-      "title": "Indigenous hydrogen train completes testing on Sonipat-Delhi section, awaits CRS inspection: Railways Minister Ashwini Vaishnaw",
-      "summary": "Testing of Indian Railways’ indigenous hydrogen-powered train has been completed on the Sonipat-Delhi section, and the train will commence operations on the Delhi-Jind route following an inspection by the...",
+      "title": "India Post records 16% revenue growth in FY26, expands digital and parcel services",
+      "summary": "The Department of Posts recorded revenue of ₹15,296 crore in the financial year 2025-26, registering a 16 per cent growth over the previous year, while expanding its express delivery, digital, financial and export...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/indigenous-hydrogen-train-completes-testing-on-sonipat-delhi-section-awaits-crs-inspection-railways-minister-ashwini-vaishnaw",
+      "sourceUrl": "https://ddnews.gov.in/en/india-post-records-16-revenue-growth-in-fy26-expands-digital-and-parcel-services",
       "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T16:14:27.000Z",
+      "publishedAtIso": "2026-12-30T16:52:39.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
