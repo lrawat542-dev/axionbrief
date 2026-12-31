@@ -1,5 +1,5 @@
 {
-  "editionId": "f3b93866dd96",
+  "editionId": "6c2011bcf322",
   "fullContents": {
     "cyber-7a6fc91346": [
       "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
@@ -42,6 +42,18 @@
       "The tanking test will include practicing terminal count, which is the final ten minutes of the countdown, bringing the core stage tanks to flight pressure and putting the redesigned quick disconnect interfaces through pressures and loads representative of a launch attempt. Engineers will measure leakage at the interfaces to verify it remains within allowable limits as the countdown continues to T-30 seconds, or the final 30 seconds before an actual launch would occur. At that point, the ground launch sequencer transitions to the automated launch sequencer, demonstrating the automated transition and putting the rocket and ground systems in a safe configuration.",
       "Following cutoff after T-30 seconds, teams recycle the clock to T-10 minutes to complete additional test objectives, including a quick disconnect pressurization test of the ground support cryogenic lines to evaluate a method for preventing contamination from entering. Teams also plan to gather data on the quick disconnects and propellant loading rates of the new interfaces, providing an opportunity to evaluate the performance of their redesign under operational conditions before they are used in future launch operations. Additionally, teams will practice some contingency operations, including scenarios that might require going to secondary or redundant systems.",
       "The countdown contains “L Minus” and “T Minus” times. “L minus” indicates how far the team is from liftoff in hours and minutes. “T minus” time is a sequence of events that are built into the launch countdown. Pauses in the countdown, or “holds,” are built into the countdown to allow the launch team to target a precise launch window, and to provide a cushion of time for certain tasks and procedures without impacting the overall schedule. During planned holds in the countdown process, the countdown clock is intentionally stopped and the T- time also stops. The L- time, however, continues to advance."
+    ],
+    "space-7a611ed434": [
+      "In recognition of outstanding technical leadership directing chemical, materials, and thermal assessments to advance cross-agency collaboration and decision-making.",
+      "In recognition of visionary leadership advancing NESC commercial parts assessments and recommendations, transforming NASA’s agency-wide parts acceptance methodology.",
+      "In recognition of outstanding leadership, innovation, and collaboration that advanced NESC capabilities, strengthened mission support, and accelerated critical technical progress.",
+      "In recognition of exemplary technical leadership of the Exploration Systems Modeling and Simulation Assessment in support of the Artemis Program.",
+      "In recognition of outstanding innovation in orbital decay analysis and development of tools that reduce uncertainty in reentry predictions.",
+      "In recognition of engineering excellence for modeling and evaluation of docking loads associated with Human Landing System low-g propellant motion.",
+      "In recognition of outstanding engineering rigor contributing to Commercial Crew’s VRIO Anomaly and vital support to the Science Mission Directorate SwiftLY Link Spacecraft.",
+      "In recognition of engineering excellence on the Exploration Systems Independent Modeling and Simulation Assessment, advancing multibody ascent, liftoff clearance, and peer training.",
+      "In recognition of advancing mission assessment efficiency, data-driven decision-making, disposal planning, and agency priorities through exceptional technical excellence.",
+      "In recognition of exceptional technical rigor in spacesuit abrasion and cut resistance testing; and successfully integrating NASA standards into ASTM specification."
     ],
     "world-3589ac8b3e": [
       "Covas do Barroso’s inhabitants found a way of raising awareness of their cause on social media",
