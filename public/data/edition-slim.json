@@ -1,8 +1,8 @@
 {
-  "editionId": "3682dd0f64ef",
+  "editionId": "fd88ea79bfd1",
   "dateLabel": "Friday, January 1, 2027",
   "editionNumber": "Edition #365",
-  "updatedAt": "Updated 2:03 AM IST",
+  "updatedAt": "Updated 3:00 AM IST",
   "items": [
     {
       "id": "ai-e1200f4444",
@@ -199,13 +199,13 @@
       "weightage": "standard"
     },
     {
-      "id": "world-69d91dd01d",
+      "id": "world-8bf1f959fb",
       "category": "world",
-      "title": "Gaza and West Bank: Palestinians still facing death and violence",
-      "summary": "The UN human rights office denounced on Thursday the ongoing killings, forced displacement and rights violations in the Occupied Palestinian Territory, covering war-ravaged Gaza and the restive West Bank.",
+      "title": "World News in Brief: Escalating violence in Sudan’s Gedaref state, ‘Gruesome killings’ in Mozambique, UN peacekeepers in Lebanon begin withdrawal",
+      "summary": "Escalating violence in Gedaref state, in the eastern part of Sudan, is taking a devastating toll on civilians and driving further displacement, the UN humanitarian coordination office, OCHA, said on Thursday.",
       "keyTakeaways": [],
       "sourceName": "UN News",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169096",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169098",
       "publishedAt": "Dec 31, 2026",
       "publishedAtIso": "2026-12-31T12:00:00.000Z",
       "readTime": "1 min read",
@@ -213,18 +213,18 @@
       "weightage": "standard"
     },
     {
-      "id": "world-4f59190671",
+      "id": "world-264e1fce06",
       "category": "world",
-      "title": "An uneasy calm inside the Cuban city of Matanzas after US attack",
-      "summary": "From quiet streets to hastily organized demonstrations, Matanzas offers a glimpse of Cuban society confronting the aftermath of a U.S. military attack",
-      "author": "Periodismo de Barrio",
+      "title": "Preserving the past, shaping the future: Narendra Raj Prasai’s journey through Nepali literature",
+      "summary": "This interview with Narendra Raj Prasai, a prominent Nepali writer, biographer, literary critic, and cultural organiser, explores why preserving Nepal’s literary heritage and promoting its international recognition...",
+      "author": "Sangita Swechcha",
       "licenseName": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "keyTakeaways": [],
       "sourceName": "Global Voices",
-      "sourceUrl": "https://globalvoices.org/2026/12/31/an-uneasy-calm-inside-the-cuban-city-of-matanzas-after-us-attack",
+      "sourceUrl": "https://globalvoices.org/2026/12/31/preserving-the-past-shaping-the-future-narendra-raj-prasais-journey-through-nepali-literature",
       "publishedAt": "Dec 31, 2026",
-      "publishedAtIso": "2026-12-31T06:09:33.000Z",
+      "publishedAtIso": "2026-12-31T20:36:11.000Z",
       "readTime": "2 min read",
       "impactLabel": "Global",
       "weightage": "standard"
