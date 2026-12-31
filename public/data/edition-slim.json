@@ -1,8 +1,8 @@
 {
-  "editionId": "80a6568ed0d1",
+  "editionId": "2ffcf3d214c3",
   "dateLabel": "Thursday, December 31, 2026",
   "editionNumber": "Edition #365",
-  "updatedAt": "Updated 12:27 PM IST",
+  "updatedAt": "Updated 1:38 PM IST",
   "items": [
     {
       "id": "ai-e1200f4444",
@@ -183,16 +183,18 @@
       "weightage": "standard"
     },
     {
-      "id": "space-31fa71f40d",
+      "id": "space-803ab0e095",
       "category": "space",
-      "title": "Six radar satellites join Italy’s IRIDE",
-      "summary": "Six Nimbus SAR satellites have joined the IRIDE constellation. The satellites were launched on Vega-C from Europe’s Spaceport in French Guiana.",
+      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+      "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s...",
+      "author": "Jet Propulsion Laboratory",
+      "licenseName": "US Public Domain",
       "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride",
-      "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T12:30:00.000Z",
-      "readTime": "1 min read",
+      "sourceName": "NASA JPL",
+      "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T17:00:09.000Z",
+      "readTime": "2 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
@@ -242,15 +244,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-9683344017",
+      "id": "india-e7b79f1338",
       "category": "india",
-      "title": "Centre directs states to intensify drug inspections, reiterates ban on online sale of NDPS medicines",
-      "summary": "The Union Ministry of Health and Family Welfare (MoHFW) has directed States and Union Territories to intensify inspections of pharmaceutical manufacturers, wholesalers, retailers, pharmacies and hospitals to prevent...",
+      "title": "Centre proposes three-tier online grievance system, stronger safeguards against cyberstalking and online harassment",
+      "summary": "The Centre has proposed a comprehensive framework to strengthen online safety in India, with a focus on tackling cyberstalking, online harassment, deepfakes and other digital harms, improving child protection and...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/centre-directs-states-to-intensify-drug-inspections-reiterates-ban-on-online-sale-of-ndps-medicines",
+      "sourceUrl": "https://ddnews.gov.in/en/centre-proposes-three-tier-online-grievance-system-stronger-safeguards-against-cyberstalking-and-online-harassment",
       "publishedAt": "Dec 31, 2026",
-      "publishedAtIso": "2026-12-31T06:54:54.000Z",
+      "publishedAtIso": "2026-12-31T07:34:19.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
