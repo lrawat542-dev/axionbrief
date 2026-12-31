@@ -1,8 +1,8 @@
 {
-  "editionId": "d83b065c56bd",
+  "editionId": "3a6370b3c0ef",
   "dateLabel": "Thursday, December 31, 2026",
   "editionNumber": "Edition #365",
-  "updatedAt": "Updated 4:43 PM IST",
+  "updatedAt": "Updated 5:38 PM IST",
   "items": [
     {
       "id": "ai-e1200f4444",
@@ -63,8 +63,7 @@
       "publishedAtIso": "2026-12-30T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Lead Story",
-      "weightage": "high",
-      "pinnedUntil": "2026-12-31T12:00:00.000Z",
+      "weightage": "standard",
       "featured": true
     },
     {
@@ -244,15 +243,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-4ab5376c68",
+      "id": "india-1be6277796",
       "category": "india",
-      "title": "From Voice Cloning to Digital Arrest: Tackling AI-Driven Cyber Fraud",
-      "summary": "Artificial intelligence is making cyber fraud more sophisticated, allowing criminals to create convincing fake voices, videos and digital identities to deceive people. From impersonating family members and government...",
+      "title": "Rajnath Singh highlights Defence Ministry’s role in poverty reduction, employment generation",
+      "summary": "Defence Minister Rajnath Singh on Thursday highlighted the Ministry of Defence’s contribution to poverty alleviation, employment generation and socio-economic development, stating that national security and...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/from-voice-cloning-to-digital-arrest-tackling-ai-driven-cyber-fraud",
+      "sourceUrl": "https://ddnews.gov.in/en/rajnath-singh-highlights-defence-ministrys-role-in-poverty-reduction-employment-generation",
       "publishedAt": "Dec 31, 2026",
-      "publishedAtIso": "2026-12-31T11:12:46.000Z",
+      "publishedAtIso": "2026-12-31T11:39:44.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
