@@ -1,8 +1,8 @@
 {
-  "editionId": "cfd2d41c3488",
+  "editionId": "979ba3ed5166",
   "dateLabel": "Thursday, December 31, 2026",
   "editionNumber": "Edition #365",
-  "updatedAt": "Updated 8:18 PM IST",
+  "updatedAt": "Updated 9:12 PM IST",
   "items": [
     {
       "id": "ai-e1200f4444",
@@ -212,6 +212,23 @@
       "weightage": "standard"
     },
     {
+      "id": "world-4f59190671",
+      "category": "world",
+      "title": "An uneasy calm inside the Cuban city of Matanzas after US attack",
+      "summary": "From quiet streets to hastily organized demonstrations, Matanzas offers a glimpse of Cuban society confronting the aftermath of a U.S. military attack",
+      "author": "Periodismo de Barrio",
+      "licenseName": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "keyTakeaways": [],
+      "sourceName": "Global Voices",
+      "sourceUrl": "https://globalvoices.org/2026/12/31/an-uneasy-calm-inside-the-cuban-city-of-matanzas-after-us-attack",
+      "publishedAt": "Dec 31, 2026",
+      "publishedAtIso": "2026-12-31T06:09:33.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "Global",
+      "weightage": "standard"
+    },
+    {
       "id": "world-7fe6cec9ec",
       "category": "world",
       "title": "UN chief lays wreath in honour of fallen UN personnel and bids farewell to staff at the close of his tenure",
@@ -221,20 +238,6 @@
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169091",
       "publishedAt": "Dec 30, 2026",
       "publishedAtIso": "2026-12-30T12:00:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Global",
-      "weightage": "standard"
-    },
-    {
-      "id": "world-c3a78f1419",
-      "category": "world",
-      "title": "General Assembly adopts trimmed $3.39 billion budget for 2027",
-      "summary": "Amid continued reform efforts and financial constraints, the UN General Assembly adopted late Wednesday night a trimmed $3.39 billion budget for 2027 after its budget committee reached consensus following many late...",
-      "keyTakeaways": [],
-      "sourceName": "UN News",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169093",
-      "publishedAt": "Dec 31, 2026",
-      "publishedAtIso": "2026-12-31T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
       "weightage": "standard"
@@ -254,6 +257,23 @@
       "weightage": "standard"
     },
     {
+      "id": "india-4c6846bb59",
+      "category": "india",
+      "title": "Tirudui ped: A bamboo voice that carries a community in India",
+      "summary": "The Tirudui ped is a small bamboo wind instrument of the Sora people in southern Odisha. It calls farmers to the fields besides playing music, as documented by Wikimedia Commons.",
+      "author": "Guest Contributor",
+      "licenseName": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "keyTakeaways": [],
+      "sourceName": "Global Voices India",
+      "sourceUrl": "https://globalvoices.org/2026/12/25/tirudui-ped-a-bamboo-voice-that-carries-a-community",
+      "publishedAt": "Dec 25, 2026",
+      "publishedAtIso": "2026-12-25T00:00:00.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
       "id": "india-ecb85c6df2",
       "category": "india",
       "title": "Year Ender: MCA advances corporate governance, insolvency reforms and investor protection in 2026",
@@ -263,20 +283,6 @@
       "sourceUrl": "https://ddnews.gov.in/en/year-ender-mca-advances-corporate-governance-insolvency-reforms-and-investor-protection-in-2026",
       "publishedAt": "Dec 31, 2026",
       "publishedAtIso": "2026-12-31T13:33:04.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-24e82c8acd",
-      "category": "india",
-      "title": "Kolkata Metro to run extended services on New Year’s Eve",
-      "summary": "Kolkata Metro will operate extended late-night services on the Blue and Green lines on Wednesday to facilitate passengers travelling on New Year’s Eve, an official statement said. On the Blue Line, the number of...",
-      "keyTakeaways": [],
-      "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/kolkata-metro-to-run-extended-services-on-new-years-eve",
-      "publishedAt": "Dec 31, 2026",
-      "publishedAtIso": "2026-12-31T14:06:01.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
