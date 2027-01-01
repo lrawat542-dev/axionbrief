@@ -1,8 +1,8 @@
 {
-  "editionId": "d79d2816bf16",
+  "editionId": "4cdd5af5b0a7",
   "dateLabel": "Friday, January 1, 2027",
   "editionNumber": "Edition #1",
-  "updatedAt": "Updated 12:29 PM IST",
+  "updatedAt": "Updated 1:43 PM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -213,18 +213,18 @@
       "weightage": "standard"
     },
     {
-      "id": "world-264e1fce06",
+      "id": "world-bd9a39d2c8",
       "category": "world",
-      "title": "Preserving the past, shaping the future: Narendra Raj Prasai’s journey through Nepali literature",
-      "summary": "This interview with Narendra Raj Prasai, a prominent Nepali writer, biographer, literary critic, and cultural organiser, explores why preserving Nepal’s literary heritage and promoting its international recognition...",
-      "author": "Sangita Swechcha",
+      "title": "Women in North Macedonia demand justice as femicides expose institutional failures",
+      "summary": "After seven femicides in 2026, a protest movement in North Macedonia demands justice, accountability and stronger protections against gender-based violence. But as demonstrations grow, controversial amendments...",
+      "author": "Kristina Hadzi-Vasileva",
       "licenseName": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "keyTakeaways": [],
       "sourceName": "Global Voices",
-      "sourceUrl": "https://globalvoices.org/2026/12/31/preserving-the-past-shaping-the-future-narendra-raj-prasais-journey-through-nepali-literature",
-      "publishedAt": "Dec 31, 2026",
-      "publishedAtIso": "2026-12-31T20:36:11.000Z",
+      "sourceUrl": "https://globalvoices.org/2027/01/01/women-in-north-macedonia-demand-justice-as-femicides-expose-institutional-failures",
+      "publishedAt": "Jan 1, 2027",
+      "publishedAtIso": "2027-01-01T08:04:41.000Z",
       "readTime": "2 min read",
       "impactLabel": "Global",
       "weightage": "standard"
@@ -244,15 +244,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-e2ac549e88",
+      "id": "india-1c96c249ad",
       "category": "india",
-      "title": "Risk-Based AI Regulation: Why Different AI Systems May Need Different Rules",
-      "summary": "Artificial intelligence is increasingly shaping how people communicate, access information and use digital services. However, the risks associated with AI-generated content are not uniform. While some applications...",
+      "title": "2027: A Year of Hope, Skills and Possibilities",
+      "summary": "The arrival of a new year offers something more valuable than the customary celebrations. It gives us an opportunity to take stock of where we stand and consider where we intend to go. The transition from one year to...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/risk-based-ai-regulation-why-different-ai-systems-may-need-different-rules",
+      "sourceUrl": "https://ddnews.gov.in/en/2027-a-year-of-hope-skills-and-possibilities",
       "publishedAt": "Jan 1, 2027",
-      "publishedAtIso": "2027-01-01T06:27:19.000Z",
+      "publishedAtIso": "2027-01-01T07:19:50.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
@@ -272,15 +272,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-2c3fb69687",
+      "id": "india-e2ac549e88",
       "category": "india",
-      "title": "Does India Need a Dedicated Law to Regulate Artificial Intelligence?",
-      "summary": "India is considering whether its existing laws are sufficient to address the risks posed by artificial intelligence (AI), or whether the country needs a dedicated legal framework to regulate the technology. The...",
+      "title": "Risk-Based AI Regulation: Why Different AI Systems May Need Different Rules",
+      "summary": "Artificial intelligence is increasingly shaping how people communicate, access information and use digital services. However, the risks associated with AI-generated content are not uniform. While some applications...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/does-india-need-a-dedicated-law-to-regulate-artificial-intelligence",
+      "sourceUrl": "https://ddnews.gov.in/en/risk-based-ai-regulation-why-different-ai-systems-may-need-different-rules",
       "publishedAt": "Jan 1, 2027",
-      "publishedAtIso": "2027-01-01T06:10:54.000Z",
+      "publishedAtIso": "2027-01-01T06:27:19.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
