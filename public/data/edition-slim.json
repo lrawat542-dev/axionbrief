@@ -1,8 +1,8 @@
 {
-  "editionId": "c5ce7952dc73",
+  "editionId": "d79d2816bf16",
   "dateLabel": "Friday, January 1, 2027",
   "editionNumber": "Edition #1",
-  "updatedAt": "Updated 11:22 AM IST",
+  "updatedAt": "Updated 12:29 PM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -168,18 +168,17 @@
       "pinnedUntil": "2027-01-01T15:38:20.000Z"
     },
     {
-      "id": "space-af33bf8fe5",
+      "id": "space-cea1751e1e",
       "category": "space",
-      "title": "NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act",
-      "summary": "On Dec. 30 President Donald J. Trump signed the bipartisan NASA Authorization Act of 2026 into law, providing legislative direction and authorizing funding levels for the agency for fiscal year 2027. The legislation...",
-      "author": "Jennifer M. Dooren",
+      "title": "2027 and Still Counting",
+      "summary": "Cyclones, rock, sediment, and snow spell out the new year, which brings a few milestone numbers of its own.",
       "licenseName": "US Public Domain",
       "keyTakeaways": [],
       "sourceName": "NASA",
-      "sourceUrl": "https://www.nasa.gov/news-release/nasa",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting",
       "publishedAt": "Jan 1, 2027",
-      "publishedAtIso": "2027-01-01T03:02:03.000Z",
-      "readTime": "2 min read",
+      "publishedAtIso": "2027-01-01T05:00:00.000Z",
+      "readTime": "3 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
@@ -245,15 +244,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-1307a1dea4",
+      "id": "india-e2ac549e88",
       "category": "india",
-      "title": "OMCs cut ATF price by Rs 19.68 per litre; LPG and retail fuel rates unchanged",
-      "summary": "State-owned oil marketing companies (OMCs) reduced aviation turbine fuel (ATF) prices by Rs 19.68 per litre on Friday, which is the second consecutive monthly cut that provides relief to airlines as international...",
+      "title": "Risk-Based AI Regulation: Why Different AI Systems May Need Different Rules",
+      "summary": "Artificial intelligence is increasingly shaping how people communicate, access information and use digital services. However, the risks associated with AI-generated content are not uniform. While some applications...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/omcs-cut-atf-price-by-rs-19-68-per-litre-lpg-and-retail-fuel-rates-unchanged",
+      "sourceUrl": "https://ddnews.gov.in/en/risk-based-ai-regulation-why-different-ai-systems-may-need-different-rules",
       "publishedAt": "Jan 1, 2027",
-      "publishedAtIso": "2027-01-01T05:30:47.000Z",
+      "publishedAtIso": "2027-01-01T06:27:19.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
@@ -273,15 +272,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-d694ea588e",
+      "id": "india-2c3fb69687",
       "category": "india",
-      "title": "New law in 2027 to hardwire online safety, make platforms legally accountable for digital harms: Ashwini Vaishnaw",
-      "summary": "A new law will soon come into force, placing virtually all responsibility on internet platforms to speedily act on citizens’ complaints about online harms such as digital arrest, deepfakes, child abuse and...",
+      "title": "Does India Need a Dedicated Law to Regulate Artificial Intelligence?",
+      "summary": "India is considering whether its existing laws are sufficient to address the risks posed by artificial intelligence (AI), or whether the country needs a dedicated legal framework to regulate the technology. The...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/new-law-in-2027-to-hardwire-online-safety-make-platforms-legally-accountable-for-digital-harms-ashwini-vaishnaw",
+      "sourceUrl": "https://ddnews.gov.in/en/does-india-need-a-dedicated-law-to-regulate-artificial-intelligence",
       "publishedAt": "Jan 1, 2027",
-      "publishedAtIso": "2027-01-01T05:24:11.000Z",
+      "publishedAtIso": "2027-01-01T06:10:54.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
