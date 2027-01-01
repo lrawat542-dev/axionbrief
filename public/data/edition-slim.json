@@ -1,8 +1,8 @@
 {
-  "editionId": "6baf2b559de8",
+  "editionId": "277f96f8bed2",
   "dateLabel": "Friday, January 1, 2027",
-  "editionNumber": "Edition #365",
-  "updatedAt": "Updated 4:59 AM IST",
+  "editionNumber": "Edition #1",
+  "updatedAt": "Updated 7:14 AM IST",
   "items": [
     {
       "id": "ai-e1200f4444",
@@ -213,23 +213,6 @@
       "weightage": "standard"
     },
     {
-      "id": "world-264e1fce06",
-      "category": "world",
-      "title": "Preserving the past, shaping the future: Narendra Raj Prasai’s journey through Nepali literature",
-      "summary": "This interview with Narendra Raj Prasai, a prominent Nepali writer, biographer, literary critic, and cultural organiser, explores why preserving Nepal’s literary heritage and promoting its international recognition...",
-      "author": "Sangita Swechcha",
-      "licenseName": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "keyTakeaways": [],
-      "sourceName": "Global Voices",
-      "sourceUrl": "https://globalvoices.org/2026/12/31/preserving-the-past-shaping-the-future-narendra-raj-prasais-journey-through-nepali-literature",
-      "publishedAt": "Dec 31, 2026",
-      "publishedAtIso": "2026-12-31T20:36:11.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Global",
-      "weightage": "standard"
-    },
-    {
       "id": "world-7fe6cec9ec",
       "category": "world",
       "title": "UN chief lays wreath in honour of fallen UN personnel and bids farewell to staff at the close of his tenure",
@@ -239,6 +222,20 @@
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169091",
       "publishedAt": "Dec 30, 2026",
       "publishedAtIso": "2026-12-30T12:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Global",
+      "weightage": "standard"
+    },
+    {
+      "id": "world-69d91dd01d",
+      "category": "world",
+      "title": "Gaza and West Bank: Palestinians still facing death and violence",
+      "summary": "The UN human rights office denounced on Thursday the ongoing killings, forced displacement and rights violations in the Occupied Palestinian Territory, covering war-ravaged Gaza and the restive West Bank.",
+      "keyTakeaways": [],
+      "sourceName": "UN News",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169096",
+      "publishedAt": "Dec 31, 2026",
+      "publishedAtIso": "2026-12-31T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
       "weightage": "standard"
@@ -258,23 +255,6 @@
       "weightage": "standard"
     },
     {
-      "id": "india-4c6846bb59",
-      "category": "india",
-      "title": "Tirudui ped: A bamboo voice that carries a community in India",
-      "summary": "The Tirudui ped is a small bamboo wind instrument of the Sora people in southern Odisha. It calls farmers to the fields besides playing music, as documented by Wikimedia Commons.",
-      "author": "Guest Contributor",
-      "licenseName": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "keyTakeaways": [],
-      "sourceName": "Global Voices India",
-      "sourceUrl": "https://globalvoices.org/2026/12/25/tirudui-ped-a-bamboo-voice-that-carries-a-community",
-      "publishedAt": "Dec 25, 2026",
-      "publishedAtIso": "2026-12-25T00:00:00.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
       "id": "india-ecb85c6df2",
       "category": "india",
       "title": "Year Ender: MCA advances corporate governance, insolvency reforms and investor protection in 2026",
@@ -284,6 +264,20 @@
       "sourceUrl": "https://ddnews.gov.in/en/year-ender-mca-advances-corporate-governance-insolvency-reforms-and-investor-protection-in-2026",
       "publishedAt": "Dec 31, 2026",
       "publishedAtIso": "2026-12-31T13:33:04.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-098ffcb42a",
+      "category": "india",
+      "title": "India welcomes 2027: Celebrations across nation as India celebrates New Year",
+      "summary": "Celebrations erupted across India as people welcomed the New Year 2027, marking the beginning of the year with festivities and gatherings across the country. People gather at India Gate and Kartavya Path on New...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/india-welcomes-2027-celebrations-across-nation-as-india-celebrates-new-year",
+      "publishedAt": "Dec 31, 2026",
+      "publishedAtIso": "2026-12-31T18:52:53.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
