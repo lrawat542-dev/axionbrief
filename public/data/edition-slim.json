@@ -1,8 +1,8 @@
 {
-  "editionId": "dc43a712b997",
+  "editionId": "93f09b20a87c",
   "dateLabel": "Friday, January 1, 2027",
   "editionNumber": "Edition #1",
-  "updatedAt": "Updated 7:56 PM IST",
+  "updatedAt": "Updated 9:45 PM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -150,23 +150,6 @@
       "weightage": "standard"
     },
     {
-      "id": "space-b34eb7acdb",
-      "category": "space",
-      "title": "Artemis III SLS Short Stack Rolls Out",
-      "summary": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out of the Vehicle Assembly Building to Launch Complex 39B at NASA’s Kennedy Space...",
-      "author": "HQ Web Team",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "NASA",
-      "sourceUrl": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out",
-      "publishedAt": "Dec 31, 2026",
-      "publishedAtIso": "2026-12-31T15:38:20.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "high",
-      "pinnedUntil": "2027-01-01T15:38:20.000Z"
-    },
-    {
       "id": "space-cea1751e1e",
       "category": "space",
       "title": "2027 and Still Counting",
@@ -194,6 +177,20 @@
       "publishedAt": "Dec 23, 2026",
       "publishedAtIso": "2026-12-23T17:00:09.000Z",
       "readTime": "2 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-71bc1748f5",
+      "category": "space",
+      "title": "Hera’s underlit view of rocky asteroids",
+      "summary": "This latest image from the European Space Agency’s Hera mission for planetary defence flips the standard view of its target Didymos and Dimorphos asteroids: underlighting from the Sun exaggerates every bump and...",
+      "keyTakeaways": [],
+      "sourceName": "ESA",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-underlit-view-of-rocky-asteroids",
+      "publishedAt": "Dec 31, 2026",
+      "publishedAtIso": "2026-12-31T13:54:01.000Z",
+      "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
