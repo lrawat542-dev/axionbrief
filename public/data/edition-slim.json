@@ -1,8 +1,8 @@
 {
-  "editionId": "09d75739196e",
+  "editionId": "b61d2e3a924c",
   "dateLabel": "Friday, January 1, 2027",
   "editionNumber": "Edition #1",
-  "updatedAt": "Updated 9:20 AM IST",
+  "updatedAt": "Updated 10:23 AM IST",
   "items": [
     {
       "id": "ai-e1200f4444",
@@ -168,22 +168,6 @@
       "pinnedUntil": "2027-01-01T15:38:20.000Z"
     },
     {
-      "id": "space-af33bf8fe5",
-      "category": "space",
-      "title": "NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act",
-      "summary": "On Dec. 30 President Donald J. Trump signed the bipartisan NASA Authorization Act of 2026 into law, providing legislative direction and authorizing funding levels for the agency for fiscal year 2027. The legislation...",
-      "author": "Jennifer M. Dooren",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "NASA",
-      "sourceUrl": "https://www.nasa.gov/news-release/nasa",
-      "publishedAt": "Jan 1, 2027",
-      "publishedAtIso": "2027-01-01T03:02:03.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
       "id": "space-803ab0e095",
       "category": "space",
       "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
@@ -196,6 +180,20 @@
       "publishedAt": "Dec 23, 2026",
       "publishedAtIso": "2026-12-23T17:00:09.000Z",
       "readTime": "2 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-71bc1748f5",
+      "category": "space",
+      "title": "Hera’s underlit view of rocky asteroids",
+      "summary": "This latest image from the European Space Agency’s Hera mission for planetary defence flips the standard view of its target Didymos and Dimorphos asteroids: underlighting from the Sun exaggerates every bump and...",
+      "keyTakeaways": [],
+      "sourceName": "ESA",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-underlit-view-of-rocky-asteroids",
+      "publishedAt": "Dec 31, 2026",
+      "publishedAtIso": "2026-12-31T13:54:01.000Z",
+      "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
@@ -214,23 +212,6 @@
       "weightage": "standard"
     },
     {
-      "id": "world-264e1fce06",
-      "category": "world",
-      "title": "Preserving the past, shaping the future: Narendra Raj Prasai’s journey through Nepali literature",
-      "summary": "This interview with Narendra Raj Prasai, a prominent Nepali writer, biographer, literary critic, and cultural organiser, explores why preserving Nepal’s literary heritage and promoting its international recognition...",
-      "author": "Sangita Swechcha",
-      "licenseName": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "keyTakeaways": [],
-      "sourceName": "Global Voices",
-      "sourceUrl": "https://globalvoices.org/2026/12/31/preserving-the-past-shaping-the-future-narendra-raj-prasais-journey-through-nepali-literature",
-      "publishedAt": "Dec 31, 2026",
-      "publishedAtIso": "2026-12-31T20:36:11.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Global",
-      "weightage": "standard"
-    },
-    {
       "id": "world-7fe6cec9ec",
       "category": "world",
       "title": "UN chief lays wreath in honour of fallen UN personnel and bids farewell to staff at the close of his tenure",
@@ -245,6 +226,48 @@
       "weightage": "standard"
     },
     {
+      "id": "world-69d91dd01d",
+      "category": "world",
+      "title": "Gaza and West Bank: Palestinians still facing death and violence",
+      "summary": "The UN human rights office denounced on Thursday the ongoing killings, forced displacement and rights violations in the Occupied Palestinian Territory, covering war-ravaged Gaza and the restive West Bank.",
+      "keyTakeaways": [],
+      "sourceName": "UN News",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169096",
+      "publishedAt": "Dec 31, 2026",
+      "publishedAtIso": "2026-12-31T12:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Global",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-9782aea812",
+      "category": "india",
+      "title": "Defence Ministry’s 2026 review highlights record production, exports, Rs 7.85 lakh crore budget",
+      "summary": "India’s defence production and exports touched record highs of Rs 1.78 lakh crore and Rs 38,424 crore, respectively, in the financial year 2025-26, while the Defence Acquisition Council (DAC) accorded Acceptance of...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/defence-ministrys-2026-review-highlights-record-production-exports-rs-7-85-lakh-crore-budget",
+      "publishedAt": "Jan 1, 2027",
+      "publishedAtIso": "2027-01-01T04:18:41.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-94aa4ac347",
+      "category": "india",
+      "title": "Dollar posts best year in a decade",
+      "summary": "The US dollar posted its best year in over a decade on Thursday as traders evaluated how many times the Federal Reserve is likely to hike rates next year, with trading volumes thin ahead of Friday’s New Year’s Day...",
+      "keyTakeaways": [],
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/dollar-posts-best-year-in-a-decade",
+      "publishedAt": "Jan 1, 2027",
+      "publishedAtIso": "2027-01-01T04:25:15.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
       "id": "india-37119a620a",
       "category": "india",
       "title": "President gives assent to National Anti-Doping (Amendment) Bill; supply of PEDs criminalised",
@@ -254,34 +277,6 @@
       "sourceUrl": "https://ddnews.gov.in/en/president-gives-assent-to-national-anti-doping-amendment-bill-supply-of-peds-criminalised",
       "publishedAt": "Jan 1, 2027",
       "publishedAtIso": "2027-01-01T03:48:47.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-ecb85c6df2",
-      "category": "india",
-      "title": "Year Ender: MCA advances corporate governance, insolvency reforms and investor protection in 2026",
-      "summary": "The Ministry of Corporate Affairs (MCA) undertook a series of regulatory, institutional and compliance reforms in 2026 aimed at improving the ease of doing business, strengthening corporate governance, accelerating...",
-      "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/year-ender-mca-advances-corporate-governance-insolvency-reforms-and-investor-protection-in-2026",
-      "publishedAt": "Dec 31, 2026",
-      "publishedAtIso": "2026-12-31T13:33:04.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-609bc52759",
-      "category": "india",
-      "title": "‘Wishing you all a happy 2027’: PM Modi extends New Year greetings, prays for happiness, good health",
-      "summary": "Prime Minister Narendra Modi on Friday extended New Year greetings to the people as India welcomed 2027, wishing everyone happiness, success and good health in the year ahead. The Prime Minister also shared a...",
-      "keyTakeaways": [],
-      "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/wishing-you-all-a-happy-2027-pm-modi-extends-new-year-greetings-prays-for-happiness-good-health",
-      "publishedAt": "Jan 1, 2027",
-      "publishedAtIso": "2027-01-01T03:20:12.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
