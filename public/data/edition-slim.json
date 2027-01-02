@@ -1,8 +1,8 @@
 {
-  "editionId": "092cd7357e30",
+  "editionId": "d226ca7669e8",
   "dateLabel": "Saturday, January 2, 2027",
   "editionNumber": "Edition #2",
-  "updatedAt": "Updated 7:11 PM IST",
+  "updatedAt": "Updated 8:00 PM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -195,15 +195,15 @@
       "weightage": "standard"
     },
     {
-      "id": "world-fdfdde4bb5",
+      "id": "world-1df44c824d",
       "category": "world",
-      "title": "The tour guides who open the UN’s doors to the world",
-      "summary": "In 1962, a visitor to the UN Headquarters named Ray sent a postcard from New York to Freddie Harrington in Massachusetts, writing “This is the United Nations, where people from all over the world come together to...",
+      "title": "Ghana’s unwanted textiles find new life as acoustic panels and speakers",
+      "summary": "In Ghana, textiles that are not selling are being turned into acoustic panels and speakers, showing how this West African country’s mounting clothing waste can become a resource.",
       "keyTakeaways": [],
       "sourceName": "UN News",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2027/01/1169095",
-      "publishedAt": "Jan 1, 2027",
-      "publishedAtIso": "2027-01-01T12:00:00.000Z",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2027/01/1169097",
+      "publishedAt": "Jan 2, 2027",
+      "publishedAtIso": "2027-01-02T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
       "weightage": "standard"
@@ -223,15 +223,15 @@
       "weightage": "standard"
     },
     {
-      "id": "world-69d91dd01d",
+      "id": "world-e67ecbb83c",
       "category": "world",
-      "title": "Gaza and West Bank: Palestinians still facing death and violence",
-      "summary": "The UN human rights office denounced on Thursday the ongoing killings, forced displacement and rights violations in the Occupied Palestinian Territory, covering war-ravaged Gaza and the restive West Bank.",
+      "title": "DR Congo: UN chief urges all sides to honour one-month ‘humanitarian pause’",
+      "summary": "The UN’s new Caretaker Secretary-General, Catherine Pollard, on Friday welcomed a one-month “humanitarian pause” in fighting in the Democratic Republic of the Congo (DRC), urging the warring parties and their allies...",
       "keyTakeaways": [],
       "sourceName": "UN News",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169096",
-      "publishedAt": "Dec 31, 2026",
-      "publishedAtIso": "2026-12-31T12:00:00.000Z",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2027/01/1169099",
+      "publishedAt": "Jan 1, 2027",
+      "publishedAtIso": "2027-01-01T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
       "weightage": "standard"
