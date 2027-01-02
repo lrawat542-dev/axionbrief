@@ -1,8 +1,8 @@
 {
-  "editionId": "9ff900a479e6",
+  "editionId": "0ef9223d9eff",
   "dateLabel": "Saturday, January 2, 2027",
-  "editionNumber": "Edition #1",
-  "updatedAt": "Updated 4:33 AM IST",
+  "editionNumber": "Edition #2",
+  "updatedAt": "Updated 9:10 AM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -240,15 +240,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-242071d143",
+      "id": "india-a87213684b",
       "category": "india",
-      "title": "PM Modi thanks Bangladesh PM Tarique Rahman for New Year greetings, calls for stronger bilateral ties",
-      "summary": "Prime Minister Narendra Modi on Friday thanked Bangladesh Prime Minister Tarique Rahman for his New Year greetings and extended wishes to him and the people of Bangladesh. Highlighting the deep-rooted historical and...",
+      "title": "PM Modi to distribute over 71,000 appointment letters at 21st Rozgar Mela today",
+      "summary": "Prime Minister Narendra Modi will distribute more than 71,000 appointment letters to newly recruited candidates at the 21st Rozgar Mela today. The programme will be held at 11 AM through video conferencing, during...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-thanks-bangladesh-pm-tarique-rahman-for-new-year-greetings-calls-for-stronger-bilateral-ties",
-      "publishedAt": "Jan 1, 2027",
-      "publishedAtIso": "2027-01-01T14:06:56.000Z",
+      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-to-distribute-over-71000-appointment-letters-at-21st-rozgar-mela-today",
+      "publishedAt": "Jan 2, 2027",
+      "publishedAtIso": "2027-01-02T03:25:29.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
@@ -268,15 +268,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-8aed03492d",
+      "id": "india-242071d143",
       "category": "india",
-      "title": "Gross GST collection jumps 24% to over Rs 2.16 lakh cr in Dec on strong domestic demand",
-      "summary": "Gross GST collection rose 24 per cent to over Rs 2.16 lakh crore in December on buoyant domestic transactions and imports, according to government data released on Friday. The amount includes revenues from domestic...",
+      "title": "PM Modi thanks Bangladesh PM Tarique Rahman for New Year greetings, calls for stronger bilateral ties",
+      "summary": "Prime Minister Narendra Modi on Friday thanked Bangladesh Prime Minister Tarique Rahman for his New Year greetings and extended wishes to him and the people of Bangladesh. Highlighting the deep-rooted historical and...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/gross-gst-collection-jumps-24-to-over-rs-2-16-lakh-cr-in-dec-on-strong-domestic-demand",
+      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-thanks-bangladesh-pm-tarique-rahman-for-new-year-greetings-calls-for-stronger-bilateral-ties",
       "publishedAt": "Jan 1, 2027",
-      "publishedAtIso": "2027-01-01T13:36:34.000Z",
+      "publishedAtIso": "2027-01-01T14:06:56.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
