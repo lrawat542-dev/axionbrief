@@ -1,8 +1,8 @@
 {
-  "editionId": "312d26ffa762",
+  "editionId": "092cd7357e30",
   "dateLabel": "Saturday, January 2, 2027",
   "editionNumber": "Edition #2",
-  "updatedAt": "Updated 6:14 PM IST",
+  "updatedAt": "Updated 7:11 PM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -209,23 +209,6 @@
       "weightage": "standard"
     },
     {
-      "id": "world-d03c1cc617",
-      "category": "world",
-      "title": "‘If we lose humanity, we are done’: The militarization of tech in the age of AI",
-      "summary": "Technology can only support peace when governance is inclusive and when it reflects the languages, experiences, and realities of the people who use it.",
-      "author": "Forus",
-      "licenseName": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "keyTakeaways": [],
-      "sourceName": "Global Voices",
-      "sourceUrl": "https://globalvoices.org/2027/01/02/if-we-lose-humanity-we-are-done-the-militarization-of-tech-in-the-age-of-ai",
-      "publishedAt": "Jan 2, 2027",
-      "publishedAtIso": "2027-01-02T06:59:22.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Global",
-      "weightage": "standard"
-    },
-    {
       "id": "world-8bf1f959fb",
       "category": "world",
       "title": "World News in Brief: Escalating violence in Sudan’s Gedaref state, ‘Gruesome killings’ in Mozambique, UN peacekeepers in Lebanon begin withdrawal",
@@ -233,6 +216,20 @@
       "keyTakeaways": [],
       "sourceName": "UN Peace & Security",
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169098",
+      "publishedAt": "Dec 31, 2026",
+      "publishedAtIso": "2026-12-31T12:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Global",
+      "weightage": "standard"
+    },
+    {
+      "id": "world-69d91dd01d",
+      "category": "world",
+      "title": "Gaza and West Bank: Palestinians still facing death and violence",
+      "summary": "The UN human rights office denounced on Thursday the ongoing killings, forced displacement and rights violations in the Occupied Palestinian Territory, covering war-ravaged Gaza and the restive West Bank.",
+      "keyTakeaways": [],
+      "sourceName": "UN News",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169096",
       "publishedAt": "Dec 31, 2026",
       "publishedAtIso": "2026-12-31T12:00:00.000Z",
       "readTime": "1 min read",
