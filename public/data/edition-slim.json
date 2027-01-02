@@ -1,8 +1,8 @@
 {
-  "editionId": "f701bc8c2339",
+  "editionId": "fa04e2adcd1b",
   "dateLabel": "Saturday, January 2, 2027",
   "editionNumber": "Edition #2",
-  "updatedAt": "Updated 9:29 PM IST",
+  "updatedAt": "Updated 10:07 PM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -195,18 +195,19 @@
       "weightage": "standard"
     },
     {
-      "id": "world-1df44c824d",
+      "id": "world-3b10659d8e",
       "category": "world",
-      "title": "Ghana’s unwanted textiles find new life as acoustic panels and speakers",
-      "summary": "In Ghana, textiles that are not selling are being turned into acoustic panels and speakers, showing how this West African country’s mounting clothing waste can become a resource.",
+      "title": "Iran: Civilians face ‘further death, destruction and suffering’ as war reignites, warns Türk",
+      "summary": "Civilians across the Middle East face more death and destruction “on a shocking scale” following renewed US and Israeli strikes on Iran and retaliatory strikes by Tehran, the UN human rights chief warned on Saturday...",
       "keyTakeaways": [],
       "sourceName": "UN News",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2027/01/1169097",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2027/01/1169100",
       "publishedAt": "Jan 2, 2027",
       "publishedAtIso": "2027-01-02T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
-      "weightage": "standard"
+      "weightage": "high",
+      "pinnedUntil": "2027-01-03T12:00:00.000Z"
     },
     {
       "id": "world-d03c1cc617",
