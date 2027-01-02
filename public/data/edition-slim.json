@@ -1,8 +1,8 @@
 {
-  "editionId": "88e09173632e",
+  "editionId": "16d837b69e37",
   "dateLabel": "Saturday, January 2, 2027",
   "editionNumber": "Edition #2",
-  "updatedAt": "Updated 1:17 PM IST",
+  "updatedAt": "Updated 3:02 PM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -150,37 +150,6 @@
       "weightage": "standard"
     },
     {
-      "id": "space-cea1751e1e",
-      "category": "space",
-      "title": "2027 and Still Counting",
-      "summary": "Cyclones, rock, sediment, and snow spell out the new year, which brings a few milestone numbers of its own.",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "NASA",
-      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting",
-      "publishedAt": "Jan 1, 2027",
-      "publishedAtIso": "2027-01-01T05:00:00.000Z",
-      "readTime": "3 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-803ab0e095",
-      "category": "space",
-      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
-      "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s...",
-      "author": "Jet Propulsion Laboratory",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "NASA JPL",
-      "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl",
-      "publishedAt": "Dec 23, 2026",
-      "publishedAtIso": "2026-12-23T17:00:09.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
       "id": "space-71bc1748f5",
       "category": "space",
       "title": "Hera’s underlit view of rocky asteroids",
@@ -190,6 +159,34 @@
       "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-underlit-view-of-rocky-asteroids",
       "publishedAt": "Dec 31, 2026",
       "publishedAtIso": "2026-12-31T13:54:01.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-31fa71f40d",
+      "category": "space",
+      "title": "Six radar satellites join Italy’s IRIDE",
+      "summary": "Six Nimbus SAR satellites have joined the IRIDE constellation. The satellites were launched on Vega-C from Europe’s Spaceport in French Guiana.",
+      "keyTakeaways": [],
+      "sourceName": "ESA",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride",
+      "publishedAt": "Dec 28, 2026",
+      "publishedAtIso": "2026-12-28T12:30:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-1be875c563",
+      "category": "space",
+      "title": "Hera’s asteroids spotlit in sunlight",
+      "summary": "An alternative view from the European Space Agency’s Hera mission for planetary defence of the Didymos and Dimorphos asteroids, seen here bathed in direct sunlight from just 13.8 km away. Most previous images seen so...",
+      "keyTakeaways": [],
+      "sourceName": "ESA",
+      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T13:56:16.000Z",
       "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
@@ -209,23 +206,6 @@
       "weightage": "standard"
     },
     {
-      "id": "world-d03c1cc617",
-      "category": "world",
-      "title": "‘If we lose humanity, we are done’: The militarization of tech in the age of AI",
-      "summary": "Technology can only support peace when governance is inclusive and when it reflects the languages, experiences, and realities of the people who use it.",
-      "author": "Forus",
-      "licenseName": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "keyTakeaways": [],
-      "sourceName": "Global Voices",
-      "sourceUrl": "https://globalvoices.org/2027/01/02/if-we-lose-humanity-we-are-done-the-militarization-of-tech-in-the-age-of-ai",
-      "publishedAt": "Jan 2, 2027",
-      "publishedAtIso": "2027-01-02T06:59:22.000Z",
-      "readTime": "2 min read",
-      "impactLabel": "Global",
-      "weightage": "standard"
-    },
-    {
       "id": "world-8bf1f959fb",
       "category": "world",
       "title": "World News in Brief: Escalating violence in Sudan’s Gedaref state, ‘Gruesome killings’ in Mozambique, UN peacekeepers in Lebanon begin withdrawal",
@@ -240,15 +220,29 @@
       "weightage": "standard"
     },
     {
-      "id": "india-b7ce210868",
+      "id": "world-69d91dd01d",
+      "category": "world",
+      "title": "Gaza and West Bank: Palestinians still facing death and violence",
+      "summary": "The UN human rights office denounced on Thursday the ongoing killings, forced displacement and rights violations in the Occupied Palestinian Territory, covering war-ravaged Gaza and the restive West Bank.",
+      "keyTakeaways": [],
+      "sourceName": "UN News",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169096",
+      "publishedAt": "Dec 31, 2026",
+      "publishedAtIso": "2026-12-31T12:00:00.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "Global",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-4d5954e7d7",
       "category": "india",
-      "title": "PM Modi expresses concern over recent developments in West Asia, calls for restraint and diplomacy; EAM Jaishankar holds review meeting",
-      "summary": "Prime Minister Narendra Modi on Saturday expressed deep concern over renewed attacks in West Asia, warning that the developments threaten peace and stability across the region and could have wider implications for...",
+      "title": "DRDO marks 69th Foundation Day; transfers 2,464 defence technologies to over 2,000 industries in 2026",
+      "summary": "The Defence Research and Development Organisation (DRDO) celebrated its 69th Foundation Day on Friday, with Defence Secretary Rajesh Kumar Singh calling for faster development of next-generation defence technologies...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-expresses-concern-over-recent-developments-in-west-asia-calls-for-restraint-and-diplomacy-eam-jaishankar-holds-review-meeting",
+      "sourceUrl": "https://ddnews.gov.in/en/drdo-marks-69th-foundation-day-transfers-2464-defence-technologies-to-over-2000-industries-in-2026",
       "publishedAt": "Jan 2, 2027",
-      "publishedAtIso": "2027-01-02T07:32:59.000Z",
+      "publishedAtIso": "2027-01-02T09:26:51.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
@@ -268,15 +262,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-e40bdbc82f",
+      "id": "india-5fb00bb7e4",
       "category": "india",
-      "title": "Centre proposes harm-based online safety framework, calls on big tech to take greater responsibility for cyber fraud prevention",
-      "summary": "The Centre has proposed a comprehensive, harm-based regulatory framework to address emerging online threats, including digital arrest scams, cyber fraud, deepfakes, misinformation and harmful bot activity, with Union...",
+      "title": "PM Modi distributes over 71,000 appointment letters at 21st Rozgar Mela, says nearly 50 lakh jobs created under PM Viksit Bharat Rozgar Yojana",
+      "summary": "Prime Minister Narendra Modi on Saturday distributed more than 71,000 appointment letters to newly recruited youth across the country during the 21st Rozgar Mela, held through video conferencing, and highlighted the...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/centre-proposes-harm-based-online-safety-framework-calls-on-big-tech-to-take-greater-responsibility-for-cyber-fraud-prevention",
+      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-distributes-over-71000-appointment-letters-at-21st-rozgar-mela-says-nearly-50-lakh-jobs-created-under-pm-viksit-bharat-rozgar-yojana",
       "publishedAt": "Jan 2, 2027",
-      "publishedAtIso": "2027-01-02T07:14:48.000Z",
+      "publishedAtIso": "2027-01-02T09:08:38.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
