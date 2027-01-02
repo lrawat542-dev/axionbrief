@@ -1,5 +1,5 @@
 {
-  "editionId": "16d837b69e37",
+  "editionId": "8bde380e910d",
   "fullContents": {
     "cyber-c0218c2005": [
       "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
@@ -34,6 +34,18 @@
       "Global health and development metrics enable cross-country comparisons, facilitate public policy debates, enrich academic enquiry, and guide investment decisions. However, they are anchored in achieved states and, by design, capture only a limited set of outcomes rather than whether individuals have the freedom to live the lives they value.",
       "By shifting the focus from outcomes alone to both functioning and capabilities, this paper proposes a Human Capability Metric (HCM) comprising four interrelated pillars: life-span, productive, reproductive, and agency capabilities. All four pillars are expressed using a common life-course accounting architecture comprising a capability gap, a decomposable loss metric, and a capability-adjusted life expectancy.",
       "This provides a more comprehensive and policy-relevant metric for monitoring global health and development."
+    ],
+    "world-d03c1cc617": [
+      "With the growing militarization of Big Tech, artificial intelligence is reshaping how peace and conflict are waged",
+      "Originally published on Global Voices",
+      "Image courtesy of Forus. Used with permission.",
+      "By Bibbi Abruzzini and Ángela Alarcón",
+      "What happens when the weapon is your phone? Or when an algorithm helps determine who becomes a military target? Or when technologies developed in one context become instruments of control, violence, and information warfare elsewhere — and who is held responsible?",
+      "With the growing militarization of Big Tech, artificial intelligence (AI) is reshaping how peace and conflict are waged, monitored, and understood. Recent conflicts have provided testing grounds for AI-enabled military technologies, accelerating targeting and decision-making processes, lowering the barriers to deploying lethal technologies, and deepening the involvement of private technology companies in military operations.",
+      "The development and deployment of AI and other high-tech tools in warfare are advancing faster than the specific legal and governance frameworks being expanded to address them. Yet existing international humanitarian law already applies to all means and methods of warfare — including AI — requiring states to uphold principles such as distinction, proportionality, and precautions to protect civilians. Yet there are gaps in how these obligations are respected and enforced in practice. Meanwhile, the infrastructure needed to harness AI for peacebuilding remains fragmented and underfunded.",
+      "For Nadim Nashif, executive director of 7amleh, the discussion begins with the experiences of Palestinians.",
+      "“Palestinians have been suffering from the AI technology and weaponization of AI. We saw more and more use of automatic targeting contributing to mass killing and many smear campaigns against civil society and UNRWA, for instance,” he shares in an interview with Forus at their event “Al Harms in Times of War: Weaponization, Information Disorder, and EU Tech Policy” in Brussels.",
+      "He argued that AI governance must also confront the consequences of how these systems are designed, financed, and deployed — and how they are contributing to harm. He called for binding treaties through UN mechanisms, particularly addressing the weaponization of AI, alongside national legislation and regulation."
     ]
   }
 }
