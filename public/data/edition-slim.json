@@ -1,8 +1,8 @@
 {
-  "editionId": "2fe4b0fe9207",
+  "editionId": "2e97360a1ca7",
   "dateLabel": "Saturday, January 2, 2027",
   "editionNumber": "Edition #2",
-  "updatedAt": "Updated 11:07 AM IST",
+  "updatedAt": "Updated 12:15 PM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -240,6 +240,34 @@
       "weightage": "standard"
     },
     {
+      "id": "india-c0756983fb",
+      "category": "india",
+      "title": "Indian Embassy advises nationals to avoid all non-essential travel in Israel",
+      "summary": "Indian nationals in Israel have been advised to exercise utmost caution, stay near shelters and not travel to Ben Gurion Airport in view of new US-Israel strikes on Iran, the embassy said on Saturday. The Indian...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/indian-embassy-advises-nationals-to-avoid-all-non-essential-travel-in-israel",
+      "publishedAt": "Jan 2, 2027",
+      "publishedAtIso": "2027-01-02T06:23:31.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
+      "id": "india-d7e3dc4126",
+      "category": "india",
+      "title": "RBI to issue enhanced-security Rs 10 and Rs 20 notes, introduce varnished Rs 100 banknotes; launches four digital initiatives",
+      "summary": "The Reserve Bank of India (RBI) on Friday announced plans to issue ₹10 and ₹20 denomination banknotes with enhanced security features and introduce ₹100 notes with a transparent protective coating to improve their...",
+      "keyTakeaways": [],
+      "sourceName": "DD News Business",
+      "sourceUrl": "https://ddnews.gov.in/en/rbi-to-issue-enhanced-security-rs-10-and-rs-20-notes-introduce-varnished-rs-100-banknotes-launches-four-digital-initiatives",
+      "publishedAt": "Jan 2, 2027",
+      "publishedAtIso": "2027-01-02T06:22:50.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
       "id": "india-0244408401",
       "category": "india",
       "title": "Air Force evacuates 1,160 people, air-drops over 11 tonnes of aid in avalanche-hit Gurez",
@@ -249,34 +277,6 @@
       "sourceUrl": "https://ddnews.gov.in/en/air-force-evacuates-1160-people-air-drops-over-11-tonnes-of-aid-in-avalanche-hit-gurez",
       "publishedAt": "Jan 2, 2027",
       "publishedAtIso": "2027-01-02T05:16:56.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-d7e76d3b43",
-      "category": "india",
-      "title": "Realty sector gets record USD 9.1-bn institutional capital in 2026, Q4 inflow dips 39 pc: Vestian",
-      "summary": "Institutional investments in Indian real estate fell 39 per cent in the December quarter to USD 2.32 billion, but increased 5 per cent in full year to record USD 9.1 billion, according to Vestian. US-based real...",
-      "keyTakeaways": [],
-      "sourceName": "DD News Business",
-      "sourceUrl": "https://ddnews.gov.in/en/realty-sector-gets-record-usd-9-1-bn-institutional-capital-in-2026-q4-inflow-dips-39-pc-vestian",
-      "publishedAt": "Jan 1, 2027",
-      "publishedAtIso": "2027-01-01T13:56:12.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-499a2f0969",
-      "category": "india",
-      "title": "V-P Radhakrishnan, PM Modi, Amit Shah pay tributes to Mannathu Padmanabhan on his 150th birth anniversary",
-      "summary": "Vice President C.P. Radhakrishnan, Prime Minister Narendra Modi and Union Home Minister Amit Shah on Saturday paid tributes to social reformer and freedom fighter Mannathu Padmanabhan on his 150th birth anniversary...",
-      "keyTakeaways": [],
-      "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/v-p-radhakrishnan-pm-modi-amit-shah-pay-tributes-to-mannathu-padmanabhan-on-his-150th-birth-anniversary",
-      "publishedAt": "Jan 2, 2027",
-      "publishedAtIso": "2027-01-02T05:16:22.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
