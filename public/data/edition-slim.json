@@ -1,8 +1,8 @@
 {
-  "editionId": "5d001e37d11a",
+  "editionId": "f701bc8c2339",
   "dateLabel": "Saturday, January 2, 2027",
   "editionNumber": "Edition #2",
-  "updatedAt": "Updated 8:37 PM IST",
+  "updatedAt": "Updated 9:29 PM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -150,6 +150,37 @@
       "weightage": "standard"
     },
     {
+      "id": "space-cea1751e1e",
+      "category": "space",
+      "title": "2027 and Still Counting",
+      "summary": "Cyclones, rock, sediment, and snow spell out the new year, which brings a few milestone numbers of its own.",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "NASA",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting",
+      "publishedAt": "Jan 1, 2027",
+      "publishedAtIso": "2027-01-01T05:00:00.000Z",
+      "readTime": "3 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-803ab0e095",
+      "category": "space",
+      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+      "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s...",
+      "author": "Jet Propulsion Laboratory",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "NASA JPL",
+      "sourceUrl": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T17:00:09.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
       "id": "space-71bc1748f5",
       "category": "space",
       "title": "Hera’s underlit view of rocky asteroids",
@@ -159,34 +190,6 @@
       "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-underlit-view-of-rocky-asteroids",
       "publishedAt": "Dec 31, 2026",
       "publishedAtIso": "2026-12-31T13:54:01.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-31fa71f40d",
-      "category": "space",
-      "title": "Six radar satellites join Italy’s IRIDE",
-      "summary": "Six Nimbus SAR satellites have joined the IRIDE constellation. The satellites were launched on Vega-C from Europe’s Spaceport in French Guiana.",
-      "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride",
-      "publishedAt": "Dec 28, 2026",
-      "publishedAtIso": "2026-12-28T12:30:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
-      "id": "space-1be875c563",
-      "category": "space",
-      "title": "Hera’s asteroids spotlit in sunlight",
-      "summary": "An alternative view from the European Space Agency’s Hera mission for planetary defence of the Didymos and Dimorphos asteroids, seen here bathed in direct sunlight from just 13.8 km away. Most previous images seen so...",
-      "keyTakeaways": [],
-      "sourceName": "ESA",
-      "sourceUrl": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
-      "publishedAt": "Dec 23, 2026",
-      "publishedAtIso": "2026-12-23T13:56:16.000Z",
       "readTime": "1 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
@@ -223,15 +226,15 @@
       "weightage": "standard"
     },
     {
-      "id": "world-8bf1f959fb",
+      "id": "world-e67ecbb83c",
       "category": "world",
-      "title": "World News in Brief: Escalating violence in Sudan’s Gedaref state, ‘Gruesome killings’ in Mozambique, UN peacekeepers in Lebanon begin withdrawal",
-      "summary": "Escalating violence in Gedaref state, in the eastern part of Sudan, is taking a devastating toll on civilians and driving further displacement, the UN humanitarian coordination office, OCHA, said on Thursday.",
+      "title": "DR Congo: UN chief urges all sides to honour one-month ‘humanitarian pause’",
+      "summary": "The UN’s new Caretaker Secretary-General, Catherine Pollard, on Friday welcomed a one-month “humanitarian pause” in fighting in the Democratic Republic of the Congo (DRC), urging the warring parties and their allies...",
       "keyTakeaways": [],
       "sourceName": "UN Peace & Security",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169098",
-      "publishedAt": "Dec 31, 2026",
-      "publishedAtIso": "2026-12-31T12:00:00.000Z",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2027/01/1169099",
+      "publishedAt": "Jan 1, 2027",
+      "publishedAtIso": "2027-01-01T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
       "weightage": "standard"
