@@ -1,8 +1,8 @@
 {
-  "editionId": "8bde380e910d",
+  "editionId": "20f6302e8744",
   "dateLabel": "Saturday, January 2, 2027",
   "editionNumber": "Edition #2",
-  "updatedAt": "Updated 3:59 PM IST",
+  "updatedAt": "Updated 4:35 PM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -50,23 +50,6 @@
       "weightage": "standard"
     },
     {
-      "id": "cyber-c0218c2005",
-      "category": "cyber",
-      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
-      "summary": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-160777 Halo Service Solutions HaloPSA Authentication Bypass Using an...",
-      "author": "CISA",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "CISA Advisories",
-      "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
-      "publishedAt": "Dec 31, 2026",
-      "publishedAtIso": "2026-12-31T12:00:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Lead Story",
-      "weightage": "standard",
-      "featured": true
-    },
-    {
       "id": "cyber-ac57e892ea",
       "category": "cyber",
       "title": "NCSC statement on algorithms requiring post-quantum cryptography migration",
@@ -76,22 +59,6 @@
       "keyTakeaways": [],
       "sourceName": "UK NCSC",
       "sourceUrl": "https://www.ncsc.gov.uk/news/statement-on-algorithms-requiring-post-quantum-cryptography-migration",
-      "publishedAt": "Dec 30, 2026",
-      "publishedAtIso": "2026-12-30T12:00:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Gov Advisory",
-      "weightage": "standard"
-    },
-    {
-      "id": "cyber-7a6fc91346",
-      "category": "cyber",
-      "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
-      "summary": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability...",
-      "author": "CISA",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "CISA Advisories",
-      "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
       "publishedAt": "Dec 30, 2026",
       "publishedAtIso": "2026-12-30T12:00:00.000Z",
       "readTime": "1 min read",
@@ -129,8 +96,9 @@
       "publishedAt": "Dec 31, 2026",
       "publishedAtIso": "2026-12-31T14:00:00.000Z",
       "readTime": "2 min read",
-      "impactLabel": "Public Health",
-      "weightage": "standard"
+      "impactLabel": "Lead Story",
+      "weightage": "standard",
+      "featured": true
     },
     {
       "id": "health-7f381ccb93",
