@@ -1,8 +1,8 @@
 {
-  "editionId": "0ef9223d9eff",
+  "editionId": "89ef2b0eeb57",
   "dateLabel": "Saturday, January 2, 2027",
   "editionNumber": "Edition #2",
-  "updatedAt": "Updated 9:10 AM IST",
+  "updatedAt": "Updated 10:11 AM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -150,21 +150,6 @@
       "weightage": "standard"
     },
     {
-      "id": "space-cea1751e1e",
-      "category": "space",
-      "title": "2027 and Still Counting",
-      "summary": "Cyclones, rock, sediment, and snow spell out the new year, which brings a few milestone numbers of its own.",
-      "licenseName": "US Public Domain",
-      "keyTakeaways": [],
-      "sourceName": "NASA",
-      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting",
-      "publishedAt": "Jan 1, 2027",
-      "publishedAtIso": "2027-01-01T05:00:00.000Z",
-      "readTime": "3 min read",
-      "impactLabel": "Space Ops",
-      "weightage": "standard"
-    },
-    {
       "id": "space-803ab0e095",
       "category": "space",
       "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
@@ -191,6 +176,22 @@
       "publishedAt": "Dec 31, 2026",
       "publishedAtIso": "2026-12-31T13:54:01.000Z",
       "readTime": "1 min read",
+      "impactLabel": "Space Ops",
+      "weightage": "standard"
+    },
+    {
+      "id": "space-c7592ccca7",
+      "category": "space",
+      "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+      "summary": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the milestone. Since landing in Gale Crater in 2012, the rover...",
+      "author": "Jet Propulsion Laboratory",
+      "licenseName": "US Public Domain",
+      "keyTakeaways": [],
+      "sourceName": "NASA JPL",
+      "sourceUrl": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission",
+      "publishedAt": "Dec 23, 2026",
+      "publishedAtIso": "2026-12-23T16:02:41.000Z",
+      "readTime": "3 min read",
       "impactLabel": "Space Ops",
       "weightage": "standard"
     },
