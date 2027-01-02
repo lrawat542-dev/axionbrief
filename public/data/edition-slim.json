@@ -1,8 +1,8 @@
 {
-  "editionId": "a5c081c730d4",
+  "editionId": "f5ecacabd981",
   "dateLabel": "Saturday, January 2, 2027",
   "editionNumber": "Edition #2",
-  "updatedAt": "Updated 10:57 PM IST",
+  "updatedAt": "Updated 11:29 PM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -210,6 +210,23 @@
       "pinnedUntil": "2027-01-03T12:00:00.000Z"
     },
     {
+      "id": "world-d03c1cc617",
+      "category": "world",
+      "title": "‘If we lose humanity, we are done’: The militarization of tech in the age of AI",
+      "summary": "Technology can only support peace when governance is inclusive and when it reflects the languages, experiences, and realities of the people who use it.",
+      "author": "Forus",
+      "licenseName": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "keyTakeaways": [],
+      "sourceName": "Global Voices",
+      "sourceUrl": "https://globalvoices.org/2027/01/02/if-we-lose-humanity-we-are-done-the-militarization-of-tech-in-the-age-of-ai",
+      "publishedAt": "Jan 2, 2027",
+      "publishedAtIso": "2027-01-02T06:59:22.000Z",
+      "readTime": "2 min read",
+      "impactLabel": "Global",
+      "weightage": "standard"
+    },
+    {
       "id": "world-e67ecbb83c",
       "category": "world",
       "title": "DR Congo: UN chief urges all sides to honour one-month ‘humanitarian pause’",
@@ -219,20 +236,6 @@
       "sourceUrl": "https://news.un.org/feed/view/en/story/2027/01/1169099",
       "publishedAt": "Jan 1, 2027",
       "publishedAtIso": "2027-01-01T12:00:00.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "Global",
-      "weightage": "standard"
-    },
-    {
-      "id": "world-1df44c824d",
-      "category": "world",
-      "title": "Ghana’s unwanted textiles find new life as acoustic panels and speakers",
-      "summary": "In Ghana, textiles that are not selling are being turned into acoustic panels and speakers, showing how this West African country’s mounting clothing waste can become a resource.",
-      "keyTakeaways": [],
-      "sourceName": "UN News",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2027/01/1169097",
-      "publishedAt": "Jan 2, 2027",
-      "publishedAtIso": "2027-01-02T12:00:00.000Z",
       "readTime": "1 min read",
       "impactLabel": "Global",
       "weightage": "standard"
