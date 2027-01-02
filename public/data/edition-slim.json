@@ -1,8 +1,8 @@
 {
-  "editionId": "2e97360a1ca7",
+  "editionId": "88e09173632e",
   "dateLabel": "Saturday, January 2, 2027",
   "editionNumber": "Edition #2",
-  "updatedAt": "Updated 12:15 PM IST",
+  "updatedAt": "Updated 1:17 PM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -209,18 +209,18 @@
       "weightage": "standard"
     },
     {
-      "id": "world-ca54bf5ee2",
+      "id": "world-d03c1cc617",
       "category": "world",
-      "title": "South African journalist Paula Slier discusses gender-based harassment and online abuse",
-      "summary": "A 2020 survey by UNESCO and the International Center for Journalists (ICFJ) found that nearly one in five women journalists surveyed said they'd received threats of sexual violence.",
-      "author": "Guest Contributor",
+      "title": "‘If we lose humanity, we are done’: The militarization of tech in the age of AI",
+      "summary": "Technology can only support peace when governance is inclusive and when it reflects the languages, experiences, and realities of the people who use it.",
+      "author": "Forus",
       "licenseName": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "keyTakeaways": [],
       "sourceName": "Global Voices",
-      "sourceUrl": "https://globalvoices.org/2027/01/01/south-african-journalist-paula-slier-discusses-gender-based-harassment-and-online-abuse",
-      "publishedAt": "Jan 1, 2027",
-      "publishedAtIso": "2027-01-01T20:51:15.000Z",
+      "sourceUrl": "https://globalvoices.org/2027/01/02/if-we-lose-humanity-we-are-done-the-militarization-of-tech-in-the-age-of-ai",
+      "publishedAt": "Jan 2, 2027",
+      "publishedAtIso": "2027-01-02T06:59:22.000Z",
       "readTime": "2 min read",
       "impactLabel": "Global",
       "weightage": "standard"
@@ -240,15 +240,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-c0756983fb",
+      "id": "india-b7ce210868",
       "category": "india",
-      "title": "Indian Embassy advises nationals to avoid all non-essential travel in Israel",
-      "summary": "Indian nationals in Israel have been advised to exercise utmost caution, stay near shelters and not travel to Ben Gurion Airport in view of new US-Israel strikes on Iran, the embassy said on Saturday. The Indian...",
+      "title": "PM Modi expresses concern over recent developments in West Asia, calls for restraint and diplomacy; EAM Jaishankar holds review meeting",
+      "summary": "Prime Minister Narendra Modi on Saturday expressed deep concern over renewed attacks in West Asia, warning that the developments threaten peace and stability across the region and could have wider implications for...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/indian-embassy-advises-nationals-to-avoid-all-non-essential-travel-in-israel",
+      "sourceUrl": "https://ddnews.gov.in/en/pm-modi-expresses-concern-over-recent-developments-in-west-asia-calls-for-restraint-and-diplomacy-eam-jaishankar-holds-review-meeting",
       "publishedAt": "Jan 2, 2027",
-      "publishedAtIso": "2027-01-02T06:23:31.000Z",
+      "publishedAtIso": "2027-01-02T07:32:59.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
@@ -268,15 +268,15 @@
       "weightage": "standard"
     },
     {
-      "id": "india-0244408401",
+      "id": "india-e40bdbc82f",
       "category": "india",
-      "title": "Air Force evacuates 1,160 people, air-drops over 11 tonnes of aid in avalanche-hit Gurez",
-      "summary": "The Indian Air Force (IAF) has evacuated 1,160 people and air-dropped 11,100 kg of essential relief material in areas affected by the avalanche in Gurez Valley, as of Friday, January 1, officials said on Saturday. To...",
+      "title": "Centre proposes harm-based online safety framework, calls on big tech to take greater responsibility for cyber fraud prevention",
+      "summary": "The Centre has proposed a comprehensive, harm-based regulatory framework to address emerging online threats, including digital arrest scams, cyber fraud, deepfakes, misinformation and harmful bot activity, with Union...",
       "keyTakeaways": [],
       "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/air-force-evacuates-1160-people-air-drops-over-11-tonnes-of-aid-in-avalanche-hit-gurez",
+      "sourceUrl": "https://ddnews.gov.in/en/centre-proposes-harm-based-online-safety-framework-calls-on-big-tech-to-take-greater-responsibility-for-cyber-fraud-prevention",
       "publishedAt": "Jan 2, 2027",
-      "publishedAtIso": "2027-01-02T05:16:56.000Z",
+      "publishedAtIso": "2027-01-02T07:14:48.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
