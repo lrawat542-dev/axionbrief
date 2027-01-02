@@ -1,8 +1,8 @@
 {
-  "editionId": "dbd1e91bd2ab",
+  "editionId": "312d26ffa762",
   "dateLabel": "Saturday, January 2, 2027",
   "editionNumber": "Edition #2",
-  "updatedAt": "Updated 5:28 PM IST",
+  "updatedAt": "Updated 6:14 PM IST",
   "items": [
     {
       "id": "ai-485af53fde",
@@ -255,6 +255,20 @@
       "pinnedUntil": "2027-01-03T11:56:40.000Z"
     },
     {
+      "id": "india-b5b337bd83",
+      "category": "india",
+      "title": "Amit Shah releases book on Sardar Teja Singh Samundri, highlights Sikh tradition of service and sacrifice",
+      "summary": "Union Home Minister Amit Shah on Saturday released the book ‘Sardar Teja Singh Samundri: Life and Legacy’, highlighting the contribution of the Sikh leader to the struggle for the establishment of the Shiromani...",
+      "keyTakeaways": [],
+      "sourceName": "DD News",
+      "sourceUrl": "https://ddnews.gov.in/en/amit-shah-releases-book-on-sardar-teja-singh-samundri-highlights-sikh-tradition-of-service-and-sacrifice",
+      "publishedAt": "Jan 2, 2027",
+      "publishedAtIso": "2027-01-02T12:26:10.000Z",
+      "readTime": "1 min read",
+      "impactLabel": "India Dispatch",
+      "weightage": "standard"
+    },
+    {
       "id": "india-d7e3dc4126",
       "category": "india",
       "title": "RBI to issue enhanced-security Rs 10 and Rs 20 notes, introduce varnished Rs 100 banknotes; launches four digital initiatives",
@@ -264,20 +278,6 @@
       "sourceUrl": "https://ddnews.gov.in/en/rbi-to-issue-enhanced-security-rs-10-and-rs-20-notes-introduce-varnished-rs-100-banknotes-launches-four-digital-initiatives",
       "publishedAt": "Jan 2, 2027",
       "publishedAtIso": "2027-01-02T06:22:50.000Z",
-      "readTime": "1 min read",
-      "impactLabel": "India Dispatch",
-      "weightage": "standard"
-    },
-    {
-      "id": "india-264939c975",
-      "category": "india",
-      "title": "BIS introduces India’s first national standard for school shoes, sets quality and safety norms for children’s footwear",
-      "summary": "The Bureau of Indian Standards (BIS) has introduced India’s first dedicated national standard for school footwear, prescribing quality, durability and safety requirements for shoes worn by children and young people...",
-      "keyTakeaways": [],
-      "sourceName": "DD News",
-      "sourceUrl": "https://ddnews.gov.in/en/bis-introduces-indias-first-national-standard-for-school-shoes-sets-quality-and-safety-norms-for-childrens-footwear",
-      "publishedAt": "Jan 2, 2027",
-      "publishedAtIso": "2027-01-02T11:34:02.000Z",
       "readTime": "1 min read",
       "impactLabel": "India Dispatch",
       "weightage": "standard"
